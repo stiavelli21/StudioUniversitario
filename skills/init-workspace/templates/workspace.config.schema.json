@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WorkspaceConfig",
+  "description": "Configurazione centrale del workspace di studio letta da tutte le skill.",
+  "type": "object",
+  "required": [
+    "version",
+    "harness",
+    "agent_doc_filename",
+    "skills_dir",
+    "shared_dir",
+    "scripts_dir",
+    "state_dir",
+    "storage",
+    "course",
+    "output",
+    "hierarchy",
+    "integrations"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "workspace_root": {
+      "type": "string",
+      "description": "Percorso relativo dalla radice del repo ('.' se alla radice, oppure nome sottocartella)."
+    },
+    "harness": {
+      "type": "string",
+      "enum": ["antigravity", "claude-code", "cursor", "codex", "other"]
+    },
+    "agent_doc_filename": {
+      "type": "string",
+      "description": "Nome file per le istruzioni locali agli agenti (es. GEMINI.md, CLAUDE.md, AGENTS.md)."
+    },
+    "skills_dir": {
+      "type": "string",
+      "description": "Cartella in cui risiedono le skill attive (es. .agents/skills, .claude/skills, .cursor/skills, skills)."
+    },
+    "shared_dir": {
+      "type": "string",
+      "description": "Cartella delle policy condivise (es. .agents/shared, .claude/shared, .cursor/shared, shared)."
+    },
+    "scripts_dir": {
+      "type": "string",
+      "description": "Cartella degli script di automazione (es. .agents/scripts, .claude/scripts, .cursor/scripts, scripts)."
+    },
+    "state_dir": {
+      "type": "string",
+      "default": ".study-state",
+      "description": "Cartella separata per stato privato (template docenti, storici simulazioni)."
+    },
+    "os": {
+      "type": "string",
+      "enum": ["windows", "macos", "linux"]
+    },
+    "storage": {
+      "type": "string",
+      "enum": ["local", "google-drive", "other-cloud"]
+    },
+    "course": {
+      "type": "object",
+      "required": ["name", "area", "grading_scale"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome del corso di studi (es. Ingegneria Informatica, Giurisprudenza, Medicina)."
+        },
+        "area": {
+          "type": "string",
+          "enum": ["stem", "discursive", "mixed"]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["triennale", "magistrale", "ciclo-unico", "superiori", "master", "altro"]
+        },
+        "institution": {
+          "type": "string"
+        },
+        "grading_scale": {
+          "type": "string",
+          "default": "30",
+          "description": "Scala di valutazione (es. 30, 100, 10, giudizio)."
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["format", "allow_subject_override"],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["latex-pdf", "docx"]
+        },
+        "allow_subject_override": {
+          "type": "boolean",
+          "default": true
+        },
+        "latex_compiler": {
+          "type": "string",
+          "enum": ["tectonic", "xelatex", "lualatex", "pdflatex", "auto", "none"],
+          "default": "auto"
+        },
+        "docx_engine": {
+          "type": "string",
+          "enum": ["python-docx", "pandoc", "auto", "none"],
+          "default": "auto"
+        }
+      }
+    },
+    "hierarchy": {
+      "type": "object",
+      "required": ["has_years", "period_type", "subject_folders"],
+      "properties": {
+        "has_years": {
+          "type": "boolean"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": ["semester", "trimester", "quadrimester", "module", "none"]
+        },
+        "subject_folders": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["Slide", "Appunti", "Esami"]
+        }
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "required": ["google_drive_cli", "notebooklm_mcp"],
+      "properties": {
+        "google_drive_cli": {
+          "type": "boolean",
+          "default": false
+        },
+        "notebooklm_mcp": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  }
+}

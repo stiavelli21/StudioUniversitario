@@ -1,0 +1,48 @@
+---
+name: verifica-organizzazione
+description: >-
+  Controlla la conformità di cartelle e file rispetto a `workspace.config.json`, sposta solo i casi certi, pulisce residui temporanei e aggiorna gli inventari. Attivare quando l'utente chiede di verificare o riordinare il workspace.
+---
+
+# Verifica Organizzazione Workspace
+
+Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`, `hierarchy`, `output.format`).
+
+## Schema di riferimento atteso
+
+1. **Radice / Anno / Periodo**: solo cartelle previste da `hierarchy`, file di config (`workspace.config.json`, `<AGENT_DOC>`, `<skills_dir>/`, `<shared_dir>/`, `<scripts_dir>/`, `<state_dir>/`, `README.md`, `LICENSE`). Vietati file di studio sciolti.
+2. **Materia (`<Materia>/`)**: cartelle `hierarchy.subject_folders` + `ai/` (salvo eccezioni documentate in `<Materia>/<AGENT_DOC>`). Alla radice ammessi solo `<AGENT_DOC>`, `README.*` e documenti ufficiali di programma/regole.
+3. **Sottocartelle**:
+   - `Slide/`: materiale ufficiale del docente.
+   - `Appunti/`: appunti personali, più `Appunti/Riassunti/<Livello>/` (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/` + eventuali file legacy in radice `Riassunti/`) in `.pdf` o `.docx`, e `Appunti/Riassunti/Sorgenti/<Livello>/` per i `.tex` (solo `latex-pdf`).
+   - `Esami/`: prove reali (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), `<AGENT_DOC>`, `.gdoc`, più `Esami/Simulazioni/` ed `Esami/Guide/` (`.pdf` o `.docx`).
+   - `ai/`: solo `.md` in `ai/Slide/` e `ai/Esami/`.
+4. **Pulizia e formati**: nessun residuo LaTeX (`.aux`, `.log`, `.out`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`, `.nav`, `.snm`) o script temporaneo Python nel workspace; nessun `.md` destinato all'utente (salvo `.md` originali protetti).
+
+## Fase 1 — Perimetro ed eccezioni
+
+Determinare il perimetro e leggere `<AGENT_DOC>` radice + tutti i `<Materia>/<AGENT_DOC>` interessati per rispettare **eccezioni storiche** e **file protetti**.
+
+## Fase 2 — Scansione anti-falso-positivo
+
+Inventariare file e cartelle (escludendo `.git/`, `<skills_dir>/`, `<shared_dir>/`, `<scripts_dir>/`, `<state_dir>/`). **Non affidarsi mai al solo nome file**: per ogni PDF sospetto ispezionare solo le prime 1–2 pagine (mai PDF > 20 MB interi); per `.gdoc` sospetti usare `gdrive`/`gdocs` se abilitati.
+
+## Fase 3 — Casi Certi vs Casi Particolari
+
+- **A. Casi Certi** (spostamento automatico ammesso **solo se non esiste collisione a destinazione**):
+  - Prove d'esame confermate in cartella errata → `Esami/` (o sottocartella univoca già usata).
+  - Slide ufficiali confermate in cartella errata → `Slide/`.
+  - Riassunti fuori posto → `Appunti/Riassunti/<Livello>/` (se livello univoco) o `Appunti/Riassunti/`.
+  - `.tex` di riassunti fuori da `Sorgenti/` → `Appunti/Riassunti/Sorgenti/<Livello>/` (o `Sorgenti/`).
+  - Simulazioni fuori posto → `Esami/Simulazioni/`; guide allo scritto fuori posto → `Esami/Guide/`.
+  - Residui LaTeX temporanei (verificato che non siano file voluti) → eliminare.
+- **B. Casi Particolari** (chiedere sempre prima di agire): file sciolti in Radice/Anno/Periodi, file ibridi/ambigui, `.gdoc` illeggibili, sottocartella `Esami/` incerta, cartelle non canoniche o mancanti, collisioni, `.md` anomali, materie senza `<Materia>/<AGENT_DOC>`.
+
+## Fase 4 — Esecuzione e aggiornamento inventari
+
+1. Applicare i soli Casi Certi e verificarne l'esito.
+2. Eseguire `<scripts_dir>/update_inventory.py --all` per riallineare tutti i `<Materia>/<AGENT_DOC>`.
+
+## Fase 5 — Report
+
+Riportare: materie conformi, interventi eseguiti (`File | Da → A | Motivazione`), casi particolari con 2–3 opzioni, ed eventuali materie da configurare con `setup-materia`.

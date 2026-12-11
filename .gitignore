@@ -1,0 +1,75 @@
+# === Stato locale dell'utente (template docenti, storici simulazioni) ===
+.study-state/
+
+# === Materiali di studio personali e trascrizioni coperte da copyright ===
+# Nota privacy: se il tuo repository non è Privato, decommenta anche le tue
+# cartelle di anno/corso (e workspace.config.json) per non esporre nomi di
+# docenti, ID Google Docs / NotebookLM o file personali senza estensione:
+# workspace.config.json
+# Primo Anno/
+# Secondo Anno/
+# Terzo Anno/
+
+**/ai/
+**/Sorgenti/**/*.tex
+
+# === Credenziali, segreti e variabili d'ambiente locali ===
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+
+*.pdf
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.xlsx
+*.xls
+*.gdoc
+*.gsheet
+*.gslides
+*.odt
+*.ods
+*.odp
+*.rtf
+*.epub
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.sql
+*.sqlite
+*.db
+*.mp4
+*.mkv
+*.mov
+*.mp3
+*.wav
+
+# === File temporanei e residui di compilazione LaTeX ===
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.bbl
+*.blg
+*.lof
+*.lot
+
+# === File di sistema e Python ===
+desktop.ini
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

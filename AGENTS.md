@@ -1,0 +1,12 @@
+# Workspace Universitario — Bootstrap Universale
+
+Questo repository è un **template multi-harness** per gestire materiali di studio, riassunti, guide allo scritto, trascrizioni e simulazioni d'esame assistite da agenti AI.
+
+## Regola di avvio (Bootstrap)
+
+1. Controlla se alla radice del workspace esiste il file `workspace.config.json`.
+2. **Se `workspace.config.json` NON esiste**:
+   - Il workspace non è ancora stato inizializzato.
+   - Leggi ed esegui immediatamente la skill [init-workspace](skills/init-workspace/SKILL.md) per guidare l'utente nella configurazione (harness AI, corso di studi, formato LaTeX/PDF o Word `.docx`, anni, periodi e materie).
+3. **Se `workspace.config.json` esiste già**:
+   - Segui le istruzioni del file di configurazione indicato dal campo `agent_doc_filename` (es. `GEMINI.md`, `CLAUDE.md`, `AGENTS.md` o `.cursor/rules/workspace.mdc`) e carica le skill dalla cartella indicata in `skills_dir`.

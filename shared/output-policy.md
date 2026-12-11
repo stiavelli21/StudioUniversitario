@@ -1,0 +1,51 @@
+> Policy condivisa per gli agenti AI (non destinata all'utente).
+
+# Policy Centralizzata di Generazione Documenti (`latex-pdf` e `docx`)
+
+Questa policy vale per `riassunto-corso`, `guida-esame-scritto` e `simulazione-esame`. Non duplicare queste regole altrove.
+
+## 1. Isolamento build in directory temporanea di sistema
+
+- Scrivere i sorgenti intermedi e compilare/generare **esclusivamente** nella directory temporanea di sistema:
+  - **Windows**: `%TEMP%\study-agent-kit\<nome-skill>\<slug-materia>\`
+  - **macOS / Linux**: `/tmp/study-agent-kit/<nome-skill>/<slug-materia>/`
+- **Mai** lasciare file intermedi (`.aux`, `.log`, `.out`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`, `.nav`, `.snm`, script temporanei) nelle cartelle delle materie.
+
+---
+
+## 2. Percorso A — Formato `latex-pdf` (materie tecnico-scientifiche / quantitative)
+
+1. **Risoluzione del compilatore**:
+   - Cercare nell'ordine: `tectonic` nel `PATH` (su Windows anche `"$env:LOCALAPPDATA\Programs\tectonic\tectonic.exe"`), poi `xelatex` → `lualatex` → `pdflatex` (verificando con `--version`).
+   - Se manca tutto: **chiedere conferma esplicita all'utente** prima di installare `tectonic` (preferendo gestori ufficiali firmati: `winget install --id TectonicTypesetting.Tectonic -e` su Windows, `brew install tectonic` su macOS, package manager di sistema su Linux, evitando download manuali non verificati).
+   - **Fallback estremo** (se l'installazione fallisce o non è desiderata): salvare l'unico `.tex` autocontenuto nella cartella di destinazione (per `riassunto-corso` in `Appunti/Riassunti/Sorgenti/<Livello>/`), eliminare la directory temporanea e avvisare l'utente.
+2. **Compatibilità del preambolo e compilazione**:
+   - `tectonic`, `xelatex`, `lualatex`: UTF-8 e `fontspec` nativi — **non** usare `\usepackage[utf8]{inputenc}` né `\usepackage[T1]{fontenc}`.
+   - `pdflatex`: adattare il `.tex` in temp aggiungendo `\usepackage[utf8]{inputenc}` e `\usepackage[T1]{fontenc}`, evitando `fontspec`.
+   - **Compilazione multi-passaggio**: eseguire **2 passaggi** ogniqualvolta sono presenti `\tableofcontents`, riferimenti incrociati (`\ref`/`\pageref`) oppure diagrammi `tikz` con `remember picture` / `overlay`.
+   - **Sicurezza compilazione**: è **vietato** abilitare l'esecuzione di comandi shell da LaTeX (`--shell-escape`, `-enable-write18`, `-Z shell-escape` o equivalenti), ed è **vietato** includere percorsi assoluti o file esterni alla directory temporanea di build tramite `\input`, `\include`, `\openin` o `\openout`.
+   - Compilare in temp fino a exit code `0` senza errori critici.
+3. **Verifica visiva obbligatoria del PDF (in temp, prima della consegna)**:
+   - **Documenti `≤ 10` pagine**: ispezionare tutte le pagine del `.pdf` generato.
+   - **Documenti `> 10` pagine (log-driven)**: filtrare `.log`/stdout cercando `Overfull \hbox`, `Overfull \vbox`, warning di box/float o errori; ispezionare pagina 1, **2–4 pagine campione** ad alta densità (inclusa almeno una pagina per ogni blocco con `tikz`/`circuitikz`/`pgfplots` o tabelle complesse), l'ultima pagina, **eventuali pagine di confine tra chunk** (in caso di Map-Reduce) e **tutte le pagine segnalate nel log**.
+   - Se emergono sbordamenti, tagli o difetti grafici, correggere il `.tex` in temp, ricompilare e riverificare.
+4. **Consegna e pulizia**:
+   - Copiare a destinazione **esclusivamente il `.pdf` finale validato** (*eccezione `riassunto-corso`*: salvare anche l'unico `.tex` autocontenuto in `Appunti/Riassunti/Sorgenti/<Livello>/`).
+   - Eliminare subito la directory temporanea.
+
+---
+
+## 3. Percorso B — Formato `docx` (materie umanistiche / discorsive / giuridiche / mediche)
+
+1. **Toolchain**:
+   - Verificare Python 3 + `python-docx` (`import docx`).
+   - In fallback verificare `pandoc` (`pandoc --version`) per convertire Markdown/HTML strutturato in `.docx`.
+   - Se manca `python-docx` ma Python è presente e l'utente accetta, installare `pip install python-docx` (oppure generare un `.html`/`.rtf` ben formattato come fallback di emergenza segnalandolo all'utente).
+2. **Cura editoriale e impaginazione Word**:
+   - Margini compatti (`1.8 cm`), font pulito (Calibri, Georgia o Segoe UI `10.5pt`, interlinea `1.15`, spaziatura coerente).
+   - **Gerarchia visiva**: `Heading 1` bordeaux sobrio (`#9E2A2B`), `Heading 2` / `Heading 3` blu (`#1D4E89`).
+   - **Box strutturati** (tabelle a 1 cella con bordo sinistro colorato e sfondo tenue) per *Definizione*, *Norma / Principio / Presupposti*, *Schema / Procedura* e *Attenzione / Trappola d'esame*.
+   - Tabelle comparative con intestazione colorata sobria, bordi puliti e ripetizione intestazione su cambio pagina; interruzione pagina netta (`doc.add_page_break()`) tra traccia d'esame e soluzioni/griglia.
+3. **Controllo qualità e consegna**:
+   - Eseguire uno script Python di validazione in temp sul `.docx` generato per verificare che sia apribile e integro (sezioni/headings attesi, tabelle ben formate e non vuote, interruzioni di pagina tra traccia e soluzioni, assenza di segnaposto non risolti come `TODO`/`TBD`/`{{...}}`). Se `soffice` (LibreOffice) è disponibile, convertire in PDF in temp e ispezionare visivamente l'impaginazione prima della consegna.
+   - Copiare il `.docx` validato a destinazione (non serve `Sorgenti/`) ed eliminare subito la directory temporanea.

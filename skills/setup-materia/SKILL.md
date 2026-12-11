@@ -1,0 +1,38 @@
+---
+name: setup-materia
+description: >-
+  Configura e indicizza una materia creando o aggiornando `<Materia>/<AGENT_DOC>` (con blocco `AUTO-INVENTORY`) e allineando la mappa radice. Attivare quando si aggiunge una materia, nuovi materiali o si chiede di indicizzare un corso.
+---
+
+# Setup e Indicizzazione Materia
+
+Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `scripts_dir`, `hierarchy`, `output` e `integrations`.
+
+## Fase 1 — Individuazione e audit locale
+
+1. Risolvere `<Materia>/` dalla tabella **Mappa delle materie** nel `<AGENT_DOC>` radice (se nuova, chiedere/dedurre anno e periodo secondo `hierarchy` e crearla).
+2. Ispezionare file e sottocartelle **senza modificare, rinominare o spostare mai file originali** (inclusi file con spazi, senza estensione o `.md` originali).
+3. Se la materia è vuota, creare le cartelle canoniche di `hierarchy.subject_folders` (default `Slide/`, `Appunti/`, `Esami/`); dentro `Esami/` creare sottocartelle adattive (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Casi/`, ecc.) solo se previste dal corso.
+
+## Fase 2 — Metadati, esami e formato materia
+
+1. Se `integrations.google_drive_cli == true` e ci sono `.gdoc`, leggerli via `gdrive` + `gdocs` annotando Document ID e link.
+2. Leggere programmi/syllabus/modalità d'esame e 1–3 prove recenti in `Esami/` (per PDF > 20 MB leggere solo le prime pagine/indice).
+3. Se `integrations.notebooklm_mcp == true`, annotare eventuali notebook indicati dall'utente ("consultare solo quando pertinente").
+4. Confermare `Formato output materia` (`latex-pdf` o `docx`), proponendo un override se `output.allow_subject_override == true` e la materia ha natura diversa dal default.
+
+## Fase 3 — Creazione/aggiornamento `<Materia>/<AGENT_DOC>`
+
+1. Se `<Materia>/<AGENT_DOC>` esiste già, leggerlo prima per preservare note manuali ed eccezioni documentate.
+2. Seguire la struttura di `init-workspace/templates/subject-agent-doc.md.tmpl` (riga 1: `> File di istruzioni e indice destinato esclusivamente agli agenti AI (non all'utente).`), mantenendo in `## 4. Struttura e inventario locale` i marker:
+   ```markdown
+   <!-- BEGIN AUTO-INVENTORY -->
+   <!-- END AUTO-INVENTORY -->
+   ```
+3. Popolare automaticamente l'inventario eseguendo:
+   `<scripts_dir>/update_inventory.py --subject "<Materia>"`
+
+## Fase 4 — Allineamento `<AGENT_DOC>` radice e consegna
+
+1. Aggiornare la tabella **Mappa delle materie** nel `<AGENT_DOC>` radice (alias, percorso, formato `PDF`/`DOCX`, indice `<AGENT_DOC> presente`).
+2. Consegnare il link cliccabile a `<Materia>/<AGENT_DOC>`, un riepilogo di fonti/modalità/formato ed eventuali materiali mancanti.
