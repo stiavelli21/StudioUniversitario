@@ -15,9 +15,9 @@ Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `
 3. **Sottocartelle**:
    - `Slide/`: materiale ufficiale del docente.
    - `Appunti/`: appunti personali, più `Appunti/Riassunti/<Livello>/` (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/` + eventuali file legacy in radice `Riassunti/`) in `.pdf` o `.docx`, e `Appunti/Riassunti/Sorgenti/<Livello>/` per i `.tex` (solo `latex-pdf`).
-   - `Esami/`: prove reali (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), `<AGENT_DOC>`, `.gdoc`, più `Esami/Simulazioni/` ed `Esami/Guide/` (`.pdf` o `.docx`).
+   - `Esami/`: prove reali (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), `<AGENT_DOC>`, `report_esami.md` (generato da `radar-esame`), `.gdoc`, più `Esami/Simulazioni/` (direttamente o in sottocartelle per tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` con soli `.pdf`/`.docx`) ed `Esami/Guide/` (`.pdf` o `.docx`).
    - `ai/`: solo `.md` in `ai/Slide/` e `ai/Esami/`.
-4. **Pulizia e formati**: nessun residuo LaTeX (`.aux`, `.log`, `.out`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`, `.nav`, `.snm`) o script temporaneo Python nel workspace; nessun `.md` destinato all'utente (salvo `.md` originali protetti).
+4. **Pulizia e formati**: nessun residuo LaTeX (`.aux`, `.log`, `.out`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`, `.nav`, `.snm`) o script temporaneo Python nel workspace; nessun `.md` destinato all'utente (ammessi i file informativi condivisi Utente + AI `INFO.md` / `INFO_*.md` / `Esami/report_esami.md` e i `.md` originali protetti).
 
 ## Fase 1 — Perimetro ed eccezioni
 
@@ -34,7 +34,7 @@ Inventariare file e cartelle (escludendo `.git/`, `<skills_dir>/`, `<shared_dir>
   - Slide ufficiali confermate in cartella errata → `Slide/`.
   - Riassunti fuori posto → `Appunti/Riassunti/<Livello>/` (se livello univoco) o `Appunti/Riassunti/`.
   - `.tex` di riassunti fuori da `Sorgenti/` → `Appunti/Riassunti/Sorgenti/<Livello>/` (o `Sorgenti/`).
-  - Simulazioni fuori posto → `Esami/Simulazioni/`; guide allo scritto fuori posto → `Esami/Guide/`.
+  - Simulazioni fuori posto → `Esami/Simulazioni/` (o relativa sottocartella di tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` se presente); guide allo scritto fuori posto → `Esami/Guide/`.
   - Residui LaTeX temporanei (verificato che non siano file voluti) → eliminare.
 - **B. Casi Particolari** (chiedere sempre prima di agire): file sciolti in Radice/Anno/Periodi, file ibridi/ambigui, `.gdoc` illeggibili, sottocartella `Esami/` incerta, cartelle non canoniche o mancanti, collisioni, `.md` anomali, materie senza `<Materia>/<AGENT_DOC>`.
 

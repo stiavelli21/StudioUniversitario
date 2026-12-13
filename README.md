@@ -33,13 +33,17 @@ Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/
   - *Cosa chiedi*: *"Analizza gli esami scritti di Analisi 2 e fammi una guida pratica"*.
   - *Come lavora*: confronta gli appelli reali passati del docente per capire quali esercizi o tracce escono sempre, taglia via la teoria chiesta solo all'orale e scrive una guida passo-passo su come risolvere ogni tipologia d'esame (nelle materie scientifiche ricontrolla anche tutti i calcoli automaticamente).
 
+- **Analizzare gli appelli passati e scoprire cosa esce di più**
+  - *Cosa chiedi*: *"Analizza gli appelli di Analisi 1"* oppure *"Fammi un report sugli esami di Diritto Commerciale"*.
+  - *Come lavora*: esamina tutte le prove disponibili adattandosi al formato (esercizi lunghi, quiz a crocette, tracce/casi o domande orali), calcola frequenze reali, cambiamenti rispetto agli anni precedenti e anomalie, e salva un unico riepilogo `Esami/report_esami.md` suddiviso per tipologia d'esame.
+
 - **Generare simulazioni d'esame inedite**
   - *Cosa chiedi*: *"Fammi una simulazione d'esame di Fisica 1"*.
-  - *Come lavora*: studia l'impaginazione, i punteggi, la durata e la difficoltà degli appelli reali del tuo prof e crea una prova nuova di zecca nello stesso identico stile. Mette la traccia nella prima parte e le soluzioni complete su pagine separate (ricontrollando automaticamente i calcoli nelle materie scientifiche e tenendo memoria delle prove già fatte per non proporti mai gli stessi esercizi).
+  - *Come lavora*: legge (o genera in automatico) il report degli appelli `report_esami.md`, controlla gli esami più recenti e le simulazioni già svolte per replicare fedelmente il docente senza ripetere gli stessi esercizi e coprendo gradualmente tutto il programma. Se la materia ha più prove (es. pretest, scritti, compitini), le ordina in sottocartelle dedicate numerandole in sequenza. Mette la traccia nella prima parte e le soluzioni complete su pagine separate (ricontrollando automaticamente i calcoli nelle materie scientifiche).
 
 - **Allenarti all'esame orale**
   - *Cosa chiedi*: *"Interrogami su Storia Contemporanea"* oppure *"Facciamo una simulazione d'orale su Diritto Penale"*.
-  - *Come lavora*: ti fa una domanda alla volta come un vero docente, ascolta la tua risposta, ti incalza con domande di approfondimento se manca un'ipotesi o un dettaglio e alla fine ti dà una stima del voto indicandoti esattamente quali file o argomenti ripassare.
+  - *Come lavora*: se hai un archivio di domande orali reali, sfrutta il report degli appelli e lo storico per alternare le domande più frequenti, gli argomenti ancora non testati e le tue lacune pregresse. Ti fa una domanda alla volta come un vero docente, ti incalza con approfondimenti se manca un dettaglio e alla fine ti dà una stima del voto indicandoti esattamente quali file ripassare.
 
 - **Tenere in ordine le cartelle**
   - *Cosa chiedi*: *"Controlla se i file del workspace sono tutti al posto giusto"*.
