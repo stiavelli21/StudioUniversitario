@@ -13,7 +13,7 @@ Funziona con qualsiasi corso di studi e con i principali assistenti AI: **Google
 3. **Scrivigli semplicemente**:
    > *"Inizializza il mio spazio di studio"*
 
-L'IA ti farà poche domande chiare (che corso frequenti, in che anno sei, se vuoi dividere per semestri o trimestri, quali materie hai) e creerà da sola tutte le cartelle pronte per i tuoi file.
+L'IA ti farà poche domande chiare e con brevi esempi (che corso frequenti, come organizzi il percorso e quali materie vuoi inserire con il relativo periodo, senza bisogno di sigle o scelte tecniche) e creerà da sola tutte le cartelle pronte per i tuoi file.
 
 ---
 
@@ -57,11 +57,11 @@ Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/
 
 ## Formato automatico in base al tuo corso
 
-Durante l'impostazione iniziale, l'IA ti chiede cosa studi e sceglie il formato migliore per tutti i documenti che genererà:
+Durante l'impostazione iniziale, l'IA deduce da sola il formato migliore sia in base al tuo corso sia per ogni singola materia (senza chiedertelo), mostrandoti comunque il riepilogo prima di creare le cartelle così puoi cambiarlo in qualsiasi momento:
 
-- **Corsi tecnico-scientifici** *(Ingegneria, Matematica, Fisica, Informatica, Statistica, Chimica)* → genera **PDF impaginati in LaTeX**, ideali per formule, matrici, grafici e codice.
-- **Corsi discorsivi** *(Giurisprudenza, Medicina, Lettere, Filosofia, Psicologia, Scienze Politiche)* → genera file **Word (`.docx`)**, curati nell'impaginazione e subito modificabili.
-- **Corsi misti** *(es. Economia, Architettura, Biologia)* → scegli il formato predefinito e puoi comunque cambiarlo per una singola materia (es. Word per Diritto, PDF per Matematica).
+- **Materie tecnico-scientifiche** *(con formule, matrici, grafici o codice)* → genera **PDF impaginati in LaTeX**.
+- **Materie discorsive** *(giuridiche, storiche, letterarie, argomentative)* → genera file **Word (`.docx`)**, curati nell'impaginazione e subito modificabili.
+- **Corsi misti** → sceglie automaticamente PDF o Word materia per materia (es. Word per Diritto, PDF per Matematica).
 
 ---
 

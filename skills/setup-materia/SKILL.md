@@ -19,7 +19,7 @@ Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricav
 1. Se `integrations.google_drive_cli == true` e ci sono `.gdoc`, leggerli via `gdrive` + `gdocs` annotando Document ID e link.
 2. Leggere programmi/syllabus/modalità d'esame e 1–3 prove recenti in `Esami/` (per PDF > 20 MB leggere solo le prime pagine/indice).
 3. Se `integrations.notebooklm_mcp == true`, annotare eventuali notebook indicati dall'utente ("consultare solo quando pertinente").
-4. Confermare `Formato output materia` (`latex-pdf` o `docx`), proponendo un override se `output.allow_subject_override == true` e la materia ha natura diversa dal default.
+4. Dedurre automaticamente `Formato output materia` (`latex-pdf` o `docx`) in base alla natura della materia: se `output.allow_subject_override == true` e la materia ha natura diversa dal default del corso, applicare l'override automaticamente e riportarlo nel riepilogo finale (così l'utente può sempre chiedere di cambiarlo).
 
 ## Fase 3 — Creazione/aggiornamento `<Materia>/<AGENT_DOC>`
 

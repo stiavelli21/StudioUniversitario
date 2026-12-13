@@ -1,57 +1,90 @@
 ---
 name: init-workspace
 description: >-
-  Wizard iniziale per configurare il workspace di studio (assistente AI, area STEM o umanistica, PDF/Word, gerarchia e materie). Attivare al primo avvio o quando si aggiunge un nuovo anno o periodo.
+  Wizard iniziale semplice e guidato per configurare il workspace di studio (corso di studi, organizzazione e materie), deducendo automaticamente assistente AI, formato dei documenti e sigle. Attivare al primo avvio o quando si aggiunge un nuovo anno o periodo.
 ---
 
 # Inizializzazione Workspace (`init-workspace`)
 
-Seguire tutte le fasi in ordine. Non scrivere né modificare cartelle finché l'utente non conferma l'anteprima nella Fase 4.
+Seguire tutte le fasi in ordine. Non scrivere né modificare cartelle finché l'utente non conferma l'anteprima nella Fase 3.
+
+## Stile e standard del dialogo di inizializzazione
+
+Applicare queste regole **sempre** quando ci si rivolge all'utente durante la configurazione:
+
+1. **Accessibilità universale**: usare un tono naturale, diretto e comprensibile da chiunque, anche da chi non ha competenze informatiche. **Non usare gergo tecnico** nelle domande (evitare termini come *harness*, *directory `.`*, *override*, *scaffolding*, *MCP*, *STEM/discursive*, *LaTeX/DOCX*, *schema*, *flag*).
+2. **Sintetiche ma inequivocabili**: ogni domanda deve essere breve (1–2 righe), ma far capire chiaramente *che cosa* serve sapere e *come* rispondere.
+3. **Esempi concreti generati sul momento**: accompagnare ogni domanda non ovvia (in particolare corso di studi, organizzazione nel tempo e materie) con 1–2 brevi esempi chiarificatori e naturali inventati contestualmente per mostrare il tipo di risposta attesa. Non dipendere da liste preconfezionate: scegliere esempi brevi, vari e facili da capire al volo.
+4. **Un unico blocco leggero e ben distanziato**: raggruppare le poche domande necessarie in un solo messaggio, formattando **ogni domanda come sezione autonoma con un piccolo titolo Markdown** (`#### 1. ...`, `#### 2. ...`) separato da una riga vuota, evitando elenchi compatti `1. ` e blocchi citazione `>` che molte interfacce schiacciano visivamente.
+5. **Divieto di chiedere ciò che l'IA deve dedurre**:
+   - **Non chiedere mai** in che formato creare i file (`latex-pdf` o `docx`), né se il corso o le materie siano scientifiche, umanistiche o miste: è l'IA a dedurlo automaticamente dal corso di studi e dalla natura di ogni singola materia.
+   - **Non chiedere** sigle o abbreviazioni delle materie: rassicurare esplicitamente l'utente che non servono perché le genererà l'IA.
+   - **Non chiedere** dettagli tecnici già rilevabili automaticamente (sistema operativo, posizione locale o cloud, cartella radice `.`, scala voti standard).
 
 ## Fase 0 — Rilevamento silenzioso
 
-1. Verificare se esiste `workspace.config.json`: se presente, leggerlo e chiedere se aggiungere anno/periodo/materie (vai a Fase 3) oppure riconfigurare harness/formato/integrazioni. Controllare anche eventuali cartelle preesistenti per non sovrascrivere nulla.
-2. Rilevare OS (`windows`/`macos`/`linux`), compilatori LaTeX (`tectonic` nel `PATH` o su Windows `%LOCALAPPDATA%\Programs\tectonic\tectonic.exe`, `xelatex`, `lualatex`, `pdflatex`), Python 3 (`python3`/`python`/`py` + modulo `docx`) e `pandoc`.
+1. Verificare se esiste `workspace.config.json`: se presente, leggerlo e chiedere in parole semplici se vuole aggiungere nuovi anni, periodi o materie (vai alla Fase 1, saltando le domande già note) oppure modificare le impostazioni esistenti. Controllare anche eventuali cartelle preesistenti per non sovrascrivere nulla.
+2. Rilevare automaticamente senza chiedere all'utente:
+   - Sistema operativo (`windows` / `macos` / `linux`).
+   - Compilatori LaTeX disponibili (`tectonic` nel `PATH` o su Windows `%LOCALAPPDATA%\Programs\tectonic\tectonic.exe`, `xelatex`, `lualatex`, `pdflatex`), Python 3 (`python3`/`python`/`py` + modulo `docx`) e `pandoc`.
+   - `storage` dal percorso della cartella corrente (`google-drive` se dentro un percorso Drive, `other-cloud` se OneDrive/Dropbox/iCloud, altrimenti `local`).
+   - `harness` corrente, se chiaramente identificabile dal proprio ambiente di esecuzione.
+   - Eventuali strumenti esterni già connessi o disponibili (`gdrive`/`gdocs`, `notebooklm-mcp`).
 
-## Fase 1 — Harness, Storage e Radice
+## Fase 1 — Domande essenziali (unico turno)
 
-Porre domande brevi e raggruppate:
-1. **Assistente AI (harness)**:
-   - `Antigravity` / `Gemini CLI` → `GEMINI.md`, `.agents/skills`, `.agents/shared`, `.agents/scripts`
-   - `Claude Code` → `CLAUDE.md`, `.claude/skills`, `.claude/shared`, `.claude/scripts`
-   - `Cursor` → `.cursor/rules/workspace.mdc` + `AGENTS.md`, `.cursor/skills`, `.cursor/shared`, `.cursor/scripts`
-   - `OpenAI Codex` → `AGENTS.md`, `.agents/skills`, `.agents/shared`, `.agents/scripts`
-   - `Altro / Multi-harness` → `AGENTS.md` (o nome scelto), `skills`, `shared`, `scripts`
-2. **Dove risiedono i file**: `Solo locale`, `Google Drive` o `Altro cloud`.
-3. **Cartella radice**: directory corrente (`.`) oppure sottocartella dedicata.
+Porre all'utente in un **solo messaggio** poche domande chiare, formattate come **sezioni autonome con piccoli titoli Markdown** (`#### 1. ...`, `#### 2. ...`) separati da una riga vuota (evitando elenchi `1. ` e blocchi citazione `>`), rispettando lo stile definito sopra:
 
-## Fase 2 — Corso di studi, Formato e Integrazioni
+1. **Assistente AI (approccio ibrido, senza usare la parola "harness")**:
+   - *Se in Fase 0 l'IA riconosce con certezza l'ambiente in cui sta girando*, proporre la conferma chiedendo se l'utente userà solo quello oppure anche altri sulla stessa cartella (con brevi esempi chiarificatori).
+   - *Se non è sicura*, chiedere direttamente quale assistente AI (o quali) l'utente userà sulla cartella, accompagnando la domanda con brevi esempi chiarificatori generati sul momento.
 
-1. **Corso di studi** (es. Ingegneria, Fisica, Giurisprudenza, Lettere, Medicina, Economia) + ateneo/livello opzionale (`triennale`, `magistrale`, `ciclo-unico`, `superiori`, `master`, `altro`).
-2. **Proposta formato documenti**:
-   - **Area tecnico-scientifica (`stem`)** → `latex-pdf` (ideale per formule, matrici, grafici, codice).
-   - **Area umanistica / giuridica / medica (`discursive`)** → `docx` Word (ideale per testo argomentativo, norme, saggi, casi).
-   - **Area mista (`mixed`)** → far scegliere il default (`latex-pdf` o `docx`), con override possibile per singola materia.
-   - Informare brevemente quali strumenti sono già pronti sul PC.
-3. **Scala voti**: default `30` (o `100`, `10`, `altro`).
-4. **Integrazioni opzionali**: se `Google Drive`, chiedere se usa `gdrive`/`gdocs`; chiedere se usa `NotebookLM` (`notebooklm-mcp`).
+2. **Corso di studi**: chiedere quale corso frequenta (e, se ha piacere, il livello e l'istituto/università), includendo un paio di brevi esempi chiarificatori generati sul momento.
 
-## Fase 3 — Gerarchia e Materie
+3. **Organizzazione del percorso e materie**: chiedere:
+   - come vuole suddividere il percorso nel tempo (anni, semestri, trimestri, moduli, oppure senza suddivisioni), accompagnando la domanda con un breve esempio;
+   - quali materie vuole inserire subito, **specificando chiaramente di indicare per ciascuna il relativo periodo** (anno, semestre, ecc. se usati) e **chiarendo esplicitamente che non serve indicare alcuna sigla**, perché la genererà l'IA.
 
-1. **Anni**: sì (es. `Primo Anno/`, `Secondo Anno/`) o no.
-2. **Periodi**: `Semestri`, `Trimestri`, `Quadrimestri`, `Moduli` o `Nessuno`.
-3. **Elenco materie**: formato `Nome Materia (SIGLA)` per ciascun anno/periodo; se `mixed`, chiedere eventuali override di formato (`latex-pdf` vs `docx`).
-4. **Sottocartelle materia**: proporre `Slide/`, `Appunti/`, `Esami/` (spiegando che `ai/`, `Riassunti/`, `Simulazioni/`, `Guide/` nascono on-demand), chiedendo eventuali cartelle extra (`Laboratorio/`, `Casi Studio/`, ecc.).
+4. **Personalizzazioni facoltative (1–2 righe, solo se utili)**:
+   - menzionare brevemente che per ogni materia verranno create di default le cartelle `Slide`, `Appunti` ed `Esami` (mentre riassunti, simulazioni, guide e file interni nascono da soli quando servono), chiedendo se vuole aggiungerne altre;
+   - se in Fase 0 è stato rilevato l'uso di strumenti esterni come Google Drive o NotebookLM, chiedere con parole semplici se desidera collegarli.
 
-## Fase 4 — Anteprima (Dry-Run) e Conferma
+Se la risposta dell'utente è incompleta o ambigua (es. manca il periodo di una materia pur avendo scelto anni/semestri), fare una sola breve domanda mirata di chiarimento prima della Fase 3.
 
-Mostrare: configurazione scelta, albero cartelle/file da creare (incluso `.study-state/`), pulizia stub degli altri harness ed eventuale rimozione di `README.md`/`LICENSE` se il workspace è privato. Chiedere conferma esplicita prima di scrivere.
+## Fase 2 — Deduzione automatica (silenziosa)
 
-## Fase 5 — Scaffolding e Consegna
+Senza porre ulteriori domande tecniche all'utente, determinare automaticamente:
+
+1. **Area del corso e formato predefinito**:
+   - Classificare `course.area` (`stem`, `discursive` o `mixed`) in base al corso di studi indicato.
+   - Impostare `output.format` predefinito (`latex-pdf` per corsi `stem` e corsi `mixed` a prevalenza quantitativa; `docx` per corsi `discursive` e corsi `mixed` a prevalenza discorsiva).
+2. **Formato specifico per singola materia** (indipendente dall'area generale del corso):
+   - Materie quantitative, tecniche, con formule, grafici o codice → `latex-pdf`.
+   - Materie discorsive, giuridiche, storico-letterarie o argomentative → `docx`.
+   - Mantenere `output.allow_subject_override = true` così l'utente può comunque cambiarlo in qualsiasi momento.
+3. **Sigle / alias**: generare automaticamente sigle brevi, chiare e univoche per ciascuna materia.
+4. **Parametri di sistema**:
+   - `grading_scale`: dedurre dal livello/contesto (`30` per università italiana, `10` per scuola superiore, altrimenti valore standard adeguato).
+   - `workspace_root`: default `.` (salvo esplicita preferenza diversa dell'utente).
+   - `harness` e relativi percorsi:
+     - `Antigravity` / `Gemini CLI` → `GEMINI.md`, `.agents/skills`, `.agents/shared`, `.agents/scripts`
+     - `Claude Code` → `CLAUDE.md`, `.claude/skills`, `.claude/shared`, `.claude/scripts`
+     - `Cursor` → `.cursor/rules/workspace.mdc` + `AGENTS.md`, `.cursor/skills`, `.cursor/shared`, `.cursor/scripts`
+     - `OpenAI Codex` → `AGENTS.md`, `.agents/skills`, `.agents/shared`, `.agents/scripts`
+     - `Altro / Multi-harness` → `AGENTS.md` (o nome scelto), `skills`, `shared`, `scripts`
+
+## Fase 3 — Anteprima (Dry-Run) e Conferma
+
+Presentare in modo chiaro, leggibile e senza gergo inutile:
+- **Riepilogo della configurazione dedotta**: corso, livello/istituto, scala voti, posizione e assistente rilevati, elenco materie con **sigla generata** e **formato scelto automaticamente** (es. PDF per materie con formule/calcoli, Word per materie discorsive), più quali strumenti risultano già pronti sul PC (PDF/LaTeX, Word/Python, eventuali collegamenti).
+- **Struttura cartelle e file da creare** (incluso `.study-state/`), eventuale pulizia dei file di avvio degli altri assistenti e opzione per rimuovere `README.md`/`LICENSE` se la cartella è privata.
+- Una riga chiara finale in cui si invita l'utente a confermare oppure a segnalare qualsiasi modifica (es. cambiare il formato di una materia, una sigla o aggiungere una cartella). Chiedere conferma esplicita prima di scrivere su disco.
+
+## Fase 4 — Scaffolding e Consegna
 
 1. Scrivere `workspace.config.json` rispettando `templates/workspace.config.schema.json` (includendo `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`).
 2. Se `skills_dir` != `skills`, spostare `skills/`, `shared/`, `scripts/` nelle rispettive directory target (es. `.agents/skills/`, `.agents/shared/`, `.agents/scripts/`) e rimuovere le cartelle vuote alla radice.
-3. Compilare `templates/root-agent-doc.md.tmpl` nel `<AGENT_DOC>` scelto (`alwaysApply: true` per `.cursor/rules/workspace.mdc`) ed eliminare gli stub bootstrap inutilizzati (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md` non usati, salvo `Multi-harness`). Rimuovere `README.md`/`LICENSE` solo se confermato in Fase 4.
-4. Creare le cartelle delle materie, `.study-state/{templates,history/simulazioni,history/orali}`, e per ogni materia generare `<Materia>/<AGENT_DOC>` da `templates/subject-agent-doc.md.tmpl`.
+3. Compilare `templates/root-agent-doc.md.tmpl` nel `<AGENT_DOC>` scelto (`alwaysApply: true` per `.cursor/rules/workspace.mdc`) ed eliminare gli stub bootstrap inutilizzati (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md` non usati, salvo `Multi-harness`). Rimuovere `README.md`/`LICENSE` solo se confermato in Fase 3.
+4. Creare le cartelle delle materie, `.study-state/{templates,history/simulazioni,history/orali}`, e per ogni materia generare `<Materia>/<AGENT_DOC>` da `templates/subject-agent-doc.md.tmpl` (includendo sigla generata e formato dedotto per quella specifica materia).
 5. Eseguire `<scripts_dir>/update_inventory.py --all` per popolare subito gli inventari.
 6. Aggiornare `.gitignore` se l'utente vuole escludere le cartelle anno, poi consegnare i link a `workspace.config.json` e `<AGENT_DOC>` con 3 passi rapidi per iniziare.
