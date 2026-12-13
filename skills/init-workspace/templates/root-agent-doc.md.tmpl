@@ -9,7 +9,7 @@ Alla radice del workspace si trovano:
 - `{{SKILLS_DIR}}/`: skill operative condivise.
 - `{{SHARED_DIR}}/`: policy condivise per generazione documenti e verifiche.
 - `{{SCRIPTS_DIR}}/`: script di manutenzione automatica (`update_inventory.py`, `update_toc.py`).
-- `{{STATE_DIR}}/`: stato privato delle skill (template docenti e storici delle simulazioni, escluso da git).
+- `{{STATE_DIR}}/`: stato privato delle skill (template docenti e storici delle simulazioni, creata on-demand ed esclusa da git).
 
 ## Mappa delle materie
 
@@ -24,6 +24,7 @@ Alla radice del workspace si trovano:
 ## Struttura standard configurata
 
 - **Gerarchia scelta**: `{{HIERARCHY_PATTERN}}`
+- **Nomenclatura anni/periodi** (se previsti): formato rigoroso `<N>° Anno` (`1° Anno`, `2° Anno`, ...) e `<N>° <Periodo>` (`1° Semestre`, `2° Semestre`, `1° Trimestre`, ...).
 - **Cartelle canoniche per materia**: {{SUBJECT_FOLDERS_LIST}}
   - `Slide/`: materiale ufficiale del docente.
   - `Appunti/`: appunti studenteschi; ospita `Appunti/Riassunti/<Livello>/` (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/` create on-demand) e, per `latex-pdf`, `Appunti/Riassunti/Sorgenti/<Livello>/`.

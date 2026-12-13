@@ -48,8 +48,8 @@
     },
     "state_dir": {
       "type": "string",
-      "default": ".study-state",
-      "description": "Cartella separata per stato privato (template docenti, storici simulazioni)."
+      "default": ".agents/state",
+      "description": "Cartella privata per stato interno delle skill (template docenti, storici simulazioni), creata on-demand (es. .agents/state, .claude/state, .cursor/state, .study-state)."
     },
     "os": {
       "type": "string",

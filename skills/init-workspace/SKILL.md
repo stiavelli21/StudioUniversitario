@@ -63,21 +63,24 @@ Senza porre ulteriori domande tecniche all'utente, determinare automaticamente:
    - Materie discorsive, giuridiche, storico-letterarie o argomentative → `docx`.
    - Mantenere `output.allow_subject_override = true` così l'utente può comunque cambiarlo in qualsiasi momento.
 3. **Sigle / alias**: generare automaticamente sigle brevi, chiare e univoche per ciascuna materia.
-4. **Parametri di sistema**:
+4. **Nomenclatura rigorosa di anni e periodi**:
+   - **Anni**: usare **sempre e rigorosamente** il formato ordinale `<N>° Anno` con il simbolo `°` (es. `1° Anno`, `2° Anno`, `3° Anno`, `4° Anno`, `5° Anno`; mai `Anno 1`, `Primo Anno`, `PRIMO anno`, `1o Anno`).
+   - **Periodi**: usare **sempre e rigorosamente** lo stesso formato `<N>° <Periodo>` (`1° Semestre`, `2° Semestre`, `1° Trimestre`, `2° Trimestre`, `1° Quadrimestre`, `2° Quadrimestre`, `1° Modulo`, `2° Modulo`, ...).
+5. **Parametri di sistema**:
    - `grading_scale`: dedurre dal livello/contesto (`30` per università italiana, `10` per scuola superiore, altrimenti valore standard adeguato).
    - `workspace_root`: default `.` (salvo esplicita preferenza diversa dell'utente).
    - `harness` e relativi percorsi:
-     - `Antigravity` / `Gemini CLI` → `GEMINI.md`, `.agents/skills`, `.agents/shared`, `.agents/scripts`
-     - `Claude Code` → `CLAUDE.md`, `.claude/skills`, `.claude/shared`, `.claude/scripts`
-     - `Cursor` → `.cursor/rules/workspace.mdc` + `AGENTS.md`, `.cursor/skills`, `.cursor/shared`, `.cursor/scripts`
-     - `OpenAI Codex` → `AGENTS.md`, `.agents/skills`, `.agents/shared`, `.agents/scripts`
-     - `Altro / Multi-harness` → `AGENTS.md` (o nome scelto), `skills`, `shared`, `scripts`
+     - `Antigravity` / `Gemini CLI` → `GEMINI.md`, `.agents/skills`, `.agents/shared`, `.agents/scripts`, `.agents/state`
+     - `Claude Code` → `CLAUDE.md`, `.claude/skills`, `.claude/shared`, `.claude/scripts`, `.claude/state`
+     - `Cursor` → `.cursor/rules/workspace.mdc` + `AGENTS.md`, `.cursor/skills`, `.cursor/shared`, `.cursor/scripts`, `.cursor/state`
+     - `OpenAI Codex` → `AGENTS.md`, `.agents/skills`, `.agents/shared`, `.agents/scripts`, `.agents/state`
+     - `Altro / Multi-harness` → `AGENTS.md` (o nome scelto), `skills`, `shared`, `scripts`, `.study-state`
 
 ## Fase 3 — Anteprima (Dry-Run) e Conferma
 
 Presentare in modo chiaro, leggibile e senza gergo inutile:
 - **Riepilogo della configurazione dedotta**: corso, livello/istituto, scala voti, posizione e assistente rilevati, elenco materie con **sigla generata** e **formato scelto automaticamente** (es. PDF per materie con formule/calcoli, Word per materie discorsive), più quali strumenti risultano già pronti sul PC (PDF/LaTeX, Word/Python, eventuali collegamenti).
-- **Struttura cartelle e file da creare** (incluso `.study-state/`), eventuale pulizia dei file di avvio degli altri assistenti e opzione per rimuovere `README.md`/`LICENSE` se la cartella è privata.
+- **Struttura cartelle e file da creare** (senza cartelle di stato vuote: `<state_dir>/` nascerà on-demand solo alla prima simulazione scritta o orale), eventuale pulizia dei file di avvio degli altri assistenti e opzione per rimuovere `README.md`/`LICENSE` se la cartella è privata.
 - Una riga chiara finale in cui si invita l'utente a confermare oppure a segnalare qualsiasi modifica (es. cambiare il formato di una materia, una sigla o aggiungere una cartella). Chiedere conferma esplicita prima di scrivere su disco.
 
 ## Fase 4 — Scaffolding e Consegna
@@ -85,6 +88,6 @@ Presentare in modo chiaro, leggibile e senza gergo inutile:
 1. Scrivere `workspace.config.json` rispettando `templates/workspace.config.schema.json` (includendo `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`).
 2. Se `skills_dir` != `skills`, spostare `skills/`, `shared/`, `scripts/` nelle rispettive directory target (es. `.agents/skills/`, `.agents/shared/`, `.agents/scripts/`) e rimuovere le cartelle vuote alla radice.
 3. Compilare `templates/root-agent-doc.md.tmpl` nel `<AGENT_DOC>` scelto (`alwaysApply: true` per `.cursor/rules/workspace.mdc`) ed eliminare gli stub bootstrap inutilizzati (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md` non usati, salvo `Multi-harness`). Rimuovere `README.md`/`LICENSE` solo se confermato in Fase 3.
-4. Creare le cartelle delle materie, `.study-state/{templates,history/simulazioni,history/orali}`, e per ogni materia generare `<Materia>/<AGENT_DOC>` da `templates/subject-agent-doc.md.tmpl` (includendo sigla generata e formato dedotto per quella specifica materia).
+4. Creare le cartelle di anno/periodo secondo la nomenclatura rigorosa (`1° Anno`, `2° Anno`, `1° Semestre`, `2° Semestre`, ...) e le cartelle delle materie; per ogni materia generare `<Materia>/<AGENT_DOC>` da `templates/subject-agent-doc.md.tmpl` (includendo sigla generata e formato dedotto per quella specifica materia). Non creare `<state_dir>/` al primo avvio: le sottocartelle `templates/`, `history/simulazioni/` e `history/orali/` verranno create **on-demand** solo al primo utilizzo di `simulazione-esame` o `simulazione-orale`.
 5. Eseguire `<scripts_dir>/update_inventory.py --all` per popolare subito gli inventari.
 6. Aggiornare `.gitignore` se l'utente vuole escludere le cartelle anno, poi consegnare i link a `workspace.config.json` e `<AGENT_DOC>` con 3 passi rapidi per iniziare.

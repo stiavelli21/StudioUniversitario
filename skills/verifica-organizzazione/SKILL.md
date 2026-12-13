@@ -10,7 +10,7 @@ Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `
 
 ## Schema di riferimento atteso
 
-1. **Radice / Anno / Periodo**: solo cartelle previste da `hierarchy`, file di config (`workspace.config.json`, `<AGENT_DOC>`, `<skills_dir>/`, `<shared_dir>/`, `<scripts_dir>/`, `<state_dir>/`, `README.md`, `LICENSE`). Vietati file di studio sciolti.
+1. **Radice / Anno / Periodo**: solo cartelle previste da `hierarchy` (con nomenclatura rigorosa `<N>° Anno`, es. `1° Anno`, `2° Anno`, e `<N>° <Periodo>`, es. `1° Semestre`, `2° Semestre`, o periodo analogo), file di config (`workspace.config.json`, `<AGENT_DOC>`, `<skills_dir>/`, `<shared_dir>/`, `<scripts_dir>/`, `<state_dir>/` se già creata on-demand, `README.md`, `LICENSE`). Vietati file di studio sciolti.
 2. **Materia (`<Materia>/`)**: cartelle `hierarchy.subject_folders` + `ai/` (salvo eccezioni documentate in `<Materia>/<AGENT_DOC>`). Alla radice ammessi solo `<AGENT_DOC>`, `README.*` e documenti ufficiali di programma/regole.
 3. **Sottocartelle**:
    - `Slide/`: materiale ufficiale del docente.

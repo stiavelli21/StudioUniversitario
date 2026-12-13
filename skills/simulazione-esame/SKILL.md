@@ -24,7 +24,7 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
 
 1. **Verifica diretta sugli esami reali**: oltre a leggere `report_esami.md`, consultare sempre **2–3 appelli reali più recenti** preferendo `ai/Esami/*.md` (via `AUTO-TOC`) e aprendo 1–2 file originali per replicare fedelmente intestazione, font, margini, punteggi, durata, tabelle, schemi, tono delle consegne e difficoltà.
 2. **Programma**: verificare `Slide/` e `Appunti/` per allineamento al programma.
-3. **Anti-duplicazione**: controllare `<state_dir>/history/simulazioni/<slug-materia>.md` e i file già presenti in `<Materia>/Esami/Simulazioni/` (inclusa l'eventuale sottocartella di tipologia): tutti i quesiti, esercizi e casi devono essere **originali** (non copiati né banalmente ri-parametrizzati).
+3. **Anti-duplicazione**: controllare `<state_dir>/history/simulazioni/<slug-materia>.md` (se esiste) e i file già presenti in `<Materia>/Esami/Simulazioni/` (inclusa l'eventuale sottocartella di tipologia): tutti i quesiti, esercizi e casi devono essere **originali** (non copiati né banalmente ri-parametrizzati).
 4. **Campionamento bilanciato (Core + Copertura 360°)** usando il profilo operativo di `report_esami.md` e lo storico in `<state_dir>/history/simulazioni/<slug-materia>.md`:
    - **~60–70% Core (alta frequenza recente)**: argomenti cardine del trend recente del docente, proposti con scenari e sottocasi originali.
    - **~20–30% Rotazione (copertura 360°)**: argomenti a frequenza media/bassa o varianti meno viste dal report che **non sono ancora usciti** nelle simulazioni precedenti, così nell'arco di 4–6 prove si copre tutto il programma d'esame.
@@ -32,7 +32,7 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
 
 ## Fase 3 — Template di stile (solo `latex-pdf`)
 
-- Verificare `<state_dir>/templates/<slug-materia>.tex` (oppure `<slug-materia>_<tipologia>.tex` quando la materia ha tipologie con impaginazioni diverse): se esiste usarlo come base estetica allineata agli appelli recenti; altrimenti crearlo dagli appelli reali (senza testi d'esame) e salvarlo lì. Non mettere mai template o storici in `skills/` né in `Esami/Simulazioni/`.
+- Verificare `<state_dir>/templates/<slug-materia>.tex` (oppure `<slug-materia>_<tipologia>.tex` quando la materia ha tipologie con impaginazioni diverse): se esiste usarlo come base estetica allineata agli appelli recenti; altrimenti crearlo dagli appelli reali (senza testi d'esame) e salvarlo lì (creando `<state_dir>/templates/` on-demand se non esiste ancora). Non mettere mai template o storici in `skills/` né in `Esami/Simulazioni/`.
 
 ## Fase 4 — Progettazione e verifica obbligatoria
 
@@ -52,5 +52,5 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
    - **Separazione netta**: `\clearpage` (in `latex-pdf`, con `\newif\ifshowsolutions \showsolutionstrue` nel preambolo) oppure `doc.add_page_break()` (in `docx`).
    - **Parte 2 — Soluzioni / Griglia di valutazione**: svolgimento completo e motivato di ogni quesito (in `latex-pdf` racchiuso in `\ifshowsolutions ... \fi`).
 3. Generare, validare visivamente/strutturalmente, copiare nella cartella di destinazione in `<Materia>/Esami/Simulazioni/` e pulire temp secondo `<shared_dir>/output-policy.md`.
-4. Aggiornare `<state_dir>/history/simulazioni/<slug-materia>.md` (tipologia, nome file, data di generazione, appelli di riferimento, punteggi e argomenti coperti distinguendo **Core** vs **Rotazione** vs **Variante docente**) ed eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
+4. Aggiornare `<state_dir>/history/simulazioni/<slug-materia>.md` (creando `<state_dir>/history/simulazioni/` on-demand se non esiste ancora; registrare tipologia, nome file, data di generazione, appelli di riferimento, punteggi e argomenti coperti distinguendo **Core** vs **Rotazione** vs **Variante docente**) ed eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
 5. Consegnare il link cliccabile al file e un breve riepilogo della struttura (tipologia, quesiti, argomenti, punteggio, durata) **senza spoilerare risultati o soluzioni** in chat.

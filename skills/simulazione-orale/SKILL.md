@@ -17,7 +17,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_
      - Se `report_esami.md` manca o non contiene la sezione `## Orale` → **attivare automaticamente la skill `radar-esame`** limitatamente alla tipologia `Orale` prima di iniziare l'interrogazione.
      - Se `## Orale` esiste, verificare dal frontmatter YAML se è aggiornato rispetto agli archivi locali; consultare comunque un campione di domande orali recenti reali per replicare fedelmente formulazione, rigore e stile di follow-up del docente.
    - Se invece non esiste alcun archivio orale, procedere direttamente con `Slide/` e `Appunti/` senza bloccarsi.
-4. Controllare `<state_dir>/history/orali/<slug-materia>.md` per evitare domande recenti e riprendere lacune passate.
+4. Controllare `<state_dir>/history/orali/<slug-materia>.md` (se esiste) per evitare domande recenti e riprendere lacune passate.
 5. **Fallback**: se mancano sia domande orali sia materiali del corso, fermarsi e chiedere all'utente di caricarli.
 
 ## Fase 2 — Setup rapido e scaletta bilanciata 360°
@@ -42,4 +42,4 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_
 ## Fase 4 — Valutazione e storico
 
 1. Fornire in chat: voto stimato nella scala configurata (`course.grading_scale`, es. `X/30`), punti di forza e **lacune emerse** collegate ai file locali esatti da ripassare.
-2. Aggiornare `<state_dir>/history/orali/<slug-materia>.md` (mai scrivere trascrizioni/report delle sessioni orali nelle cartelle delle materie) con data, modalità, voto, domande poste, distinzione **Core** vs **Rotazione** vs **Follow-up** e argomenti solidi vs da riprendere.
+2. Aggiornare `<state_dir>/history/orali/<slug-materia>.md` (creando `<state_dir>/history/orali/` on-demand se non esiste ancora; mai scrivere trascrizioni/report delle sessioni orali nelle cartelle delle materie) con data, modalità, voto, domande poste, distinzione **Core** vs **Rotazione** vs **Follow-up** e argomenti solidi vs da riprendere.

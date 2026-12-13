@@ -1,4 +1,7 @@
 # === Stato locale dell'utente (template docenti, storici simulazioni) ===
+.agents/state/
+.claude/state/
+.cursor/state/
 .study-state/
 
 # === Materiali di studio personali e trascrizioni coperte da copyright ===
@@ -6,9 +9,9 @@
 # cartelle di anno/corso (e workspace.config.json) per non esporre nomi di
 # docenti, ID Google Docs / NotebookLM o file personali senza estensione:
 # workspace.config.json
-# Primo Anno/
-# Secondo Anno/
-# Terzo Anno/
+# 1° Anno/
+# 2° Anno/
+# 3° Anno/
 
 **/ai/
 **/Sorgenti/**/*.tex
