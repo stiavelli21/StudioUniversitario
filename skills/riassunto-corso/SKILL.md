@@ -38,8 +38,19 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
 
 - **Sottocartelle di livello on-demand**: creare **solo** quella del livello generato: `Appunti/Riassunti/L1_Mappa/`, `L2_Struttura/` o `L3_Completo/` (e `Sorgenti/<Livello>/` solo per `latex-pdf`, con un unico `.tex` autocontenuto).
 - **Palette comune**: titoli principali (`\section` / `Heading 1`) in bordeaux (`#9E2A2B`), secondari (`\subsection` / `Heading 2-3`) in blu (`#1D4E89`), box coordinati e leggibili anche in B/N.
-  - Per `latex-pdf`: `\documentclass[10pt,a4paper]{article}`, `babel[italian]`, `geometry` (`1.8cm`), `tcolorbox` (`breakable`), `fancyhdr` (`N / Tot`), `\tableofcontents` se `> 3` pagine.
+  - Per `latex-pdf`: `\documentclass[10pt,a4paper]{article}`, `babel[italian]`, `geometry` (`1.8cm`), `tcolorbox` (`breakable`), `fancyhdr` (`N / Tot`).
   - Per `docx`: margini `1.8 cm`, `10.5pt` leggibile, tabelle 1-cella per box strutturati, intestazioni ripetute.
+- **Intestazione, indice e testatina/piè di pagina** (valido per `latex-pdf` e `docx`):
+  - **Nessuna riga grigia di metadati**: non inserire mai righe con `Materia`, `Livello` o `Fonte` sotto il titolo né `Fonte:` nel piè di pagina; il documento deve presentarsi come un semplice riassunto pulito.
+  - **Nessuna sigla di livello esplicita nel documento**: non scrivere mai `L1`, `L2`, `L3` o `Livello ...` né nell'intestazione né in testatina/metadati del file; esprimere il livello di dettaglio **a parole** nel sottotitolo blu, seguito da `:` e dagli argomenti principali in poche parole:
+    - `L1` → `Mappa Concettuale: <argomenti principali>`
+    - `L2` → `Riassunto Strutturato: <argomenti principali>`
+    - `L3` → `Riassunto Completo: <argomenti principali>` (o `Riassunto Dettagliato: ...`)
+  - **Gerarchia e centratura del titolo** (centrato rispetto alla pagina):
+    - **Modulo/argomento**: in cima il nome della materia in **MAIUSCOLO**, rosso (`#9E2A2B`) e grassetto; sotto il titolo del riassunto/modulo in rosso (`#9E2A2B`) e grassetto; sotto il sottotitolo in blu (`#1D4E89`) e grassetto, leggermente più piccolo del titolo (`<Livello a parole>: <argomenti principali>`).
+    - **Intera materia**: un'unica riga di titolo in **MAIUSCOLO**, rosso (`#9E2A2B`) e grassetto con il solo nome della materia, seguita dal sottotitolo blu e grassetto.
+  - **Separazione e Indice**: chiudere l'intestazione con una linea orizzontale, inserire subito l'**indice** (`\tableofcontents` in LaTeX o sommario/indice in `.docx`), chiudere con una seconda linea orizzontale e far iniziare subito dopo il riassunto vero e proprio.
+  - **Testatina e piè di pagina**: testatina pulita (nome materia a sinistra, titolo modulo o livello a parole a destra) e piè di pagina con sola numerazione `Pagina N di Tot`.
 
 ## Fase 4 — Build, verifica, inventario e consegna
 
