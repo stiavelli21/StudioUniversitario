@@ -42,10 +42,10 @@ Questa policy vale per `riassunto-corso`, `guida-esame-scritto` e `simulazione-e
    - In fallback verificare `pandoc` (`pandoc --version`) per convertire Markdown/HTML strutturato in `.docx`.
    - Se manca `python-docx` ma Python è presente e l'utente accetta, installare `pip install python-docx` (oppure generare un `.html`/`.rtf` ben formattato come fallback di emergenza segnalandolo all'utente).
 2. **Cura editoriale e impaginazione Word**:
-   - Margini compatti (`1.8 cm`), font pulito (Calibri, Georgia o Segoe UI `10.5pt`, interlinea `1.15`, spaziatura coerente).
-   - **Gerarchia visiva**: `Heading 1` bordeaux sobrio (`#9E2A2B`), `Heading 2` / `Heading 3` blu (`#1D4E89`).
-   - **Box strutturati** (tabelle a 1 cella con bordo sinistro colorato e sfondo tenue) per *Definizione*, *Norma / Principio / Presupposti*, *Schema / Procedura* e *Attenzione / Trappola d'esame*.
-   - Tabelle comparative con intestazione colorata sobria, bordi puliti e ripetizione intestazione su cambio pagina; interruzione pagina netta (`doc.add_page_break()`) tra traccia d'esame e soluzioni/griglia.
+   - Margini da manuale universitario (`2.2 cm` sup/inf, `2.5 cm` lat), font pulito (**Palatino Linotype** o **Georgia** `10.5pt`, interlinea `1.15`, spaziatura dopo paragrafo coerente `3.5–4 pt`).
+   - **Gerarchia visiva**: `Heading 1` bordeaux sobrio (`#9E2A2B`), `Heading 2` / `Heading 3` blu (`#1D4E89`); tutto il resto (indice/sommario, testo, etichette in maiuscoletto grassetto) in nero e scala di grigi.
+   - **Enunciati e richiami**: **bordo sinistro grigio sottile sul paragrafo** (senza sfondo) per principi, norme, enunciati o spiegazioni portanti; riservare il riquadro con bordo sinistro ambra (`#9A5B13`) e sfondo tenuissimo (`#FDF8F2`) **solo** a rari casi eccezionali / trappole d'esame (evitando di racchiudere il testo ordinario in box colorati).
+   - Tabelle comparative con intestazione sobria, bordi puliti e ripetizione intestazione su cambio pagina; interruzione pagina netta (`doc.add_page_break()`) tra traccia d'esame e soluzioni/griglia.
 3. **Controllo qualità e consegna**:
    - Eseguire uno script Python di validazione in temp sul `.docx` generato per verificare che sia apribile e integro (sezioni/headings attesi, tabelle ben formate e non vuote, interruzioni di pagina tra traccia e soluzioni, assenza di segnaposto non risolti come `TODO`/`TBD`/`{{...}}`). Se `soffice` (LibreOffice) è disponibile, convertire in PDF in temp e ispezionare visivamente l'impaginazione prima della consegna.
    - Copiare il `.docx` validato a destinazione (non serve `Sorgenti/`) ed eliminare subito la directory temporanea.
