@@ -32,7 +32,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 
 ## Fase 3 — Generazione, consegna e inventario
 
-- Destinazione: `<Materia>/Esami/Guide/Guida_Scritto_<slug-materia>.<pdf|docx>` (o `_<slug-parte>.<pdf|docx>`).
+- Destinazione: `<Materia>/Esami/Guide/Guida_Scritto_<slug-materia>.<pdf|docx>` (o `_<slug-parte>.<pdf|docx>`), più (per `latex-pdf`) il relativo sorgente `.tex` unico autocontenuto in `<Materia>/Esami/Guide/Sorgenti/Guida_Scritto_<slug-materia>.tex` (o `_<slug-parte>.tex`).
 - Aprire con una **Mappa Sintetica dello Scritto**; una sezione principale per tipologia (`#9E2A2B`), sottosezioni per varianti/passi (`#1D4E89`) e gli ambienti sobri di `<shared_dir>/editorial-style.md` (zero riquadri colorati invasivi): **`PROCEDURA PASSO-PASSO`** (tra due filetti orizzontali su bianco), **`REGOLA / FORMULA CHIAVE`** (sottile filetto sinistro grigio), **`ESEMPIO`** e **`notaatt`** (barra sinistra ambra `#9A5B13`, max 1–3 richiami critici per documento; `\tableofcontents` / sommario in nero se `> 3` pag.).
 - Generare in directory temporanea, validare e consegnare secondo `<shared_dir>/output-policy.md`.
 - Eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
