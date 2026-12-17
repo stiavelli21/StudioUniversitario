@@ -6,7 +6,7 @@ description: >-
 
 # Trascrizione Affidabile PDF → Markdown + LaTeX (per Agenti AI)
 
-Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `scripts_dir`).
+Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`).
 
 ## Principi non negoziabili
 
@@ -18,7 +18,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `script
 
 ## Fase 1 — Perimetro e destinazione
 
-1. Risolvere `<Materia>/` dalla mappa radice e leggere `<Materia>/<AGENT_DOC>` (se presente).
+1. Risolvere `<Materia>/` dalla mappa radice e leggere `<Materia>/<AGENT_DOC>` (e eventuale `INFO.md` se utile).
 2. Identificare gli specifici `.pdf` richiesti (se *"converti tutto"* su decine di PDF, proporre di procedere per blocchi).
 3. Mappare la destinazione preservando la sottostruttura relativa:
    - `Slide/.../<nome>.pdf` → `<Materia>/ai/Slide/.../<nome>.md`
@@ -67,7 +67,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `script
 
 ## Fase 5 — Aggiornamento inventario e consegna
 
-1. Aggiornare `<Materia>/<AGENT_DOC>` eseguendo:
-   `<scripts_dir>/update_inventory.py --subject "<Materia>"`
+1. Aggiornare `<Materia>/<AGENT_DOC>` eseguendo (risolvendo Python secondo `<shared_dir>/python-verify.md`):
+   `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"`
    (Se `<Materia>/<AGENT_DOC>` manca, proporre `setup-materia` o crearne uno essenziale con i marker `<!-- BEGIN AUTO-INVENTORY -->` / `<!-- END AUTO-INVENTORY -->`.)
 2. Consegnare i link ai `.md` creati e a `<Materia>/<AGENT_DOC>`, con pagine coperte, esito controlli, figure segnalate e integrità dei PDF originali.

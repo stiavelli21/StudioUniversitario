@@ -28,19 +28,19 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 
 1. Raccogliere esclusivamente le **convenzioni, notazioni e terminologia esatte del docente** (es. segni, pedici, definizioni di trasformata, convenzioni, riferimenti normativi o tassonomie).
 2. Eseguire la verifica obbligatoria secondo `<shared_dir>/python-verify.md`:
-   - *Materie quantitative/STEM*: per identità derivate, tabelle, forme chiuse o calcoli di controllo, usare Python nella directory temporanea (`study-agent-kit/verify/`), **emettendo direttamente frammenti LaTeX pronti** (`sympy.latex(...)` o righe di tabella formattate) da incollare nel `.tex` per azzerare i refusi di ricopiatura. Eliminare lo script temporaneo al termine.
+   - *Materie quantitative/STEM*: per identità derivate, tabelle, forme chiuse o calcoli di controllo, usare Python nella directory temporanea (`study-agent-kit/verify/`), emettendo direttamente i frammenti LaTeX/tabelle pronti ed eliminando lo script al termine.
    - *Materie discorsive*: verificare puntualmente ogni articolo, data, autore o requisito sulle fonti locali (zero citazioni a memoria).
 
 ## Fase 3 — Generazione in directory temporanea (`study-agent-kit/scheda-formulario/<slug-materia>/`)
 
 - **Destinazione finale**: `<Materia>/Appunti/Formulari/` (creata on-demand), con nome `Formulario_<slug-materia>.<pdf|docx>` per materie quantitative oppure `Scheda_<slug-materia>.<pdf|docx>` per materie discorsive (aggiungendo `_<slug-modulo>` se richiesta solo su un modulo/compitino).
 - **Layout compatto** (variante compatta di `<shared_dir>/editorial-style.md`, senza indice/sommario):
-  - *`latex-pdf`*: `\documentclass[8pt,a4paper]{extarticle}` (fallback `9pt` `article`), Palatino (`newpxtext` + `[vvarbb]{newpxmath}`, senza `amssymb`), margini stretti (`0.8cm–1.0cm`), `multicol` (2 o 3 colonne), `amsmath`, `mathtools`, `booktabs`, `xcolor`, `titlesec`, `enumitem` (più `tikz`/`circuitikz`/`pgfplots` solo per micro-schemi essenziali); zero box colorati invasivi, filetti sottili, maiuscoletto per le etichette, `#9E2A2B` per intestazioni di blocco e `#1D4E89` per sottoblocchi.
-  - *`docx`*: A4 a 2 colonne, margini `1.0 cm`, Palatino Linotype (fallback Georgia) `8.5–9pt`, interlinea compatta (`1.05`), tabelle sinottiche pulite, intestazioni `#9E2A2B` / `#1D4E89` e corpo in nero/grigi.
+  - *`latex-pdf`*: `\documentclass[8pt,a4paper]{extarticle}` (fallback `9pt` `article`), margini `0.8cm–1.0cm`, `multicol` (2 o 3 colonne), `amsmath`, `mathtools`, `booktabs`, `titlesec`, `enumitem` (più `tikz`/`circuitikz`/`pgfplots` solo per micro-schemi essenziali).
+  - *`docx`*: A4 a 2 colonne, margini `1.0 cm`, Palatino Linotype (fallback Georgia) `8.5–9pt`, interlinea compatta (`1.05`), tabelle sinottiche pulite.
 
 ## Fase 4 — Validazione, consegna e inventario
 
 1. Seguire `<shared_dir>/output-policy.md`: generare e validare nella directory temporanea (ispezionando visivamente **tutte** le pagine del PDF o l'integrità/impaginazione del `.docx`, verificando assenza di overflow di colonna, tagli o sovrapposizioni). Se necessario ricalibrare spaziatura/colonne e rigenerare.
 2. Copiare a destinazione **esclusivamente il file finale validato** in `<Materia>/Appunti/Formulari/` e rimuovere la directory temporanea.
-3. Eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
+3. Eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).
 4. Rispondere con il link cliccabile al file creato, il numero di pagine/colonne e l'elenco sintetico delle sezioni coperte (segnalando eventualmente ciò che è stato escluso per rispettare il limite di pagine).

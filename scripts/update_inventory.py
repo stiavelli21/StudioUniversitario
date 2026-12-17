@@ -5,12 +5,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
-import tempfile
-import time
 from pathlib import Path
+
+from _common import atomic_write_text
 
 BEGIN_MARKER = "<!-- BEGIN AUTO-INVENTORY -->"
 END_MARKER = "<!-- END AUTO-INVENTORY -->"
@@ -27,42 +26,6 @@ def safe_read_text(path: Path) -> str | None:
     except (OSError, UnicodeDecodeError) as exc:
         print(f"WARN: cannot read '{path}': {exc}", file=sys.stderr)
         return None
-
-
-def atomic_write_text(path: Path, content: str) -> None:
-    tmp_path: Path | None = None
-    try:
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            newline="\n",
-            dir=path.parent,
-            prefix=f".{path.name}.",
-            suffix=".tmp",
-            delete=False,
-        ) as fh:
-            fh.write(content)
-            fh.flush()
-            os.fsync(fh.fileno())
-            tmp_path = Path(fh.name)
-
-        last_err: OSError | None = None
-        for attempt in range(4):
-            try:
-                os.replace(tmp_path, path)
-                tmp_path = None
-                return
-            except PermissionError as exc:
-                last_err = exc
-                time.sleep(0.15 * (attempt + 1))
-        if last_err is not None:
-            raise last_err
-    finally:
-        if tmp_path is not None and tmp_path.exists():
-            try:
-                tmp_path.unlink()
-            except OSError:
-                pass
 
 
 def md_code(text: str, in_table: bool = False) -> str:
@@ -190,8 +153,9 @@ def render_dir_tree(dir_path: Path, rel_display: str, indent: int, lines: list[s
     if len(files) > 15:
         anomalies = [f.name for f in files if is_anomalous_name(f.name)]
         extra = f"; nomi particolari: {', '.join(md_code(a) for a in anomalies)}" if anomalies else ""
+        colon = ":" if subdirs else ""
         lines.append(
-            f"{pad}- {md_code(f'{rel_display}/')} ({len(files)} file: {md_code(files[0].name)} … {md_code(files[-1].name)}{extra}):"
+            f"{pad}- {md_code(f'{rel_display}/')} ({len(files)} file: {md_code(files[0].name)} … {md_code(files[-1].name)}{extra}){colon}"
         )
     elif files and not subdirs:
         joined = ", ".join(format_file_label(f) for f in files)

@@ -28,7 +28,7 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
 
 ## Fase 1 — Perimetro, riutilizzo `L1` e lettura per sezioni
 
-1. Individuare `<Materia>/` dalla mappa radice e leggere `<Materia>/<AGENT_DOC>`.
+1. Individuare `<Materia>/` dalla mappa radice e leggere `<Materia>/<AGENT_DOC>` (più eventuale `<Materia>/INFO.md`).
 2. Confermare livello (`L1`/`L2`/`L3`) e fonti (`Slide/`, `Appunti/`, `.gdoc` via `gdrive`/`gdocs` se abilitati).
 3. **Riutilizzo `L1`**: per `L2`/`L3`, se esiste già un `L1` sullo stesso perimetro (`Appunti/Riassunti/L1_Mappa/` o `Sorgenti/L1_Mappa/`), leggerlo prima e riutilizzarne l'ossatura.
 4. **Modularità**: per corsi estesi (`L3` o `L2` multi-modulo), chiedere se preferisce un file unico (`Riassunto_<Liv>_<slug>`) o 1 file per modulo (`Riassunto_<Liv>_01_<slug>`).
@@ -45,7 +45,7 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
 ## Fase 3 — Destinazione e stile
 
 - **Sottocartelle di livello on-demand**: creare **solo** quella del livello generato: `Appunti/Riassunti/L1_Mappa/`, `L2_Struttura/` o `L3_Completo/` (e `Sorgenti/<Livello>/` solo per `latex-pdf`, con un unico `.tex` autocontenuto).
-- **Standard editoriale comune (niente riquadri colorati invasivi)**: seguire integralmente `<shared_dir>/editorial-style.md` (separazione navigazione `#9E2A2B`/`#1D4E89` e contenuto in nero/grigi senza box colorati invasivi, font Palatino / Palatino Linotype, margini `2.2cm`/`2.5cm`, etichette in maiuscoletto grassetto, filetto verticale grigio per teoremi/principi/enunciati, `notaatt` ambra solo per 1–3 casi eccezionali, indice cliccabile in nero).
+- **Standard editoriale comune**: seguire integralmente `<shared_dir>/editorial-style.md` (separazione navigazione/contenuto, zero box colorati invasivi, Palatino / Palatino Linotype, etichette in maiuscoletto grassetto, indice cliccabile in nero).
 - **Regole specifiche per `riassunto-corso` su intestazione e testatina** (valide per `latex-pdf` e `docx`):
   - **Nessuna riga grigia di metadati**: non inserire mai righe con `Materia`, `Livello` o `Fonte` sotto il titolo né `Fonte:` nel piè di pagina; il documento deve presentarsi come un semplice riassunto pulito.
   - **Nessuna sigla di livello esplicita nel documento**: non scrivere mai `L1`, `L2`, `L3` o `Livello ...` né nell'intestazione né in testatina/metadati del file; esprimere il livello di dettaglio **a parole** nel sottotitolo blu, seguito da `:` e dagli argomenti principali in poche parole:
@@ -61,5 +61,5 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
 ## Fase 4 — Build, verifica, inventario e consegna
 
 1. Generare, validare (verifica visiva PDF o controllo integrità `.docx`), copiare a destinazione e pulire la directory temporanea secondo `<shared_dir>/output-policy.md`.
-2. Eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
+2. Eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).
 3. Consegnare i link cliccabili ai file creati, livello generato, fonti coperte, mappa sezioni e numero di pagine.

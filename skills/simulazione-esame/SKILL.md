@@ -16,7 +16,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 4. **Fallback**: se non esistono esami leggibili né fonti esterne configurate, **fermarsi** e chiedere all'utente se caricare un appello di riferimento o procedere con un layout universitario standard.
 5. **Check obbligatorio su `<Materia>/Esami/report_esami.md`**:
    - Se `report_esami.md` non esiste, oppure manca la sezione relativa alla tipologia richiesta → **attivare automaticamente la skill `radar-esame`** per generare/completare il report prima di progettare la prova.
-   - Se il report esiste, verificare dal frontmatter YAML (`ultimo_appello_incluso`, `n_appelli`) se in `Esami/` sono presenti nuovi appelli della tipologia richiesta non ancora inclusi; in caso affermativo, aggiornare prima la sezione relativa con `radar-esame`.
+   - Se il report esiste, verificare dal frontmatter YAML (`dettaglio_tipologie.<Tipologia>.ultimo_appello_incluso` e `n_appelli`) se in `Esami/` sono presenti nuovi appelli della tipologia richiesta non ancora inclusi; in caso affermativo, aggiornare prima la sezione relativa con `radar-esame`.
 
 ## Fase 2 — Verifica diretta sugli appelli recenti, anti-duplicazione e campionamento 360°
 
@@ -53,5 +53,5 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
    - **Separazione netta**: `\clearpage` (in `latex-pdf`, con `\newif\ifshowsolutions \showsolutionstrue` nel preambolo) oppure `doc.add_page_break()` (in `docx`).
    - **Parte 2 — Soluzioni / Griglia di valutazione**: svolgimento completo e motivato di ogni quesito (in `latex-pdf` racchiuso in `\ifshowsolutions ... \fi`).
 3. Generare, validare visivamente/strutturalmente, copiare nella cartella di destinazione in `<Materia>/Esami/Simulazioni/` e pulire temp secondo `<shared_dir>/output-policy.md`.
-4. Aggiornare `<state_dir>/history/simulazioni/<slug-materia>.md` (creando `<state_dir>/history/simulazioni/` on-demand se non esiste ancora; registrare tipologia, nome file, data di generazione, appelli di riferimento, punteggi e argomenti coperti distinguendo **Core** vs **Rotazione** vs **Variante docente**) ed eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
+4. Aggiornare `<state_dir>/history/simulazioni/<slug-materia>.md` (creando `<state_dir>/history/simulazioni/` on-demand se non esiste ancora; registrare tipologia, nome file, data di generazione, appelli di riferimento, punteggi e argomenti coperti distinguendo **Core** vs **Rotazione** vs **Variante docente**) ed eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).
 5. Consegnare il link cliccabile al file e un breve riepilogo della struttura (tipologia, quesiti, argomenti, punteggio, durata) **senza spoilerare risultati o soluzioni** in chat.

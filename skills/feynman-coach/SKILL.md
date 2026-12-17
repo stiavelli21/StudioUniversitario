@@ -15,7 +15,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_
 
 ## Fase 1 — Materia, concetto e fonti
 
-1. Risolvere `<Materia>/` dalla mappa radice e leggere `<Materia>/<AGENT_DOC>`.
+1. Risolvere `<Materia>/` dalla mappa radice e leggere `<Materia>/<AGENT_DOC>` (più eventuale `<Materia>/INFO.md`).
 2. Individuare il concetto, teorema, istituto o meccanismo scelto dall'utente (chiedere chiarimenti se la materia o l'argomento sono ambigui).
 3. Caricare dalle fonti reali (`ai/**/*.md` via `AUTO-TOC` + `StartLine`/`EndLine` e `grep`, oppure `Slide/`/`Appunti/`) **definizioni, ipotesi/presupposti, notazione/terminologia e passaggi esatti** dell'argomento scelto. Non rivelare ancora le fonti o la risposta corretta all'utente.
 4. Controllare `<state_dir>/history/feynman/<slug-materia>.md` (se esiste) per riprendere eventuali concetti rimasti fragili in sessioni precedenti.

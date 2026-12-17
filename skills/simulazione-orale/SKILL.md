@@ -15,7 +15,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_
 3. **Check su `<Materia>/Esami/report_esami.md` (solo se esistono archivi di domande orali reali)**:
    - Se sono presenti file in `Esami/Orali/` o `.gdoc` sulle domande orali:
      - Se `report_esami.md` manca o non contiene la sezione `## Orale` → **attivare automaticamente la skill `radar-esame`** limitatamente alla tipologia `Orale` prima di iniziare l'interrogazione.
-     - Se `## Orale` esiste, verificare dal frontmatter YAML se è aggiornato rispetto agli archivi locali; consultare comunque un campione di domande orali recenti reali per replicare fedelmente formulazione, rigore e stile di follow-up del docente.
+     - Se `## Orale` esiste, verificare dal frontmatter YAML (`dettaglio_tipologie.Orale`) se è aggiornato rispetto agli archivi locali; consultare comunque un campione di domande orali recenti reali per replicare fedelmente formulazione, rigore e stile di follow-up del docente.
    - Se invece non esiste alcun archivio orale, procedere direttamente con `Slide/` e `Appunti/` senza bloccarsi.
 4. Controllare `<state_dir>/history/orali/<slug-materia>.md` (se esiste) per evitare domande recenti e riprendere lacune passate.
 5. **Fallback**: se mancano sia domande orali sia materiali del corso, fermarsi e chiedere all'utente di caricarli.

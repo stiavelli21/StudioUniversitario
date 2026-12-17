@@ -86,5 +86,5 @@ dettaglio_tipologie:
 
 ## Fase 4 — Inventario e consegna
 
-1. Eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
+1. Eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).
 2. Consegnare all'utente il link cliccabile a `report_esami.md` e un riepilogo conciso dei risultati principali (top argomenti, cambi recenti, anomalie più interessanti).

@@ -15,8 +15,8 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 
 ## Fase 1 — Raccolta appelli scritti
 
-1. Risolvere `<Materia>/` dalla mappa radice; leggere `<Materia>/<AGENT_DOC>` ed eventuale `<Materia>/Esami/<AGENT_DOC>`.
-2. Campionare **5–8 appelli recenti** (ultimi 2–3 anni) da `Esami/` (`Scritti/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), preferendo `ai/Esami/*.md` (via `AUTO-TOC`) e le soluzioni ufficiali del docente. Consultare `.gdoc` o `notebooklm-mcp` se abilitati e pertinenti.
+1. Risolvere `<Materia>/` dalla mappa radice; leggere `<Materia>/<AGENT_DOC>`, eventuale `<Materia>/Esami/<AGENT_DOC>` ed eventuali `INFO.md`/`INFO_*.md`.
+2. Se `<Materia>/Esami/report_esami.md` è già presente, consultarlo prima come mappa interna di tipologie e varianti; campionare comunque **5–8 appelli recenti** (ultimi 2–3 anni) da `Esami/` (`Scritti/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), preferendo `ai/Esami/*.md` (via `AUTO-TOC`) e le soluzioni ufficiali del docente. Consultare `.gdoc` o `notebooklm-mcp` se abilitati e pertinenti.
 3. **Fallback**: se non esistono prove scritte leggibili né fonti esterne sugli scritti, **fermarsi** e avvisare l'utente.
 
 ## Fase 2 — Classificazione tipologie e verifica
@@ -28,12 +28,12 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
    - **Procedura passo-passo** deterministica (scelta, tie-breaking, arresto, formato risposta);
    - **Micro-esempio guidato**;
    - **Errori tipici e checklist pre-consegna**.
-3. **Verifica obbligatoria** (`<shared_dir>/python-verify.md`): per materie quantitative/STEM verificare tutti i conti in Python nella directory temporanea, emettendo direttamente frammenti LaTeX/tabelle pronte per azzerare i refusi di ricopiatura; per materie discorsive verificare riferimenti normativi/concettuali e griglie.
+3. **Verifica obbligatoria** (`<shared_dir>/python-verify.md`): per materie quantitative/STEM verificare tutti i conti in Python nella directory temporanea (emettendo direttamente i frammenti LaTeX/tabelle pronti ed eliminando lo script al termine); per materie discorsive verificare riferimenti normativi/concettuali e griglie.
 
 ## Fase 3 — Generazione, consegna e inventario
 
 - Destinazione: `<Materia>/Esami/Guide/Guida_Scritto_<slug-materia>.<pdf|docx>` (o `_<slug-parte>.<pdf|docx>`), più (per `latex-pdf`) il relativo sorgente `.tex` unico autocontenuto in `<Materia>/Esami/Guide/Sorgenti/Guida_Scritto_<slug-materia>.tex` (o `_<slug-parte>.tex`).
-- Aprire con una **Mappa Sintetica dello Scritto**; una sezione principale per tipologia (`#9E2A2B`), sottosezioni per varianti/passi (`#1D4E89`) e gli ambienti sobri di `<shared_dir>/editorial-style.md` (zero riquadri colorati invasivi): **`PROCEDURA PASSO-PASSO`** (tra due filetti orizzontali su bianco), **`REGOLA / FORMULA CHIAVE`** (sottile filetto sinistro grigio), **`ESEMPIO`** e **`notaatt`** (barra sinistra ambra `#9A5B13`, max 1–3 richiami critici per documento; `\tableofcontents` / sommario in nero se `> 3` pag.).
+- Aprire con una **Mappa Sintetica dello Scritto**; una sezione principale per tipologia, sottosezioni per varianti/passi e gli ambienti di `<shared_dir>/editorial-style.md` (**`PROCEDURA PASSO-PASSO`**, **`REGOLA / FORMULA CHIAVE`**, **`ESEMPIO`** e **`notaatt`** per max 1–3 richiami critici; `\tableofcontents`/sommario se `> 3` pag.).
 - Generare in directory temporanea, validare e consegnare secondo `<shared_dir>/output-policy.md`.
-- Eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
+- Eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).
 - Rispondere con il link al file creato, gli appelli analizzati, le tipologie individuate e cosa è stato escluso perché non da scritto.

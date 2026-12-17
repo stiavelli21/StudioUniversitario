@@ -6,7 +6,7 @@ description: >-
 
 # Setup e Indicizzazione Materia
 
-Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `scripts_dir`, `hierarchy`, `output` e `integrations`.
+Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `shared_dir`, `scripts_dir`, `hierarchy`, `output` e `integrations` (usando `<shared_dir>/python-verify.md` per l'esecuzione degli script).
 
 ## Fase 1 — Individuazione e audit locale
 
@@ -29,8 +29,8 @@ Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricav
    <!-- BEGIN AUTO-INVENTORY -->
    <!-- END AUTO-INVENTORY -->
    ```
-3. Popolare automaticamente l'inventario eseguendo:
-   `<scripts_dir>/update_inventory.py --subject "<Materia>"`
+3. Popolare automaticamente l'inventario eseguendo (risolvendo Python secondo `<shared_dir>/python-verify.md`):
+   `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"`
 
 ## Fase 4 — Allineamento `<AGENT_DOC>` radice e consegna
 

@@ -5,13 +5,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
-import tempfile
-import time
 from dataclasses import dataclass
 from pathlib import Path
+
+from _common import atomic_write_text
 
 BEGIN_MARKER = "<!-- BEGIN AUTO-TOC -->"
 END_MARKER = "<!-- END AUTO-TOC -->"
@@ -91,42 +90,6 @@ class Heading:
     title: str
     line_idx: int
     page: int
-
-
-def atomic_write_text(path: Path, content: str) -> None:
-    tmp_path: Path | None = None
-    try:
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            newline="\n",
-            dir=path.parent,
-            prefix=f".{path.name}.",
-            suffix=".tmp",
-            delete=False,
-        ) as fh:
-            fh.write(content)
-            fh.flush()
-            os.fsync(fh.fileno())
-            tmp_path = Path(fh.name)
-
-        last_err: OSError | None = None
-        for attempt in range(4):
-            try:
-                os.replace(tmp_path, path)
-                tmp_path = None
-                return
-            except PermissionError as exc:
-                last_err = exc
-                time.sleep(0.15 * (attempt + 1))
-        if last_err is not None:
-            raise last_err
-    finally:
-        if tmp_path is not None and tmp_path.exists():
-            try:
-                tmp_path.unlink()
-            except OSError:
-                pass
 
 
 def find_workspace_root(explicit_root: str | None) -> tuple[Path, set[str]]:
@@ -531,7 +494,7 @@ def find_all_transcripts(root: Path, ignored_root_dirs: set[str]) -> list[Path]:
             continue
         if any(part.startswith(".") for part in rel_parts):
             continue
-        if "ai" in rel_parts:
+        if "ai" in rel_parts[:-1]:
             files.append(p)
     return files
 

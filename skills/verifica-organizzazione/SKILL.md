@@ -6,17 +6,17 @@ description: >-
 
 # Verifica Organizzazione Workspace
 
-Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`, `hierarchy`, `output.format`).
+Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`, `hierarchy`, `output.format`) e seguire `<shared_dir>/python-verify.md` per l'esecuzione degli script.
 
 ## Schema di riferimento atteso
 
 1. **Radice / Anno / Periodo**: solo cartelle previste da `hierarchy` (con nomenclatura rigorosa `<N>° Anno`, es. `1° Anno`, `2° Anno`, e `<N>° <Periodo>`, es. `1° Semestre`, `2° Semestre`, o periodo analogo), file di config (`workspace.config.json`, `<AGENT_DOC>`, `<skills_dir>/`, `<shared_dir>/`, `<scripts_dir>/`, `<state_dir>/` se già creata on-demand, `README.md`, `LICENSE`). Vietati file di studio sciolti.
-2. **Materia (`<Materia>/`)**: cartelle `hierarchy.subject_folders` + `ai/` (salvo eccezioni documentate in `<Materia>/<AGENT_DOC>`). Alla radice ammessi solo `<AGENT_DOC>`, `README.*` e documenti ufficiali di programma/regole.
+2. **Materia (`<Materia>/`)**: cartelle `hierarchy.subject_folders` + `ai/` (salvo eccezioni documentate in `<Materia>/<AGENT_DOC>`). Alla radice ammessi solo `<AGENT_DOC>`, `INFO.md`, eventuali `README.*` legacy e documenti ufficiali di programma/regole.
 3. **Sottocartelle**:
    - `Slide/`: materiale ufficiale del docente.
    - `Appunti/`: appunti personali, più `Appunti/Riassunti/<Livello>/` (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/` + eventuali file legacy in radice `Riassunti/`) e `Appunti/Formulari/` (on-demand) in `.pdf` o `.docx`, oltre a `Appunti/Riassunti/Sorgenti/<Livello>/` per i `.tex` (solo `latex-pdf`).
    - `Esami/`: prove reali (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), `<AGENT_DOC>`, `report_esami.md` (generato da `radar-esame`), `.gdoc`, più `Esami/Simulazioni/` (direttamente o in sottocartelle per tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` con soli `.pdf`/`.docx`) ed `Esami/Guide/` (`.pdf` o `.docx`), oltre a `Esami/Guide/Sorgenti/` per i `.tex` (solo `latex-pdf`).
-   - `ai/`: solo `.md` in `ai/Slide/` e `ai/Esami/`.
+   - `ai/`: solo `.md` in `ai/Slide/`, `ai/Appunti/` e `ai/Esami/`.
 4. **Pulizia e formati**: nessun residuo LaTeX (`.aux`, `.log`, `.out`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`, `.nav`, `.snm`) o script temporaneo Python nel workspace; nessun `.md` destinato all'utente (ammessi i file informativi condivisi Utente + AI `INFO.md` / `INFO_*.md` / `Esami/report_esami.md` e i `.md` originali protetti).
 
 ## Fase 1 — Perimetro ed eccezioni
@@ -42,7 +42,7 @@ Inventariare file e cartelle (escludendo `.git/`, `<skills_dir>/`, `<shared_dir>
 ## Fase 4 — Esecuzione e aggiornamento inventari
 
 1. Applicare i soli Casi Certi e verificarne l'esito.
-2. Eseguire `<scripts_dir>/update_inventory.py --all` per riallineare tutti i `<Materia>/<AGENT_DOC>`.
+2. Eseguire `<python> <scripts_dir>/update_inventory.py --all` (risolvendo Python secondo `<shared_dir>/python-verify.md`) per riallineare tutti i `<Materia>/<AGENT_DOC>`.
 
 ## Fase 5 — Report
 
