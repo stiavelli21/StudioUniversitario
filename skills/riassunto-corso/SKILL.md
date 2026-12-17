@@ -6,7 +6,7 @@ description: >-
 
 # Riassunti del Corso a 3 Livelli (`latex-pdf` o `docx`)
 
-Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `output.format`, `integrations`), `<Materia>/<AGENT_DOC>` (eventuale override formato) e seguire `<shared_dir>/output-policy.md` e (per esempi numerici o riferimenti svolti ex novo) `<shared_dir>/python-verify.md`.
+Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `output.format`, `integrations`), `<Materia>/<AGENT_DOC>` (eventuale override formato) e seguire `<shared_dir>/output-policy.md`, `<shared_dir>/editorial-style.md` e (per esempi numerici o riferimenti svolti ex novo) `<shared_dir>/python-verify.md`.
 
 ## 3 Livelli di dettaglio (calibrazione sulla densità informativa)
 
@@ -14,9 +14,17 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
 
 | Livello | Uso | Cosa include (STEM e Umanistiche) | Cosa esclude |
 |---|---|---|---|
-| **`L1 — Mappa`** | Visione d'insieme (1–2h) | Architettura, macro-blocchi, dipendenze, concetti/teoremi/istituti in 1 riga | Dimostrazioni, formule secondarie, conti, esempi |
+| **`L1 — Mappa`** | Primo approccio da zero (1–2h) | Spiegazione intuitiva per chi non ha mai studiato l'argomento: architettura, macro-blocchi, collegamenti, a cosa serve ogni concetto/istituto, termini tecnici chiariti in parole semplici, micro-esempi/analogie brevi | Dimostrazioni, formule secondarie, conti, esercizi/casi articolati, gergo non spiegato |
 | **`L2 — Struttura`** | Ossatura operativa (2–4gg) | Definizioni chiave, enunciati/norme con ipotesi/presupposti, formule/principi, idea algoritmi, confronti, link esami | Dimostrazioni estese, algebra lunga, casi articolati |
 | **`L3 — Completo`** | Padronanza totale (4–5 sett.) | Tutto senza tagli: definizioni formali, teoremi/norme con **tutte le ipotesi/presupposti** e dimostrazioni o ratio portanti, algoritmi passo-passo, esempi/casi svolti, trappole d'esame | Prosa riempitiva, ripetizioni, concetti assenti nelle fonti |
+
+### Principi di scrittura per `L1 — Mappa` (approccio "primo benvenuto")
+
+- **Destinatario a conoscenza zero**: scrivere come se ci si rivolgesse a qualcuno che incontra per la prima volta quell'argomento o quella materia. `L1` è il primo benvenuto allo studio: serve a orientarsi e capire il quadro prima di approfondire, non è uno schema telegrafico per chi ha già studiato.
+- **Sintesi al servizio della chiarezza**: condensare il materiale senza mai tagliare ciò che serve a farlo capire. Meglio 2–3 frasi scorrevoli che spiegano *cos'è* un concetto e *perché esiste* piuttosto che una riga compressa all'osso ma criptica.
+- **Nessun termine dato per scontato**: ogni termine tecnico, sigla, notazione o categoria giuridica/scientifica introdotta va tradotta subito in linguaggio accessibile, chiarendo quale problema risolve e come si collega ai blocchi precedenti e successivi.
+- **Intuizione prima del formalismo**: privilegiare il filo logico (problema/contesto → idea/ratio → soluzione) e, davanti a concetti astratti, usare una micro-analogia o un esempio lampo di 1–2 righe invece di definizioni formali a freddo.
+- **Confine con `L2`/`L3`**: lasciare fuori dimostrazioni, casi particolari, calcoli ed esercizi svolti; al termine della lettura di `L1`, lo studente deve avere chiaro *di cosa parla la materia, a cosa servono i suoi concetti principali e come stanno insieme*.
 
 ## Fase 1 — Perimetro, riutilizzo `L1` e lettura per sezioni
 
@@ -37,16 +45,8 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
 ## Fase 3 — Destinazione e stile
 
 - **Sottocartelle di livello on-demand**: creare **solo** quella del livello generato: `Appunti/Riassunti/L1_Mappa/`, `L2_Struttura/` o `L3_Completo/` (e `Sorgenti/<Livello>/` solo per `latex-pdf`, con un unico `.tex` autocontenuto).
-- **Standard editoriale comune (niente riquadri colorati invasivi)**:
-  - **Separazione navigazione / contenuto**: usare i colori solo per l'orientamento strutturale e mantenere il corpo in **nero e scala di grigi**, così da non abituare l'occhio e preservare il risalto:
-    - **Rosso spento (`#9E2A2B`)**: solo titolo principale e macroargomenti (`\section` / `Heading 1`).
-    - **Blu sobrio (`#1D4E89`)**: solo sottotitolo e sottoargomenti (`\subsection`/`\subsubsection` / `Heading 2-3`).
-    - **Nero e grigi**: tutto il resto, inclusi **indice/sommario** (voci in nero, cliccabili), grassetti chiave ed etichette in **maiuscoletto grassetto** (`DEFINIZIONE`, `TEOREMA`, `PRINCIPIO`, `ESEMPIO`, ecc.).
-    - **Sottile linea verticale grigia a sinistra** (senza sfondo) per teoremi, enunciati, norme/principi o spiegazioni importanti.
-    - **Ambra/ocra (`#9A5B13`)**: riservato **solo a casi eccezionali** (max 1–3 richiami/trappole d'esame per documento: barra sinistra ambra + sfondo tenuissimo, senza barra colorata in testa).
-  - **Attuazione `latex-pdf`** (materie formali e discorsive): `\documentclass[10pt,a4paper]{article}`, `babel[italian]`, `amsmath`, `amsthm`, `mathtools`, **Palatino** (`newpxtext` + `[vvarbb]{newpxmath}`, senza `amssymb`), `geometry` (`top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.5cm, headheight=14pt`), `\linespread{1.08}`, `\parindent=0pt`, `\parskip=3.5pt`, `enumitem` (`itemsep=2pt, topsep=2pt, parsep=0pt`), `booktabs` (`\arraystretch` `1.15`), `titlesec` (`nobottomtitles*`), `hyperref` (`linkcolor=black`), `fancyhdr` (`N / Tot`). Ambienti `amsthm` con `\textbf{\textsc{...}}`, filetto grigio `1.4pt` sui teoremi/enunciati portanti, algoritmi tra due filetti orizzontali su sfondo bianco, `notaatt` ambra solo per eccezioni.
-  - **Attuazione `docx`** (materie umanistiche / discorsive / giuridiche / mediche): font **Palatino Linotype** (fallback **Georgia**, `10.5pt`), margini `2.2 cm` sup/inf e `2.5 cm` lat, interlinea `1.15`, spaziatura dopo paragrafo `3.5–4 pt`, sommario/indice in nero, etichette in **maiuscoletto grassetto** (o grassetto compatto) per `DEFINIZIONE`, `PRINCIPIO / NORMA`, `CONCETTO CHIAVE`, `ESEMPIO / CASO`, **bordo sinistro grigio sottile sul paragrafo** (senza sfondo) per enunciati, principi, citazioni o spiegazioni portanti, e riquadro sobrio con bordo sinistro ambra (`#9A5B13`) e sfondo tenuissimo (`#FDF8F2`) **solo** per rari avvisi critici (evitando di chiudere tutto il testo in tabelle-box colorate).
-- **Intestazione, indice e testatina/piè di pagina** (valido per `latex-pdf` e `docx`):
+- **Standard editoriale comune (niente riquadri colorati invasivi)**: seguire integralmente `<shared_dir>/editorial-style.md` (separazione navigazione `#9E2A2B`/`#1D4E89` e contenuto in nero/grigi senza box colorati invasivi, font Palatino / Palatino Linotype, margini `2.2cm`/`2.5cm`, etichette in maiuscoletto grassetto, filetto verticale grigio per teoremi/principi/enunciati, `notaatt` ambra solo per 1–3 casi eccezionali, indice cliccabile in nero).
+- **Regole specifiche per `riassunto-corso` su intestazione e testatina** (valide per `latex-pdf` e `docx`):
   - **Nessuna riga grigia di metadati**: non inserire mai righe con `Materia`, `Livello` o `Fonte` sotto il titolo né `Fonte:` nel piè di pagina; il documento deve presentarsi come un semplice riassunto pulito.
   - **Nessuna sigla di livello esplicita nel documento**: non scrivere mai `L1`, `L2`, `L3` o `Livello ...` né nell'intestazione né in testatina/metadati del file; esprimere il livello di dettaglio **a parole** nel sottotitolo blu, seguito da `:` e dagli argomenti principali in poche parole:
     - `L1` → `Mappa Concettuale: <argomenti principali>`

@@ -6,7 +6,7 @@ description: >-
 
 # Guida Pratica all'Esame Scritto (`latex-pdf` o `docx`)
 
-Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `output.format`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md` e `<shared_dir>/python-verify.md`.
+Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `output.format`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md`, `<shared_dir>/editorial-style.md` e `<shared_dir>/python-verify.md`.
 
 ## Principio editoriale
 
@@ -28,12 +28,12 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
    - **Procedura passo-passo** deterministica (scelta, tie-breaking, arresto, formato risposta);
    - **Micro-esempio guidato**;
    - **Errori tipici e checklist pre-consegna**.
-3. **Verifica obbligatoria** (`<shared_dir>/python-verify.md`): per materie quantitative/STEM verificare tutti i conti in Python nella directory temporanea; per materie discorsive verificare riferimenti normativi/concettuali e griglie.
+3. **Verifica obbligatoria** (`<shared_dir>/python-verify.md`): per materie quantitative/STEM verificare tutti i conti in Python nella directory temporanea, emettendo direttamente frammenti LaTeX/tabelle pronte per azzerare i refusi di ricopiatura; per materie discorsive verificare riferimenti normativi/concettuali e griglie.
 
 ## Fase 3 — Generazione, consegna e inventario
 
 - Destinazione: `<Materia>/Esami/Guide/Guida_Scritto_<slug-materia>.<pdf|docx>` (o `_<slug-parte>.<pdf|docx>`).
-- Aprire con una **Mappa Sintetica dello Scritto**; una sezione principale per tipologia (`#9E2A2B`), sottosezioni per varianti/passi (`#1D4E89`), box distinti per *Procedura*, *Regola/Formula Chiave* ed *Errori Frequenti* (`\tableofcontents` se `> 3` pag. in LaTeX).
+- Aprire con una **Mappa Sintetica dello Scritto**; una sezione principale per tipologia (`#9E2A2B`), sottosezioni per varianti/passi (`#1D4E89`) e gli ambienti sobri di `<shared_dir>/editorial-style.md` (zero riquadri colorati invasivi): **`PROCEDURA PASSO-PASSO`** (tra due filetti orizzontali su bianco), **`REGOLA / FORMULA CHIAVE`** (sottile filetto sinistro grigio), **`ESEMPIO`** e **`notaatt`** (barra sinistra ambra `#9A5B13`, max 1–3 richiami critici per documento; `\tableofcontents` / sommario in nero se `> 3` pag.).
 - Generare in directory temporanea, validare e consegnare secondo `<shared_dir>/output-policy.md`.
 - Eseguire `<scripts_dir>/update_inventory.py --subject "<Materia>"`.
 - Rispondere con il link al file creato, gli appelli analizzati, le tipologie individuate e cosa è stato escluso perché non da scritto.

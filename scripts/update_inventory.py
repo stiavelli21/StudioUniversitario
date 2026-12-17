@@ -275,6 +275,7 @@ def render_pdf_vs_md_table(subject_dir: Path, subject_folders: list[str], lines:
                 rel_to_subject.startswith("Esami/Simulazioni/")
                 or rel_to_subject.startswith("Esami/Guide/")
                 or rel_to_subject.startswith("Appunti/Riassunti/")
+                or rel_to_subject.startswith("Appunti/Formulari/")
             ):
                 continue
             pdfs_by_dir.setdefault(pdf.parent, []).append(pdf)

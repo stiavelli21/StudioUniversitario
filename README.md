@@ -27,7 +27,11 @@ Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/
 
 - **Creare riassunti su 3 livelli di dettaglio (`L1 Mappa`, `L2 Struttura`, `L3 Completo`)**
   - *Cosa chiedi*: *"Fammi un riassunto L1 del corso di Fisica"* oppure *"Riassumi in modo completo (L3) il modulo 2"*.
-  - *Come lavora*: adatta liberamente numero di sezioni e lunghezza alla densità reale delle informazioni (poche pagine per la mappa iniziale `L1`, scheletro operativo in `L2`, trattazione integrale senza tagli in `L3`), salvando ogni livello nella propria sottocartella dedicata (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/`) creata solo quando serve.
+  - *Come lavora*: adatta liberamente numero di sezioni e lunghezza alla densità reale delle informazioni (mappa intuitiva "primo benvenuto" in `L1` per partire da zero, scheletro operativo in `L2`, trattazione integrale senza tagli in `L3`), salvando ogni livello nella propria sottocartella dedicata (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/`) creata solo quando serve.
+
+- **Creare un formulario o una scheda sintetica ultra-compatta**
+  - *Cosa chiedi*: *"Fammi un formulario di Elettrotecnica su 2 pagine"* oppure *"Preparami una scheda sintetica di Diritto Pubblico per il ripasso rapido"*.
+  - *Come lavora*: comprime in 1–2 pagine A4 a più colonne pronte da stampare solo ciò che serve per la consultazione rapida (formule, trasformate e criteri con validità nelle materie scientifiche; articoli chiave, date, definizioni lampo e tabelle comparative nelle materie discorsive), senza prosa inutile.
 
 - **Preparare una guida pratica per superare lo scritto**
   - *Cosa chiedi*: *"Analizza gli esami scritti di Analisi 2 e fammi una guida pratica"*.
@@ -44,6 +48,10 @@ Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/
 - **Allenarti all'esame orale**
   - *Cosa chiedi*: *"Interrogami su Storia Contemporanea"* oppure *"Facciamo una simulazione d'orale su Diritto Penale"*.
   - *Come lavora*: se hai un archivio di domande orali reali, sfrutta il report degli appelli e lo storico per alternare le domande più frequenti, gli argomenti ancora non testati e le tue lacune pregresse. Ti fa una domanda alla volta come un vero docente, ti incalza con approfondimenti se manca un dettaglio e alla fine ti dà una stima del voto indicandoti esattamente quali file ripassare.
+
+- **Verificare quanto hai capito davvero col metodo Feynman ("spiegalo tu a me")**
+  - *Cosa chiedi*: *"Voglio spiegarti il principio di induzione col metodo Feynman"* oppure *"Fammi un'interrogazione inversa su un istituto di Diritto Privato"*.
+  - *Come lavora*: si ribaltano i ruoli — sei tu a spiegare l'argomento con parole tue, mentre l'IA fa lo studente curioso e pignolo (senza anticipare la risposta) e ti incalza su ipotesi mancanti, casi limite e salti logici finché non emerge il punto esatto ancora fragile, indicandoti cosa ripassare nei tuoi file.
 
 - **Tenere in ordine le cartelle**
   - *Cosa chiedi*: *"Controlla se i file del workspace sono tutti al posto giusto"*.

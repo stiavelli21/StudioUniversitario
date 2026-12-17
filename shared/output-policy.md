@@ -2,7 +2,7 @@
 
 # Policy Centralizzata di Generazione Documenti (`latex-pdf` e `docx`)
 
-Questa policy vale per `riassunto-corso`, `guida-esame-scritto` e `simulazione-esame`. Non duplicare queste regole altrove.
+Questa policy vale per `riassunto-corso`, `guida-esame-scritto`, `scheda-formulario` e `simulazione-esame`. Non duplicare queste regole altrove. Per l'aspetto visivo dei documenti di studio seguire anche `<shared_dir>/editorial-style.md` (inclusa la variante compatta per `scheda-formulario`).
 
 ## 1. Isolamento build in directory temporanea di sistema
 

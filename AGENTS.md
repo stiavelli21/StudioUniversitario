@@ -1,6 +1,6 @@
 # Workspace Universitario — Bootstrap Universale
 
-Questo repository è un **template multi-harness** per gestire materiali di studio, riassunti, guide allo scritto, trascrizioni e simulazioni d'esame assistite da agenti AI.
+Questo repository è un **template multi-harness** per gestire materiali di studio, riassunti, formulari, guide allo scritto, trascrizioni e simulazioni d'esame (o verifiche Feynman) assistite da agenti AI.
 
 ## Regola di avvio (Bootstrap)
 

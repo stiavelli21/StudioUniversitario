@@ -14,7 +14,7 @@ Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `
 2. **Materia (`<Materia>/`)**: cartelle `hierarchy.subject_folders` + `ai/` (salvo eccezioni documentate in `<Materia>/<AGENT_DOC>`). Alla radice ammessi solo `<AGENT_DOC>`, `README.*` e documenti ufficiali di programma/regole.
 3. **Sottocartelle**:
    - `Slide/`: materiale ufficiale del docente.
-   - `Appunti/`: appunti personali, più `Appunti/Riassunti/<Livello>/` (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/` + eventuali file legacy in radice `Riassunti/`) in `.pdf` o `.docx`, e `Appunti/Riassunti/Sorgenti/<Livello>/` per i `.tex` (solo `latex-pdf`).
+   - `Appunti/`: appunti personali, più `Appunti/Riassunti/<Livello>/` (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/` + eventuali file legacy in radice `Riassunti/`) e `Appunti/Formulari/` (on-demand) in `.pdf` o `.docx`, oltre a `Appunti/Riassunti/Sorgenti/<Livello>/` per i `.tex` (solo `latex-pdf`).
    - `Esami/`: prove reali (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), `<AGENT_DOC>`, `report_esami.md` (generato da `radar-esame`), `.gdoc`, più `Esami/Simulazioni/` (direttamente o in sottocartelle per tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` con soli `.pdf`/`.docx`) ed `Esami/Guide/` (`.pdf` o `.docx`).
    - `ai/`: solo `.md` in `ai/Slide/` e `ai/Esami/`.
 4. **Pulizia e formati**: nessun residuo LaTeX (`.aux`, `.log`, `.out`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`, `.nav`, `.snm`) o script temporaneo Python nel workspace; nessun `.md` destinato all'utente (ammessi i file informativi condivisi Utente + AI `INFO.md` / `INFO_*.md` / `Esami/report_esami.md` e i `.md` originali protetti).
@@ -33,6 +33,7 @@ Inventariare file e cartelle (escludendo `.git/`, `<skills_dir>/`, `<shared_dir>
   - Prove d'esame confermate in cartella errata → `Esami/` (o sottocartella univoca già usata).
   - Slide ufficiali confermate in cartella errata → `Slide/`.
   - Riassunti fuori posto → `Appunti/Riassunti/<Livello>/` (se livello univoco) o `Appunti/Riassunti/`.
+  - Formulari o schede sintetiche fuori posto → `Appunti/Formulari/`.
   - `.tex` di riassunti fuori da `Sorgenti/` → `Appunti/Riassunti/Sorgenti/<Livello>/` (o `Sorgenti/`).
   - Simulazioni fuori posto → `Esami/Simulazioni/` (o relativa sottocartella di tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` se presente); guide allo scritto fuori posto → `Esami/Guide/`.
   - Residui LaTeX temporanei (verificato che non siano file voluti) → eliminare.

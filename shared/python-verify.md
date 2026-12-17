@@ -2,7 +2,7 @@
 
 # Policy di Verifica (Calcoli Python e Controllo Contenuti)
 
-Questa policy si applica a `simulazione-esame`, `guida-esame-scritto` e agli esempi o casi svolti ex novo in `riassunto-corso` (la risoluzione dell'interprete Python vale anche per gli script in `<scripts_dir>/`).
+Questa policy si applica a `simulazione-esame`, `guida-esame-scritto`, `scheda-formulario` e agli esempi o casi svolti ex novo in `riassunto-corso` (la risoluzione dell'interprete Python vale anche per gli script in `<scripts_dir>/`).
 
 ## 1. Materie tecnico-scientifiche / quantitative (`stem` o esercizi numerici in `mixed`)
 
@@ -13,7 +13,7 @@ Questa policy si applica a `simulazione-esame`, `guida-esame-scritto` e agli ese
 - **Controlli minimi**:
   - **Convenzioni del docente**: esplicitare nello script (commenti/asserzioni) le convenzioni adottate dal corso (es. segni, unità di misura, valore efficace vs ampiezza, regole di tie-breaking) verificate dalle fonti locali.
   - **Controllo incrociato indipendente**: sostituire le soluzioni calcolate direttamente nei vincoli/equazioni originali per verificare ammissibilità, condizioni di arresto e coerenza dei segni.
-  - **Anti-refuso Python → documento**: confrontare puntualmente ogni numero, frazione o matrice trascritta nel `.tex`/`.docx` con l'output esatto dello script Python.
+  - **Anti-refuso Python → documento**: per `latex-pdf`, lo script Python in temp deve **stampare direttamente frammenti LaTeX pronti da incollare** (`sympy.latex(...)`, generatori di righe/tabelle LaTeX, matrici e frazioni formattate), copiandoli fedelmente nel `.tex` invece di trascrivere numeri "a occhio". Per `docx`, confrontare puntualmente ogni valore o tabella con l'output formattato dello script.
 - **Codice non numerico** (es. JavaScript, HTML, CSS, PHP, SQL, Verilog, Assembler): quando le soluzioni contengono codice, validare sintassi ed espressioni regolari con strumenti locali in temp (`node --check`, `php -l`, test Python/Node su casi limite) e verificare coerenza di tag/selettori/registri prima della consegna.
 
 ## 2. Materie umanistiche / discorsive (`discursive` o parti teoriche in `mixed`)
