@@ -23,7 +23,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **prossimo appello reale del docente**, garantendo nel corso di più simulazioni una preparazione completa su tutto il programma.
 
 1. **Verifica diretta sugli esami reali**: oltre a leggere `report_esami.md`, consultare sempre **2–3 appelli reali più recenti** preferendo `ai/Esami/*.md` (via `AUTO-TOC`) e aprendo 1–2 file originali per replicare fedelmente intestazione, font, margini, punteggi, durata, tabelle, schemi, tono delle consegne e difficoltà.
-2. **Programma**: verificare `Slide/` e `Appunti/` per allineamento al programma.
+2. **Programma e mappatura fonti**: verificare in `ai/Slide/*.md` (via `AUTO-TOC` + `grep`) o `Slide/`/`Appunti/` che ogni quesito/esercizio rientri nel programma, individuando le sezioni pertinenti e gli eventuali svolgimenti ufficiali in `Esami/.../Soluzioni/` da consultare in Fase 4.
 3. **Anti-duplicazione**: controllare `<state_dir>/history/simulazioni/<slug-materia>.md` (se esiste) e i file già presenti in `<Materia>/Esami/Simulazioni/` (inclusa l'eventuale sottocartella di tipologia): tutti i quesiti, esercizi e casi devono essere **originali** (non copiati né banalmente ri-parametrizzati).
 4. **Campionamento bilanciato (Core + Copertura 360°)** usando il profilo operativo di `report_esami.md` e lo storico in `<state_dir>/history/simulazioni/<slug-materia>.md`:
    - **~60–70% Core (alta frequenza recente)**: argomenti cardine del trend recente del docente, proposti con scenari e sottocasi originali.
@@ -34,10 +34,11 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
 
 - Verificare `<state_dir>/templates/<slug-materia>.tex` (oppure `<slug-materia>_<tipologia>.tex` quando la materia ha tipologie con impaginazioni diverse): se esiste usarlo come base estetica allineata agli appelli recenti; altrimenti crearlo dagli appelli reali (senza testi d'esame) e salvarlo lì (creando `<state_dir>/templates/` on-demand se non esiste ancora). Non mettere mai template o storici in `skills/` né in `Esami/Simulazioni/`.
 
-## Fase 4 — Progettazione e verifica obbligatoria
+## Fase 4 — Grounding sul docente, progettazione e verifica obbligatoria
 
-1. Progettare per intero ogni esercizio/quesito/caso e la relativa soluzione o griglia di correzione prima di generare il documento.
-2. Seguire `<shared_dir>/python-verify.md`:
+1. **Grounding obbligatorio su slide, appunti e soluzioni reali**: prima di progettare testo e svolgimento/griglia di ciascun esercizio, quesito o caso (in particolare per **pretest, quiz, vero/falso, domande teoriche, casi pratici e procedimenti passo-passo**), leggere le sezioni pertinenti di `ai/Slide/*.md` (o `Slide/`/`Appunti/`) e, se presenti, gli svolgimenti ufficiali del docente per replicarne fedelmente **notazione/terminologia, convenzioni, definizioni, ipotesi/presupposti, metodi risolutivi o criteri di analisi e livello di formalismo**. Non sostituire il metodo del docente con approcci alternativi da manuale; se un dettaglio manca nei materiali locali, segnalarlo brevemente nel riepilogo finale senza spoilerare le soluzioni.
+2. Progettare per intero ogni esercizio/quesito/caso e la relativa soluzione o griglia di correzione prima di generare il documento.
+3. Seguire `<shared_dir>/python-verify.md`:
    - **Materie quantitative/STEM**: verifica obbligatoria in Python (`fractions.Fraction`/`sympy`/`scipy`/`networkx`/`numpy`) nella directory temporanea prima di scrivere il sorgente.
    - **Materie discorsive**: verificare correttezza normativa, concettuale, terminologica e coerenza tempi/punteggi.
 

@@ -11,7 +11,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_
 ## Fase 1 — Materia, fonti e check `report_esami.md`
 
 1. Risolvere `<Materia>/` dalla mappa radice; leggere `<Materia>/<AGENT_DOC>` ed eventuale `<Materia>/Esami/<AGENT_DOC>` (più eventuali `INFO.md`/`INFO_*.md`) per capire la struttura dell'orale reale.
-2. Caricare le fonti preferendo `ai/**/*.md` rispetto ai `.pdf`: leggere prima l'`AUTO-TOC` e poi solo le sezioni necessarie con `StartLine`/`EndLine` (aprire il PDF solo se manca `.md` o per figure). Controllare `Esami/Orali/`, `Slide/`, `Appunti/` ed eventuali `.gdoc` / `notebooklm-mcp` se abilitati.
+2. **Ricognizione delle fonti** (senza caricare tutto il corso in blocco in memoria): censire i file disponibili in `Esami/Orali/`, `Slide/`, `Appunti/`, eventuali `.gdoc` / `notebooklm-mcp` (se abilitati) e `ai/**/*.md`, leggendo l'`AUTO-TOC` dei `.md` per mappare dove si trovano gli argomenti (aprire i file originali solo se manca `.md` o per figure). La lettura puntuale dei paragrafi avviene in Fase 3 prima di ciascuna domanda.
 3. **Check su `<Materia>/Esami/report_esami.md` (solo se esistono archivi di domande orali reali)**:
    - Se sono presenti file in `Esami/Orali/` o `.gdoc` sulle domande orali:
      - Se `report_esami.md` manca o non contiene la sezione `## Orale` → **attivare automaticamente la skill `radar-esame`** limitatamente alla tipologia `Orale` prima di iniziare l'interrogazione.
@@ -34,10 +34,11 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_
 
 ## Fase 3 — Interrogazione socratica
 
-1. **Una sola domanda alla volta** (eventuali sottopunti sullo stesso tema); mai anticipare la scaletta.
-2. Valutare correttezza formale, **completezza delle ipotesi/presupposti**, rigore terminologico e chiarezza.
-3. Se la risposta è parziale, porre **1–2 follow-up** mirati; poi dare un micro-feedback sintetico (cosa va bene, cosa mancava, risposta modello essenziale) e passare alla domanda successiva.
-4. **Comandi rapidi**: `suggerimento`/`aiuto` (indizio minimo), `salta` (risposta chiave in 3–5 righe e avanti), `stop`/`voto`/`basta` (vai a Fase 4).
+1. **Grounding obbligatorio prima di ogni domanda (Just-In-Time)**: prima di formulare ciascuna domanda (e prima di follow-up su un sotto-tema nuovo), cercare e leggere silenziosamente la sezione pertinente nei materiali del docente — in ordine: `ai/Slide/*.md` (via `AUTO-TOC` + `grep` + lettura mirata `StartLine`/`EndLine`), poi `ai/Appunti/*.md` / `Slide/` / `Appunti/` (aprendo i `.pdf`/file originali solo se manca `.md` o per figure) — per ricavare **definizioni, ipotesi/presupposti, notazione/terminologia, schemi dimostrativi o argomentativi e casi limite esatti** del corso. Non rivelare fonte o contenuto finché lo studente non ha risposto.
+2. **Una sola domanda alla volta** (eventuali sottopunti sullo stesso tema), coerente con terminologia, notazione e perimetro reale del docente; mai anticipare la scaletta.
+3. **Valutazione e risposta modello ancorate alle fonti**: confrontare la risposta dello studente con il testo appena letto (non solo con la conoscenza generale) valutando correttezza formale, **completezza delle ipotesi/presupposti**, rigore terminologico e chiarezza. Se la risposta è parziale, porre **1–2 follow-up** mirati; poi dare un micro-feedback sintetico (cosa va bene, cosa mancava, risposta modello essenziale allineata al docente) **citando il file e la sezione/slide di riferimento**.
+4. **Integrazione e trasparenza sulle fonti**: la conoscenza generale può integrare per chiarezza espositiva o passaggi impliciti, ma **non deve mai contraddire** convenzioni, enunciati o impostazione del docente (se lo studente usa un approccio alternativo ma corretto, riconoscerne la validità segnalando la formulazione del docente). Se l'argomento non compare nei materiali locali caricati, **dichiararlo esplicitamente** nel micro-feedback (*"non presente nelle slide/appunti caricati, risposta basata su teoria standard"*).
+5. **Comandi rapidi**: `suggerimento`/`aiuto` (indizio minimo), `salta` (risposta chiave in 3–5 righe con riferimento alla fonte e avanti), `stop`/`voto`/`basta` (vai a Fase 4).
 
 ## Fase 4 — Valutazione e storico
 

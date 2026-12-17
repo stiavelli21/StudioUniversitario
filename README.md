@@ -43,11 +43,11 @@ Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/
 
 - **Generare simulazioni d'esame inedite**
   - *Cosa chiedi*: *"Fammi una simulazione d'esame di Fisica 1"*.
-  - *Come lavora*: legge (o genera in automatico) il report degli appelli `report_esami.md`, controlla gli esami più recenti e le simulazioni già svolte per replicare fedelmente il docente senza ripetere gli stessi esercizi e coprendo gradualmente tutto il programma. Se la materia ha più prove (es. pretest, scritti, compitini), le ordina in sottocartelle dedicate numerandole in sequenza. Mette la traccia nella prima parte e le soluzioni complete su pagine separate (ricontrollando automaticamente i calcoli nelle materie scientifiche).
+  - *Come lavora*: legge (o genera in automatico) il report degli appelli `report_esami.md`, consulta slide, appunti ed eventuali soluzioni reali del docente per rispettarne notazione, definizioni e metodo, e controlla gli esami più recenti e le simulazioni già svolte per replicare fedelmente il docente senza ripetere gli stessi esercizi e coprendo gradualmente tutto il programma. Se la materia ha più prove (es. pretest, scritti, compitini), le ordina in sottocartelle dedicate numerandole in sequenza. Mette la traccia nella prima parte e le soluzioni complete su pagine separate (ricontrollando automaticamente i calcoli nelle materie scientifiche).
 
 - **Allenarti all'esame orale**
   - *Cosa chiedi*: *"Interrogami su Storia Contemporanea"* oppure *"Facciamo una simulazione d'orale su Diritto Penale"*.
-  - *Come lavora*: se hai un archivio di domande orali reali, sfrutta il report degli appelli e lo storico per alternare le domande più frequenti, gli argomenti ancora non testati e le tue lacune pregresse. Ti fa una domanda alla volta come un vero docente, ti incalza con approfondimenti se manca un dettaglio e alla fine ti dà una stima del voto indicandoti esattamente quali file ripassare.
+  - *Come lavora*: se hai un archivio di domande orali reali, sfrutta il report degli appelli e lo storico per alternare le domande più frequenti, gli argomenti ancora non testati e le tue lacune pregresse. Prima di formulare ogni domanda e la relativa risposta modello consulta le slide e gli appunti del corso (citandoti poi nel feedback la sezione esatta di riferimento), ti fa una domanda alla volta come un vero docente, ti incalza con approfondimenti se manca un dettaglio e alla fine ti dà una stima del voto indicandoti esattamente quali file ripassare.
 
 - **Verificare quanto hai capito davvero col metodo Feynman ("spiegalo tu a me")**
   - *Cosa chiedi*: *"Voglio spiegarti il principio di induzione col metodo Feynman"* oppure *"Fammi un'interrogazione inversa su un istituto di Diritto Privato"*.
