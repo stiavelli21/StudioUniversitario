@@ -1,0 +1,67 @@
+% Template generico universitario per pretest / quiz a risposta multipla (tectonic / xelatex / lualatex)
+% Sostituire i segnaposto {{...}} con i dati della simulazione.
+\documentclass[10pt,a4paper]{article}
+\usepackage[italian]{babel}
+\usepackage{amsmath,mathtools}
+\usepackage{newpxtext}
+\usepackage[vvarbb]{newpxmath}
+\usepackage[top=1.8cm,bottom=1.8cm,left=2.0cm,right=2.0cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\newif\ifshowsolutions
+\showsolutionstrue
+
+\linespread{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{{{SUBJECT_NAME}}} — Pretest / Quiz {{SIM_NUMBER}}}
+\fancyhead[R]{\small {{DURATION}}}
+\fancyfoot[C]{\small Pagina \thepage\ di \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newlist{choices}{enumerate}{1}
+\setlist[choices]{label=\textbf{\Alph*)},itemsep=1pt,topsep=2pt,leftmargin=1.8em}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries {{SUBJECT_NAME}}}\\[2pt]
+  {\large Prova a Quiz / Pretest — Simulazione n.\ {{SIM_NUMBER}}}\\[3pt]
+  {\small Tempo: {{DURATION}} \quad|\quad Quesiti: {{NUM_QUESTIONS}} \quad|\quad Criterio: {{SCORING_RULE}}}
+\end{center}
+\vspace{4pt}
+\noindent\begin{tabular}{@{}p{0.62\textwidth}p{0.35\textwidth}@{}}
+  \textbf{Cognome e Nome:} \hrulefill & \textbf{Matricola:} \hrulefill
+\end{tabular}
+\vspace{5pt}
+\hrule
+\vspace{8pt}
+
+% --- PARTE 1: QUESITI ---
+\begin{enumerate}[leftmargin=1.6em,itemsep=6pt]
+{{QUESTIONS_BODY}}
+\end{enumerate}
+
+% --- PARTE 2: GRIGLIA RISPOSTE E MOTIVAZIONI ---
+\ifshowsolutions
+\clearpage
+\begin{center}
+  {\Large\bfseries {{SUBJECT_NAME}} — Griglia Risposte e Spiegazioni}\\[2pt]
+  {\small Prova a Quiz / Pretest — Simulazione n.\ {{SIM_NUMBER}}}
+\end{center}
+\vspace{5pt}
+\hrule
+\vspace{8pt}
+
+{{SOLUTIONS_BODY}}
+\fi
+
+\end{document}

@@ -83,11 +83,16 @@ Presentare in modo chiaro, leggibile e senza gergo inutile:
 - **Struttura cartelle e file da creare** (senza cartelle di stato vuote: `<state_dir>/` nascerà on-demand solo al primo utilizzo di simulazioni o Feynman Coach), eventuale pulizia dei file di avvio degli altri assistenti e opzione per rimuovere `README.md`/`LICENSE` se la cartella è privata.
 - Una riga chiara finale in cui si invita l'utente a confermare oppure a segnalare qualsiasi modifica (es. cambiare il formato di una materia, una sigla o aggiungere una cartella). Chiedere conferma esplicita prima di scrivere su disco.
 
-## Fase 4 — Scaffolding e Consegna
+## Fase 4 — Scaffolding deterministico e Consegna
 
-1. Scrivere `workspace.config.json` rispettando `templates/workspace.config.schema.json` (includendo `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`).
-2. Se `skills_dir` != `skills`, spostare `skills/`, `shared/`, `scripts/` nelle rispettive directory target (es. `.agents/skills/`, `.agents/shared/`, `.agents/scripts/`) e rimuovere le cartelle vuote alla radice.
-3. Compilare `templates/root-agent-doc.md.tmpl` nel `<AGENT_DOC>` scelto (`alwaysApply: true` per `.cursor/rules/workspace.mdc`) ed eliminare gli stub bootstrap inutilizzati (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md` non usati, salvo `Multi-harness`). Rimuovere `README.md`/`LICENSE` solo se confermato in Fase 3.
-4. Creare le cartelle di anno/periodo secondo la nomenclatura rigorosa (`1° Anno`, `2° Anno`, `1° Semestre`, `2° Semestre`, ...) e le cartelle delle materie; per ogni materia generare `<Materia>/<AGENT_DOC>` da `templates/subject-agent-doc.md.tmpl` (includendo sigla generata e formato dedotto per quella specifica materia). Non creare `<state_dir>/` al primo avvio: le sottocartelle `templates/`, `history/simulazioni/`, `history/orali/` e `history/feynman/` verranno create **on-demand** solo al primo utilizzo di `simulazione-esame`, `simulazione-orale` o `feynman-coach`.
-5. Eseguire `<scripts_dir>/update_inventory.py --all` per popolare subito gli inventari.
-6. Aggiornare `.gitignore` se l'utente vuole escludere le cartelle anno, poi consegnare i link a `workspace.config.json` e `<AGENT_DOC>` con 3 passi rapidi per iniziare.
+Eseguire lo scaffolding in modo affidabile tramite lo script `scripts/init_workspace.py` (evitando spostamenti manuali file per file):
+
+1. Scrivere nella directory temporanea di sistema (es. `%TEMP%\init_spec.json` su Windows o `/tmp/init_spec.json` su macOS/Linux) un file JSON conforme a `templates/workspace.config.schema.json` con le chiavi aggiuntive:
+   - `remove_template_docs` (`true` solo se l'utente ha confermato di voler rimuovere `README.md`/`LICENSE`);
+   - `create_info_md: true` (crea `<Materia>/INFO.md` da `templates/info-materia.md.tmpl` per ogni materia);
+   - `subjects`: lista di oggetti `{ "name", "alias", "year", "period", "format" }` rispettando rigorosamente `<N>° Anno` e `<N>° <Periodo>`.
+2. Eseguire (risolvendo Python secondo `shared/python-verify.md`):
+   `<python> scripts/init_workspace.py --spec <temp>/init_spec.json`
+   Lo script scrive `workspace.config.json`, sposta `skills/`, `shared/`, `scripts/` nelle cartelle target (`skills_dir`, `shared_dir`, `scripts_dir`), compila `<AGENT_DOC>` radice (e `.cursor/rules/workspace.mdc` per Cursor), rimuove gli stub inutilizzati, crea le materie con `<AGENT_DOC>` + `INFO.md` (senza creare `<state_dir>/` che nasce on-demand) ed esegue `update_inventory.py --all`.
+3. Eliminare il file temporaneo `init_spec.json`.
+4. Aggiornare `.gitignore` se l'utente vuole escludere anche le cartelle anno/configurazione, poi consegnare i link a `workspace.config.json` e `<AGENT_DOC>` con 3 passi rapidi per iniziare.

@@ -1,12 +1,12 @@
 ---
 name: setup-materia
 description: >-
-  Configura e indicizza una materia creando o aggiornando `<Materia>/<AGENT_DOC>` (con blocco `AUTO-INVENTORY`) e allineando la mappa radice. Attivare quando si aggiunge una materia, nuovi materiali o si chiede di indicizzare un corso.
+  Configura e indicizza una materia creando o aggiornando `<Materia>/<AGENT_DOC>` (con blocco `AUTO-INVENTORY`) e `<Materia>/INFO.md`, allineando la mappa radice. Attivare quando si aggiunge una materia, nuovi materiali o si chiede di indicizzare un corso.
 ---
 
 # Setup e Indicizzazione Materia
 
-Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `shared_dir`, `scripts_dir`, `hierarchy`, `output` e `integrations` (usando `<shared_dir>/python-verify.md` per l'esecuzione degli script).
+Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `skills_dir`, `shared_dir`, `scripts_dir`, `hierarchy`, `output` e `integrations` (usando `<shared_dir>/python-verify.md` per l'esecuzione degli script).
 
 ## Fase 1 — Individuazione e audit locale
 
@@ -14,17 +14,18 @@ Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricav
 2. Ispezionare file e sottocartelle **senza modificare, rinominare o spostare mai file originali** (inclusi file con spazi, senza estensione o `.md` originali).
 3. Se la materia è vuota, creare le cartelle canoniche di `hierarchy.subject_folders` (default `Slide/`, `Appunti/`, `Esami/`); dentro `Esami/` creare sottocartelle adattive (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Casi/`, ecc.) solo se previste dal corso.
 
-## Fase 2 — Metadati, esami e formato materia
+## Fase 2 — Metadati, `INFO.md`, esami e formato materia
 
-1. Se `integrations.google_drive_cli == true` e ci sono `.gdoc`, leggerli via `gdrive` + `gdocs` annotando Document ID e link.
-2. Leggere programmi/syllabus/modalità d'esame e 1–3 prove recenti in `Esami/` (per PDF > 20 MB leggere solo le prime pagine/indice).
-3. Se `integrations.notebooklm_mcp == true`, annotare eventuali notebook indicati dall'utente ("consultare solo quando pertinente").
-4. Dedurre automaticamente `Formato output materia` (`latex-pdf` o `docx`) in base alla natura della materia: se `output.allow_subject_override == true` e la materia ha natura diversa dal default del corso, applicare l'override automaticamente e riportarlo nel riepilogo finale (così l'utente può sempre chiedere di cambiarlo).
+1. Leggere `<Materia>/INFO.md` (se presente) per ricavare link, docenti, date appelli e modalità d'esame. Se `<Materia>/INFO.md` manca, crearlo usando `init-workspace/templates/info-materia.md.tmpl` (nella cartella `<skills_dir>/init-workspace/templates/info-materia.md.tmpl`), compilandolo con le informazioni ricavate dai materiali locali e segnalando eventuali campi rimasti da completare. Iniziarlo sempre direttamente con `# <Materia> — Informazioni sul Corso`.
+2. Se `integrations.google_drive_cli == true` e ci sono `.gdoc`, leggerli via `gdrive` + `gdocs` annotando Document ID e link.
+3. Leggere programmi/syllabus/modalità d'esame e 1–3 prove recenti in `Esami/` (per PDF > 20 MB leggere solo le prime pagine/indice).
+4. Se `integrations.notebooklm_mcp == true`, annotare eventuali notebook indicati dall'utente ("consultare solo quando pertinente").
+5. Dedurre automaticamente `Formato output materia` (`latex-pdf` o `docx`) in base alla natura della materia: se `output.allow_subject_override == true` e la materia ha natura diversa dal default del corso, applicare l'override automaticamente e riportarlo nel riepilogo finale (così l'utente può sempre chiedere di cambiarlo).
 
 ## Fase 3 — Creazione/aggiornamento `<Materia>/<AGENT_DOC>`
 
 1. Se `<Materia>/<AGENT_DOC>` esiste già, leggerlo prima per preservare note manuali ed eccezioni documentate.
-2. Seguire la struttura di `init-workspace/templates/subject-agent-doc.md.tmpl` (riga 1: `> File di istruzioni e indice destinato esclusivamente agli agenti AI (non all'utente).`), mantenendo in `## 4. Struttura e inventario locale` i marker:
+2. Seguire la struttura di `<skills_dir>/init-workspace/templates/subject-agent-doc.md.tmpl` (riga 1: `> File di istruzioni e indice destinato esclusivamente agli agenti AI (non all'utente).`), mantenendo in `## 4. Struttura e inventario locale` i marker:
    ```markdown
    <!-- BEGIN AUTO-INVENTORY -->
    <!-- END AUTO-INVENTORY -->
@@ -35,4 +36,4 @@ Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricav
 ## Fase 4 — Allineamento `<AGENT_DOC>` radice e consegna
 
 1. Aggiornare la tabella **Mappa delle materie** nel `<AGENT_DOC>` radice (alias, percorso, formato `PDF`/`DOCX`, indice `<AGENT_DOC> presente`).
-2. Consegnare il link cliccabile a `<Materia>/<AGENT_DOC>`, un riepilogo di fonti/modalità/formato ed eventuali materiali mancanti.
+2. Consegnare i link cliccabili a `<Materia>/<AGENT_DOC>` e `<Materia>/INFO.md`, un riepilogo di fonti/modalità/formato ed eventuali materiali o dettagli mancanti.

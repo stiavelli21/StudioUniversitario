@@ -26,6 +26,9 @@ Determinare il perimetro e leggere `<AGENT_DOC>` radice + tutti i `<Materia>/<AG
 ## Fase 2 — Scansione anti-falso-positivo
 
 Inventariare file e cartelle (escludendo `.git/`, `<skills_dir>/`, `<shared_dir>/`, `<scripts_dir>/`, `<state_dir>/`). **Non affidarsi mai al solo nome file**: per ogni PDF sospetto ispezionare solo le prime 1–2 pagine (mai PDF > 20 MB interi); per `.gdoc` sospetti usare `gdrive`/`gdocs` se abilitati.
+Verificare inoltre:
+- **Coerenza `ai/`**: per ogni `.md` in `ai/`, controllare la presenza dei marker `<!-- BEGIN AUTO-TOC -->` / `<!-- END AUTO-TOC -->` e l'esistenza del PDF sorgente indicato nel frontmatter (`source_pdf:` / `source_pdfs:`).
+- **Disallineamenti `AUTO-INVENTORY` (pre-modifica)**: eseguire `<python> <scripts_dir>/update_inventory.py --all --check` per individuare gli indici non aggiornati.
 
 ## Fase 3 — Casi Certi vs Casi Particolari
 
@@ -36,6 +39,7 @@ Inventariare file e cartelle (escludendo `.git/`, `<skills_dir>/`, `<shared_dir>
   - Formulari o schede sintetiche fuori posto → `Appunti/Formulari/`.
   - `.tex` di riassunti fuori da `Sorgenti/` → `Appunti/Riassunti/Sorgenti/<Livello>/` (o `Sorgenti/`).
   - Simulazioni fuori posto → `Esami/Simulazioni/` (o relativa sottocartella di tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` se presente); guide allo scritto fuori posto → `Esami/Guide/`; `.tex` di guide fuori da `Sorgenti/` → `Esami/Guide/Sorgenti/`.
+  - File `.md` in `ai/` privi di blocco `AUTO-TOC` → rigenerare l'indice con `<python> <scripts_dir>/update_toc.py`.
   - Residui LaTeX temporanei (verificato che non siano file voluti) → eliminare.
 - **B. Casi Particolari** (chiedere sempre prima di agire): file sciolti in Radice/Anno/Periodi, file ibridi/ambigui, `.gdoc` illeggibili, sottocartella `Esami/` incerta, cartelle non canoniche o mancanti, collisioni, `.md` anomali, materie senza `<Materia>/<AGENT_DOC>`.
 

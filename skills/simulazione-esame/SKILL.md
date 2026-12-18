@@ -30,9 +30,13 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
    - **~20–30% Rotazione (copertura 360°)**: argomenti a frequenza media/bassa o varianti meno viste dal report che **non sono ancora usciti** nelle simulazioni precedenti, così nell'arco di 4–6 prove si copre tutto il programma d'esame.
    - **~10% / 1 sottopunto "variante docente"**: piccola variante o caso limite coerente con anomalie/trappole reali segnalate nel report (mai fuori programma).
 
-## Fase 3 — Template di stile (solo `latex-pdf`)
+## Fase 3 — Template di stile (`latex-pdf` e `docx`)
 
-- Verificare `<state_dir>/templates/<slug-materia>.tex` (oppure `<slug-materia>_<tipologia>.tex` quando la materia ha tipologie con impaginazioni diverse): se esiste usarlo come base estetica allineata agli appelli recenti; altrimenti crearlo dagli appelli reali (senza testi d'esame) e salvarlo lì (creando `<state_dir>/templates/` on-demand se non esiste ancora). Non mettere mai template o storici in `skills/` né in `Esami/Simulazioni/`.
+- **Percorso `latex-pdf`**: verificare `<state_dir>/templates/<slug-materia>.tex` (oppure `<slug-materia>_<tipologia>.tex` quando la materia ha tipologie con impaginazioni diverse). Se esiste, usarlo come base estetica allineata agli appelli recenti. Se non esiste ancora:
+  - se ci sono appelli reali in `Esami/`, estrarne la struttura e salvarla in `<state_dir>/templates/<slug-materia>.tex` (creando `<state_dir>/templates/` on-demand, senza testi d'esame);
+  - se non esistono appelli reali di riferimento (fallback da Fase 1), partire dai template generici in `<skills_dir>/simulazione-esame/templates/` (`default-stem-scritto.tex` per scritti/compitini, `default-stem-pretest.tex` per pretest/quiz).
+- **Percorso `docx`**: seguire il blueprint strutturale `<skills_dir>/simulazione-esame/templates/default-discursive-prova.md` adattandolo all'eventuale struttura reale degli appelli della materia.
+- Non mettere mai template personalizzati per docente o storici in `<skills_dir>/` né in `Esami/Simulazioni/`.
 
 ## Fase 4 — Grounding sul docente, progettazione e verifica obbligatoria
 

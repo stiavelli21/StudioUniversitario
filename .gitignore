@@ -4,10 +4,10 @@
 .cursor/state/
 .study-state/
 
-# === Materiali di studio personali e trascrizioni coperte da copyright ===
+# === Materiali originali pesanti e trascrizioni coperte da copyright ===
 # Nota privacy: se il tuo repository non è Privato, decommenta anche le tue
 # cartelle di anno/corso (e workspace.config.json) per non esporre nomi di
-# docenti, ID Google Docs / NotebookLM o file personali senza estensione:
+# docenti, ID Google Docs / NotebookLM o file personali:
 # workspace.config.json
 # 1° Anno/
 # 2° Anno/
@@ -24,6 +24,7 @@
 credentials*.json
 token*.json
 
+# I file originali (slide, appelli, libri, video) restano esclusi per non appesantire GitHub.
 *.pdf
 *.docx
 *.doc
@@ -51,6 +52,13 @@ token*.json
 *.mov
 *.mp3
 *.wav
+
+# === Eccezioni: materiali generati con l'IA (riassunti, formulari, guide, simulazioni) ===
+# In un repository Privato questi elaborati vengono salvati e versionati su GitHub.
+!**/Appunti/Riassunti/**
+!**/Appunti/Formulari/**
+!**/Esami/Guide/**
+!**/Esami/Simulazioni/**
 
 # === File temporanei e residui di compilazione LaTeX ===
 *.aux

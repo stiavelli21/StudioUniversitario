@@ -31,7 +31,7 @@ Etichette sempre in **maiuscoletto grassetto** (o grassetto compatto in `.docx`)
 - **Per `guida-esame-scritto`**:
   - `PROCEDURA PASSO-PASSO`: tra due soli filetti orizzontali `0.8pt` su sfondo bianco (stesso stile di `ALGORITMO`).
   - `REGOLA / FORMULA CHIAVE` (o `CRITERIO / SCHEMA CHIAVE`): con **sottile linea verticale grigia** a sinistra, senza sfondo colorato.
-  - `ESEMPIO` (grigio scuro, tondo).
+  - Non usare l'ambiente `ESEMPIO` per macro-esempi svolti (solo micro-richiami inline di 1–2 righe quando necessari).
   - `notaatt`: solo per 1–3 errori, vincoli o trappole davvero critiche d'esame (barra sinistra ambra `#9A5B13`, sfondo tenuissimo).
 
 ## 4. Intestazione centrata, indice e testatina/piè di pagina

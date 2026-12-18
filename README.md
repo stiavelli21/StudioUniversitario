@@ -8,12 +8,12 @@ Funziona con qualsiasi corso di studi e con i principali assistenti AI: **Google
 
 ## Come iniziare in 3 passi
 
-1. **Crea la tua copia** cliccando su **Use this template** in alto su GitHub (consigliato: scegli *Private* se vuoi tenerci i tuoi appunti) e scaricala sul tuo computer.
+1. **Crea la tua copia** cliccando su **Use this template** in alto su GitHub (scegli *Private*: così i tuoi riassunti, formulari, guide e simulazioni si salvano su GitHub, mentre slide e appelli PDF pesanti restano solo sul tuo computer) e scaricala sul tuo computer.
 2. **Apri la cartella** con il tuo assistente AI preferito.
 3. **Scrivigli semplicemente**:
    > *"Inizializza il mio spazio di studio"*
 
-L'IA ti farà poche domande chiare e con brevi esempi (che corso frequenti, come organizzi il percorso e quali materie vuoi inserire con il relativo periodo, senza bisogno di sigle o scelte tecniche) e creerà da sola tutte le cartelle pronte per i tuoi file.
+L'IA ti farà poche domande chiare e con brevi esempi (che corso frequenti, come organizzi il percorso e quali materie vuoi inserire con il relativo periodo) e creerà da sola tutte le cartelle pronte per i tuoi file.
 
 ---
 
@@ -35,7 +35,7 @@ Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/
 
 - **Preparare una guida pratica per superare lo scritto**
   - *Cosa chiedi*: *"Analizza gli esami scritti di Analisi 2 e fammi una guida pratica"*.
-  - *Come lavora*: confronta gli appelli reali passati del docente per capire quali esercizi o tracce escono sempre, taglia via la teoria chiesta solo all'orale e scrive una guida passo-passo su come risolvere ogni tipologia d'esame (nelle materie scientifiche ricontrolla anche tutti i calcoli automaticamente).
+  - *Come lavora*: confronta gli appelli reali passati del docente per individuare tutte le tipologie e varianti possibili, taglia via la teoria chiesta solo all'orale e scrive una guida passo-passo completa e autocontenuta su come affrontare ogni esercizio (nelle materie scientifiche ricontrolla anche tutti i calcoli automaticamente).
 
 - **Analizzare gli appelli passati e scoprire cosa esce di più**
   - *Cosa chiedi*: *"Analizza gli appelli di Analisi 1"* oppure *"Fammi un report sugli esami di Diritto Commerciale"*.
@@ -61,11 +61,23 @@ Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/
   - *Cosa chiedi*: *"Trascrivi questo PDF delle slide così lo leggi meglio"*.
   - *Come lavora*: converte il PDF in una copia di testo fedele pagina per pagina in una cartella nascosta dedicata all'IA (con un indice dei capitoli in cima per leggere solo le sezioni che servono), senza mai toccare o modificare il tuo PDF originale.
 
+- **Aggiornare il progetto all'ultima versione**
+  - *Cosa chiedi*: *"Aggiorna le skill all'ultima versione"*.
+  - *Come lavora*: controlla se ci sono novità sul repository GitHub, te le mostra in anteprima e aggiorna solo le funzioni dell'IA senza toccare le tue materie, i tuoi appunti o la tua configurazione.
+
+---
+
+## Cosa ti serve sul computer
+
+- **Un assistente AI** tra **Google Antigravity**, **Claude Code**, **Cursor** o **OpenAI Codex** (durante la configurazione iniziale il progetto si adatta automaticamente a quello che stai usando).
+- **Python 3** (serve per mantenere aggiornati gli indici e, nelle materie discorsive, per creare i file Word `.docx` con il pacchetto `python-docx`).
+- **Tectonic** (o un compilatore LaTeX) se studi materie scientifiche e vuoi generare PDF con formule e grafici: se manca, l'IA se ne accorge da sola e ti chiede conferma prima di aiutarti a installarlo.
+
 ---
 
 ## Formato automatico in base al tuo corso
 
-Durante l'impostazione iniziale, l'IA deduce da sola il formato migliore sia in base al tuo corso sia per ogni singola materia (senza chiedertelo), mostrandoti comunque il riepilogo prima di creare le cartelle così puoi cambiarlo in qualsiasi momento:
+Durante l'impostazione iniziale, l'IA deduce da sola il formato migliore sia in base al tuo corso sia per ogni singola materia, mostrandoti comunque il riepilogo prima di creare le cartelle così puoi cambiarlo in qualsiasi momento:
 
 - **Materie tecnico-scientifiche** *(con formule, matrici, grafici o codice)* → genera **PDF impaginati in LaTeX**.
 - **Materie discorsive** *(giuridiche, storiche, letterarie, argomentative)* → genera file **Word (`.docx`)**, curati nell'impaginazione e subito modificabili.

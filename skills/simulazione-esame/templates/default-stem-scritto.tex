@@ -1,0 +1,72 @@
+% Template generico universitario per prova scritta STEM (compilabile con tectonic / xelatex / lualatex)
+% Sostituire i segnaposto {{...}} con i dati della simulazione.
+\documentclass[10pt,a4paper]{article}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext}
+\usepackage[vvarbb]{newpxmath}
+\usepackage[top=2.0cm,bottom=2.0cm,left=2.2cm,right=2.2cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+
+\newif\ifshowsolutions
+\showsolutionstrue
+
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate]{itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{itemsep=2pt,topsep=2pt,parsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{{{SUBJECT_NAME}}} — Simulazione {{SIM_NUMBER}}}
+\fancyhead[R]{\small {{EXAM_TYPE}}}
+\fancyfoot[C]{\small Pagina \thepage\ di \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\esercizio}[2]{%
+  \vspace{8pt}
+  \noindent\textbf{Esercizio #1} \hfill \textit{(#2)}\par\nobreak
+  \vspace{2pt}
+}
+
+\begin{document}
+
+% --- INTESTAZIONE PROVA ---
+\begin{center}
+  {\Large\bfseries {{SUBJECT_NAME}}}\\[3pt]
+  {\large {{EXAM_TYPE}} — Simulazione n.\ {{SIM_NUMBER}}}\\[4pt]
+  {\small Tempo a disposizione: {{DURATION}} \quad|\quad Punteggio massimo: {{MAX_SCORE}} \quad|\quad Materiali ammessi: {{ALLOWED_MATERIALS}}}
+\end{center}
+\vspace{4pt}
+\noindent\begin{tabular}{@{}p{0.62\textwidth}p{0.35\textwidth}@{}}
+  \textbf{Cognome e Nome:} \hrulefill & \textbf{Matricola:} \hrulefill
+\end{tabular}
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+% --- PARTE 1: TRACCIA ---
+{{EXERCISES_BODY}}
+
+% --- PARTE 2: SOLUZIONI ---
+\ifshowsolutions
+\clearpage
+\begin{center}
+  {\Large\bfseries {{SUBJECT_NAME}} — Soluzioni e Svolgimento}\\[3pt]
+  {\small {{EXAM_TYPE}} — Simulazione n.\ {{SIM_NUMBER}}}
+\end{center}
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+{{SOLUTIONS_BODY}}
+\fi
+
+\end{document}
