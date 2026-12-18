@@ -15,6 +15,8 @@ Funziona con qualsiasi corso di studi e con i principali assistenti AI: **Google
 
 L'IA ti farà poche domande chiare e con brevi esempi (che corso frequenti, come organizzi il percorso e quali materie vuoi inserire con il relativo periodo) e creerà da sola tutte le cartelle pronte per i tuoi file.
 
+*Non devi installare nulla prima: se sul computer manca qualche strumento per creare PDF o file Word, l'IA se ne accorge da sola e ti chiede conferma prima di installarlo.*
+
 ---
 
 ## Cosa puoi chiedergli (e come lo fa)
@@ -64,14 +66,6 @@ Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/
 - **Aggiornare il progetto all'ultima versione**
   - *Cosa chiedi*: *"Aggiorna le skill all'ultima versione"*.
   - *Come lavora*: controlla se ci sono novità sul repository GitHub, te le mostra in anteprima e aggiorna solo le funzioni dell'IA senza toccare le tue materie, i tuoi appunti o la tua configurazione.
-
----
-
-## Cosa ti serve sul computer
-
-- **Un assistente AI** tra **Google Antigravity**, **Claude Code**, **Cursor** o **OpenAI Codex** (durante la configurazione iniziale il progetto si adatta automaticamente a quello che stai usando).
-- **Python 3** (serve per mantenere aggiornati gli indici e, nelle materie discorsive, per creare i file Word `.docx` con il pacchetto `python-docx`).
-- **Tectonic** (o un compilatore LaTeX) se studi materie scientifiche e vuoi generare PDF con formule e grafici: se manca, l'IA se ne accorge da sola e ti chiede conferma prima di aiutarti a installarlo.
 
 ---
 

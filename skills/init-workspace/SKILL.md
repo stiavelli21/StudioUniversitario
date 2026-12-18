@@ -91,7 +91,7 @@ Eseguire lo scaffolding in modo affidabile tramite lo script `scripts/init_works
    - `remove_template_docs` (`true` solo se l'utente ha confermato di voler rimuovere `README.md`/`LICENSE`);
    - `create_info_md: true` (crea `<Materia>/INFO.md` da `templates/info-materia.md.tmpl` per ogni materia);
    - `subjects`: lista di oggetti `{ "name", "alias", "year", "period", "format" }` rispettando rigorosamente `<N>° Anno` e `<N>° <Periodo>`.
-2. Eseguire (risolvendo Python secondo `shared/python-verify.md`):
+2. Eseguire (risolvendo Python secondo `shared/python-verify.md`, inclusa l'installazione assistita con conferma se Python manca; se l'utente rifiuta o non ha permessi di installazione, eseguire comunque lo scaffolding creando cartelle e file direttamente senza script):
    `<python> scripts/init_workspace.py --spec <temp>/init_spec.json`
    Lo script scrive `workspace.config.json`, sposta `skills/`, `shared/`, `scripts/` nelle cartelle target (`skills_dir`, `shared_dir`, `scripts_dir`), compila `<AGENT_DOC>` radice (e `.cursor/rules/workspace.mdc` per Cursor), rimuove gli stub inutilizzati, crea le materie con `<AGENT_DOC>` + `INFO.md` (senza creare `<state_dir>/` che nasce on-demand) ed esegue `update_inventory.py --all`.
 3. Eliminare il file temporaneo `init_spec.json`.

@@ -7,7 +7,8 @@ Questa policy si applica a `simulazione-esame`, `guida-esame-scritto`, `scheda-f
 ## 1. Materie tecnico-scientifiche / quantitative (`stem` o esercizi numerici in `mixed`)
 
 - **Verifica in Python obbligatoria**: prima di generare il documento finale, scrivere ed eseguire uno script di verifica nella directory temporanea di sistema (`study-agent-kit/verify/`) ed eliminarlo al termine.
-- **Risoluzione interprete Python**: provare nell'ordine `python3`, `python`, `py` (e su Windows anche `%LOCALAPPDATA%\Programs\Python\Python*\python.exe`).
+- **Risoluzione interprete Python**: provare nell'ordine `python3`, `python`, `py` (e su Windows anche `%LOCALAPPDATA%\Programs\Python\Python*\python.exe`, ignorando eventuali stub del Microsoft Store).
+  - **Installazione assistita (con conferma)**: se Python 3 manca sul computer, **chiedere prima conferma esplicita all'utente** e installarlo dal canale ufficiale (`winget install --id Python.Python.3.13 -e` su Windows, `brew install python` su macOS, package manager di sistema su Linux). Su Windows, se il `PATH` della sessione corrente non si aggiorna subito dopo l'installazione, risolvere direttamente `%LOCALAPPDATA%\Programs\Python\Python*\python.exe`.
 - **Aritmetica esatta prima dei float**: usare `fractions.Fraction` (libreria standard, sempre disponibile) o `sympy.Rational` per simplesso, matrici, sistemi lineari, soluzioni di base ed espressioni razionali, evitando errori di arrotondamento.
 - **Librerie scientifiche**: se disponibili, usare `scipy`, `sympy`, `networkx`, `numpy`, `cmath` per controlli incrociati su ottimizzazione, algebra simbolica, grafi/flussi, circuiti e analisi numerica (con fallback pulito alla libreria standard se non installate).
 - **Controlli minimi**:
