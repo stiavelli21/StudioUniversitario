@@ -55,6 +55,14 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
   - *Cosa chiedi*: *"Voglio spiegarti il principio di induzione col metodo Feynman"* oppure *"Fammi un'interrogazione inversa su un istituto di Diritto Privato"*.
   - *Come lavora*: si ribaltano i ruoli — sei tu a spiegare l'argomento con parole tue, mentre l'IA fa lo studente curioso e pignolo (senza anticipare la risposta) e ti incalza su ipotesi mancanti, casi limite e salti logici finché non emerge il punto esatto ancora fragile, indicandoti cosa ripassare nei tuoi file.
 
+- **Stimare quante ore ti servono per studiare**
+  - *Cosa chiedi*: *"Quante ore mi servono per preparare Fisica 1?"*, *"Ho già passato lo scritto, quanto manca per l'orale?"* oppure *"Stima il carico del semestre"*.
+  - *Come lavora*: analizza in locale dimensioni, densità ed esami dei tuoi materiali (leggendo solo poche sezioni chiave per non sprecare tempo) e ti restituisce direttamente in chat una stima realistica per blocchi di argomento, con un intervallo ottimistico/prudenziale e — se lo chiedi — un piano settimanale calibrato sulla data dell'appello.
+
+- **Creare visualizzazioni e animazioni interattive**
+  - *Cosa chiedi*: *"Fammi una visualizzazione interattiva del circuito RC"* oppure *"Crea una linea del tempo dinamica della Rivoluzione Francese"*.
+  - *Come lavora*: genera una singola pagina web `.html` pulita, minimale e apribile offline con un doppio clic, con slider, controlli passo-passo e scorciatoie da tastiera per esplorare il concetto in modo visivo.
+
 - **Tenere in ordine le cartelle**
   - *Cosa chiedi*: *"Controlla se i file del workspace sono tutti al posto giusto"*.
   - *Come lavora*: verifica la struttura delle cartelle, sposta da solo i file finiti chiaramente nella cartella sbagliata (dopo averne controllato il contenuto) e ti chiede sempre conferma prima di toccare qualsiasi caso dubbio.
