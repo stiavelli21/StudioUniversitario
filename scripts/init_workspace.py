@@ -189,7 +189,7 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
 
     # 3. Creazione materie e relativi <AGENT_DOC> + INFO.md
     subjects = spec.get("subjects", [])
-    subject_folders = hierarchy.get("subject_folders") or ["Slide", "Appunti", "Esami"]
+    subject_folders = hierarchy.get("subject_folders") or ["Materiale", "Appunti", "Esami"]
     create_info_md = bool(spec.get("create_info_md", True))
     table_rows: list[str] = []
 

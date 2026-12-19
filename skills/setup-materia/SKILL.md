@@ -12,7 +12,7 @@ Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricav
 
 1. Risolvere `<Materia>/` dalla tabella **Mappa delle materie** nel `<AGENT_DOC>` radice (se nuova, chiedere/dedurre anno e periodo secondo `hierarchy` e crearla rispettando rigorosamente la convenzione ordinale `<N>° Anno`, es. `1° Anno`, `2° Anno`, e `<N>° <Periodo>`, es. `1° Semestre`, `2° Semestre`, o analogo per `Trimestre`/`Quadrimestre`/`Modulo`).
 2. Ispezionare file e sottocartelle **senza modificare, rinominare o spostare mai file originali** (inclusi file con spazi, senza estensione o `.md` originali).
-3. Se la materia è vuota, creare le cartelle canoniche di `hierarchy.subject_folders` (default `Slide/`, `Appunti/`, `Esami/`); dentro `Esami/` creare sottocartelle adattive (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Casi/`, ecc.) solo se previste dal corso.
+3. Se la materia è vuota, creare le cartelle canoniche di `hierarchy.subject_folders` (default `Materiale/`, `Appunti/`, `Esami/`); dentro `Esami/` creare sottocartelle adattive (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Casi/`, ecc.) solo se previste dal corso.
 
 ## Fase 2 — Metadati, `INFO.md`, esami e formato materia
 

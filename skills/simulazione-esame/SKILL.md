@@ -11,7 +11,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 ## Fase 1 — Materia, tipologia e check `report_esami.md`
 
 1. Risolvere `<Materia>/` dalla mappa radice; leggere `<Materia>/<AGENT_DOC>` ed eventuale `<Materia>/Esami/<AGENT_DOC>` (più eventuali `INFO.md`/`INFO_*.md`).
-2. Ispezionare `Slide/`, `Appunti/` ed `Esami/` (incluse sottocartelle adattive) per rilevare tutte le tipologie di prove scritte/pratiche della materia (es. `Pretest`, `Scritto`, `Compitino`, `Casi`).
+2. Ispezionare `Materiale/`, `Appunti/` ed `Esami/` (incluse sottocartelle adattive) per rilevare tutte le tipologie di prove scritte/pratiche della materia (es. `Pretest`, `Scritto`, `Compitino`, `Casi`).
 3. **Disambiguazione tipologia**: se esistono più tipologie di prove e l'utente non ha indicato quale simulare, **chiedere quale tipologia vuole affrontare** prima di procedere.
 4. **Fallback**: se non esistono esami leggibili né fonti esterne configurate, **fermarsi** e chiedere all'utente se caricare un appello di riferimento o procedere con un layout universitario standard.
 5. **Check obbligatorio su `<Materia>/Esami/report_esami.md`**:
@@ -23,7 +23,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **prossimo appello reale del docente**, garantendo nel corso di più simulazioni una preparazione completa su tutto il programma.
 
 1. **Verifica diretta sugli esami reali**: oltre a leggere `report_esami.md`, consultare sempre **2–3 appelli reali più recenti** preferendo `ai/Esami/*.md` (via `AUTO-TOC`) e aprendo 1–2 file originali per replicare fedelmente intestazione, font, margini, punteggi, durata, tabelle, schemi, tono delle consegne e difficoltà.
-2. **Programma e mappatura fonti**: verificare in `ai/Slide/*.md` (via `AUTO-TOC` + `grep`) o `Slide/`/`Appunti/` che ogni quesito/esercizio rientri nel programma, individuando le sezioni pertinenti e gli eventuali svolgimenti ufficiali in `Esami/.../Soluzioni/` da consultare in Fase 4.
+2. **Programma e mappatura fonti**: verificare in `ai/Materiale/*.md` (via `AUTO-TOC` + `grep`) o `Materiale/`/`Appunti/` che ogni quesito/esercizio rientri nel programma, individuando le sezioni pertinenti e gli eventuali svolgimenti ufficiali in `Esami/.../Soluzioni/` da consultare in Fase 4.
 3. **Anti-duplicazione**: controllare `<state_dir>/history/simulazioni/<slug-materia>.md` (se esiste) e i file già presenti in `<Materia>/Esami/Simulazioni/` (inclusa l'eventuale sottocartella di tipologia): tutti i quesiti, esercizi e casi devono essere **originali** (non copiati né banalmente ri-parametrizzati).
 4. **Campionamento bilanciato (Core + Copertura 360°)** usando il profilo operativo di `report_esami.md` e lo storico in `<state_dir>/history/simulazioni/<slug-materia>.md`:
    - **~60–70% Core (alta frequenza recente)**: argomenti cardine del trend recente del docente, proposti con scenari e sottocasi originali.
@@ -40,7 +40,7 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
 
 ## Fase 4 — Grounding sul docente, progettazione e verifica obbligatoria
 
-1. **Grounding obbligatorio su slide, appunti e soluzioni reali**: prima di progettare testo e svolgimento/griglia di ciascun esercizio, quesito o caso (in particolare per **pretest, quiz, vero/falso, domande teoriche, casi pratici e procedimenti passo-passo**), leggere le sezioni pertinenti di `ai/Slide/*.md` (o `Slide/`/`Appunti/`) e, se presenti, gli svolgimenti ufficiali del docente per replicarne fedelmente **notazione/terminologia, convenzioni, definizioni, ipotesi/presupposti, metodi risolutivi o criteri di analisi e livello di formalismo**. Non sostituire il metodo del docente con approcci alternativi da manuale; se un dettaglio manca nei materiali locali, segnalarlo brevemente nel riepilogo finale senza spoilerare le soluzioni.
+1. **Grounding obbligatorio su slide, appunti e soluzioni reali**: prima di progettare testo e svolgimento/griglia di ciascun esercizio, quesito o caso (in particolare per **pretest, quiz, vero/falso, domande teoriche, casi pratici e procedimenti passo-passo**), leggere le sezioni pertinenti di `ai/Materiale/*.md` (o `Materiale/`/`Appunti/`) e, se presenti, gli svolgimenti ufficiali del docente per replicarne fedelmente **notazione/terminologia, convenzioni, definizioni, ipotesi/presupposti, metodi risolutivi o criteri di analisi e livello di formalismo**. Non sostituire il metodo del docente con approcci alternativi da manuale; se un dettaglio manca nei materiali locali, segnalarlo brevemente nel riepilogo finale senza spoilerare le soluzioni.
 2. Progettare per intero ogni esercizio/quesito/caso e la relativa soluzione o griglia di correzione prima di generare il documento.
 3. Seguire `<shared_dir>/python-verify.md`:
    - **Materie quantitative/STEM**: verifica obbligatoria in Python (`fractions.Fraction`/`sympy`/`scipy`/`networkx`/`numpy`) nella directory temporanea prima di scrivere il sorgente.

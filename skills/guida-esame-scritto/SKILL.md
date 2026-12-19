@@ -1,7 +1,7 @@
 ---
 name: guida-esame-scritto
 description: >-
-  Analizza gli appelli scritti reali per individuare tutte le tipologie e varianti di prova e genera una guida operativa passo-passo autocontenuta in PDF o Word (.docx) in `<Materia>/Esami/Guide/` (spiegando ogni passaggio come a chi affronta la materia per la prima volta, senza macro-esempi svolti né riferimenti agli appelli passati). Attivare quando l'utente chiede come risolvere lo scritto.
+  Analizza gli appelli scritti reali per individuare tutte le tipologie e varianti di prova e genera una guida operativa passo-passo autocontenuta in PDF o Word (.docx) in `<Materia>/Appunti/Guide/` (spiegando ogni passaggio come a chi affronta la materia per la prima volta, senza macro-esempi svolti né riferimenti agli appelli passati). Attivare quando l'utente chiede come risolvere lo scritto.
 ---
 
 # Guida Pratica all'Esame Scritto (`latex-pdf` o `docx`)
@@ -37,7 +37,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 
 ## Fase 3 — Generazione, consegna e inventario
 
-- Destinazione: `<Materia>/Esami/Guide/Guida_Scritto_<slug-materia>.<pdf|docx>` (o `_<slug-parte>.<pdf|docx>`), più (per `latex-pdf`) il relativo sorgente `.tex` unico autocontenuto in `<Materia>/Esami/Guide/Sorgenti/Guida_Scritto_<slug-materia>.tex` (o `_<slug-parte>.tex`).
+- Destinazione: `<Materia>/Appunti/Guide/Guida_Scritto_<slug-materia>.<pdf|docx>` (o `_<slug-parte>.<pdf|docx>`), più (per `latex-pdf`) il relativo sorgente `.tex` unico autocontenuto in `<Materia>/Appunti/Guide/Sorgenti/Guida_Scritto_<slug-materia>.tex` (o `_<slug-parte>.tex`).
 - Struttura visiva: aprire con un breve paragrafo sulle regole pratiche della prova (durata, materiali ammessi, soglia, argomenti esclusi) senza tabelle riassuntive in apertura; una sezione principale per tipologia (o fondamenti comuni), sottosezioni per varianti/passi e gli ambienti di `<shared_dir>/editorial-style.md` (**`PROCEDURA PASSO-PASSO`**, **`REGOLA / FORMULA CHIAVE`**, tabelle riepilogative e **`notaatt`** per max 1–3 richiami critici; `\tableofcontents`/sommario se `> 3` pag.). Non usare l'ambiente `ESEMPIO` per macro-esempi svolti.
 - Generare in directory temporanea, validare e consegnare secondo `<shared_dir>/output-policy.md`.
 - Eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).

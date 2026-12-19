@@ -21,7 +21,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 1. Risolvere `<Materia>/` dalla mappa radice e leggere `<Materia>/<AGENT_DOC>` (e eventuale `INFO.md` se utile).
 2. Identificare gli specifici `.pdf` richiesti (se *"converti tutto"* su decine di PDF, proporre di procedere per blocchi).
 3. Mappare la destinazione preservando la sottostruttura relativa:
-   - `Slide/.../<nome>.pdf` → `<Materia>/ai/Slide/.../<nome>.md`
+   - `Materiale/.../<nome>.pdf` → `<Materia>/ai/Materiale/.../<nome>.md`
    - `Appunti/.../<nome>.pdf` (escluso `Appunti/Riassunti/`) → `<Materia>/ai/Appunti/.../<nome>.md`
    - `Esami/.../<nome>.pdf` → `<Materia>/ai/Esami/.../<nome>.md`
    - Legacy `Orali/.../<nome>.pdf` → `<Materia>/ai/Esami/Orali/.../<nome>.md`
@@ -40,8 +40,8 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 1. **Frontmatter obbligatorio** in testa al file:
    ```yaml
    ---
-   source_pdf: "<percorso relativo, es. Slide/Lezione_01.pdf>"
-   category: "Slide" # oppure "Esami"
+   source_pdf: "<percorso relativo, es. Materiale/Lezione_01.pdf>"
+   category: "Materiale" # oppure "Esami"
    pages: <numero pagine>
    transcribed_at: "<YYYY-MM-DD>"
    reliability_notes: "<es. testo integrale verificato; N figure rimandano al PDF originale>"

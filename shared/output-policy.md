@@ -18,7 +18,7 @@ Questa policy vale per `riassunto-corso`, `guida-esame-scritto`, `scheda-formula
 1. **Risoluzione del compilatore**:
    - Cercare nell'ordine: `tectonic` nel `PATH` (su Windows anche `"$env:LOCALAPPDATA\Programs\tectonic\tectonic.exe"`), poi `xelatex` → `lualatex` → `pdflatex` (verificando con `--version`).
    - Se manca tutto: **chiedere conferma esplicita all'utente** prima di installare `tectonic` (preferendo gestori ufficiali firmati: `winget install --id TectonicTypesetting.Tectonic -e` su Windows, `brew install tectonic` su macOS, package manager di sistema su Linux, evitando download manuali non verificati).
-   - **Fallback estremo** (se l'installazione fallisce o non è desiderata): salvare l'unico `.tex` autocontenuto nella cartella di destinazione (per `riassunto-corso` in `Appunti/Riassunti/Sorgenti/<Livello>/`, per `guida-esame-scritto` in `Esami/Guide/Sorgenti/`), eliminare la directory temporanea e avvisare l'utente.
+   - **Fallback estremo** (se l'installazione fallisce o non è desiderata): salvare l'unico `.tex` autocontenuto nella cartella di destinazione (per `riassunto-corso` in `Appunti/Riassunti/Sorgenti/<Livello>/`, per `guida-esame-scritto` in `Appunti/Guide/Sorgenti/`), eliminare la directory temporanea e avvisare l'utente.
 2. **Compatibilità del preambolo e compilazione**:
    - `tectonic`, `xelatex`, `lualatex`: UTF-8 e `fontspec` nativi — **non** usare `\usepackage[utf8]{inputenc}` né `\usepackage[T1]{fontenc}`.
    - `pdflatex`: adattare il `.tex` in temp aggiungendo `\usepackage[utf8]{inputenc}` e `\usepackage[T1]{fontenc}`, evitando `fontspec`.
@@ -30,7 +30,7 @@ Questa policy vale per `riassunto-corso`, `guida-esame-scritto`, `scheda-formula
    - **Documenti `> 10` pagine (log-driven)**: filtrare `.log`/stdout cercando `Overfull \hbox`, `Overfull \vbox`, warning di box/float o errori; ispezionare pagina 1, **2–4 pagine campione** ad alta densità (inclusa almeno una pagina per ogni blocco con `tikz`/`circuitikz`/`pgfplots` o tabelle complesse), l'ultima pagina, **eventuali pagine di confine tra chunk** (in caso di Map-Reduce) e **tutte le pagine segnalate nel log**.
    - Se emergono sbordamenti, tagli o difetti grafici, correggere il `.tex` in temp, ricompilare e riverificare.
 4. **Consegna e pulizia**:
-   - Copiare a destinazione **esclusivamente il `.pdf` finale validato** (*eccezioni `riassunto-corso` e `guida-esame-scritto`*: salvare anche l'unico `.tex` autocontenuto rispettivamente in `Appunti/Riassunti/Sorgenti/<Livello>/` e in `Esami/Guide/Sorgenti/`).
+   - Copiare a destinazione **esclusivamente il `.pdf` finale validato** (*eccezioni `riassunto-corso` e `guida-esame-scritto`*: salvare anche l'unico `.tex` autocontenuto rispettivamente in `Appunti/Riassunti/Sorgenti/<Livello>/` e in `Appunti/Guide/Sorgenti/`).
    - Eliminare subito la directory temporanea.
 
 ---

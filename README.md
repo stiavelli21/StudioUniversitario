@@ -21,7 +21,7 @@ L'IA ti farà poche domande chiare e con brevi esempi (che corso frequenti, come
 
 ## Cosa puoi chiedergli (e come lo fa)
 
-Una volta caricati i materiali nelle cartelle delle materie (`Slide/`, `Appunti/`, `Esami/`), ti basta chiedere in italiano cosa ti serve.
+Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appunti/`, `Esami/`), ti basta chiedere in italiano cosa ti serve.
 
 - **Configurare una nuova materia**
   - *Cosa chiedi*: *"Prepara la materia Diritto Privato"* oppure *"Ho caricato nuove slide in Analisi 1, aggiornala"*.

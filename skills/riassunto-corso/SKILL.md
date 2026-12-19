@@ -29,7 +29,7 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
 ## Fase 1 — Perimetro, riutilizzo `L1` e lettura per sezioni
 
 1. Individuare `<Materia>/` dalla mappa radice e leggere `<Materia>/<AGENT_DOC>` (più eventuale `<Materia>/INFO.md`).
-2. Confermare livello (`L1`/`L2`/`L3`) e fonti (`Slide/`, `Appunti/`, `.gdoc` via `gdrive`/`gdocs` se abilitati).
+2. Confermare livello (`L1`/`L2`/`L3`) e fonti (`Materiale/`, `Appunti/`, `.gdoc` via `gdrive`/`gdocs` se abilitati).
 3. **Riutilizzo `L1`**: per `L2`/`L3`, se esiste già un `L1` sullo stesso perimetro (`Appunti/Riassunti/L1_Mappa/` o `Sorgenti/L1_Mappa/`), leggerlo prima e riutilizzarne l'ossatura.
 4. **Modularità**: per corsi estesi (`L3` o `L2` multi-modulo), chiedere se preferisce un file unico (`Riassunto_<Liv>_<slug>`) o 1 file per modulo (`Riassunto_<Liv>_01_<slug>`).
 5. **Lettura fonti**: preferire sempre `ai/**/*.md`, leggendo prima l'`AUTO-TOC` e caricando solo le sezioni necessarie (usando `grep` se un argomento del programma non figura esplicitamente nei titoli dell'indice). Aprire il `.pdf` solo se manca `.md` o per `[FIGURA / SCHEMA]`; per PDF > 20 MB senza `.md`, leggere per intervalli.

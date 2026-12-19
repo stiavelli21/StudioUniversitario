@@ -14,7 +14,7 @@ from _common import atomic_write_text
 BEGIN_MARKER = "<!-- BEGIN AUTO-INVENTORY -->"
 END_MARKER = "<!-- END AUTO-INVENTORY -->"
 
-CANONICAL_TOP_DIRS = ["Slide", "Appunti", "Esami", "Orali", "Compitini", "ai"]
+CANONICAL_TOP_DIRS = ["Materiale", "Appunti", "Esami", "Orali", "Compitini", "ai"]
 IGNORED_FILES = {"desktop.ini", ".ds_store", "thumbs.db"}
 DEFAULT_ROOT_IGNORED = {".git", ".agents", ".claude", ".cursor", ".study-state", "skills", "shared", "scripts"}
 HEAVY_THRESHOLD_BYTES = 20 * 1024 * 1024  # 20 MB
@@ -52,7 +52,7 @@ def load_workspace_context(explicit_root: str | None) -> tuple[Path, str, set[st
 
     agent_doc_filename = "AGENTS.md"
     ignored_root_dirs = set(DEFAULT_ROOT_IGNORED)
-    subject_folders: list[str] = ["Slide", "Appunti", "Esami"]
+    subject_folders: list[str] = ["Materiale", "Appunti", "Esami"]
     root = base
 
     cfg_path = base / "workspace.config.json"
@@ -219,7 +219,7 @@ def render_pdf_vs_md_table(subject_dir: Path, subject_folders: list[str], lines:
             seen_dirs.add(key)
             sources_roots.append((category, folder, ai_roots))
 
-    add_source("Slide", "Slide", [subject_dir / "ai" / "Slide"])
+    add_source("Materiale", "Materiale", [subject_dir / "ai" / "Materiale"])
     add_source("Appunti", "Appunti", [subject_dir / "ai" / "Appunti"])
     add_source("Esami", "Esami", [subject_dir / "ai" / "Esami"])
     add_source("Esami", "Orali", [subject_dir / "ai" / "Esami" / "Orali", subject_dir / "ai" / "Esami"])
@@ -237,7 +237,7 @@ def render_pdf_vs_md_table(subject_dir: Path, subject_folders: list[str], lines:
             rel_to_subject = pdf.relative_to(subject_dir).as_posix()
             if (
                 rel_to_subject.startswith("Esami/Simulazioni/")
-                or rel_to_subject.startswith("Esami/Guide/")
+                or rel_to_subject.startswith("Appunti/Guide/")
                 or rel_to_subject.startswith("Appunti/Riassunti/")
                 or rel_to_subject.startswith("Appunti/Formulari/")
             ):

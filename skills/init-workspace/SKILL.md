@@ -46,7 +46,7 @@ Porre all'utente in un **solo messaggio** poche domande chiare, formattate come 
    - quali materie vuole inserire subito, **specificando chiaramente di indicare per ciascuna il relativo periodo** (anno, semestre, ecc. se usati) e **chiarendo esplicitamente che non serve indicare alcuna sigla**, perché la genererà l'IA.
 
 4. **Personalizzazioni facoltative (1–2 righe, solo se utili)**:
-   - menzionare brevemente che per ogni materia verranno create di default le cartelle `Slide`, `Appunti` ed `Esami` (mentre riassunti, simulazioni, guide e file interni nascono da soli quando servono), chiedendo se vuole aggiungerne altre;
+   - menzionare brevemente che per ogni materia verranno create di default le cartelle `Materiale`, `Appunti` ed `Esami` (mentre riassunti, simulazioni, guide e file interni nascono da soli quando servono), chiedendo se vuole aggiungerne altre;
    - se in Fase 0 è stato rilevato l'uso di strumenti esterni come Google Drive o NotebookLM, chiedere con parole semplici se desidera collegarli.
 
 Se la risposta dell'utente è incompleta o ambigua (es. manca il periodo di una materia pur avendo scelto anni/semestri), fare una sola breve domanda mirata di chiarimento prima della Fase 3.

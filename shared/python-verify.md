@@ -19,8 +19,8 @@ Questa policy si applica a `simulazione-esame`, `guida-esame-scritto`, `scheda-f
 
 ## 2. Materie umanistiche / discorsive (`discursive` o parti teoriche in `mixed`)
 
-- **Zero citazioni a memoria**: ogni articolo di legge, sentenza, data, autore o definizione tecnica riportata nei documenti generati deve essere verificata sulle fonti locali del corso (`Slide/`, `Appunti/`, `Esami/`); se un dettaglio manca nelle fonti, ometterlo o segnalarlo esplicitamente come nota esterna da verificare.
-- Verificare rispetto alle fonti del corso (`Slide/`, `Appunti/`, `Esami/`):
+- **Zero citazioni a memoria**: ogni articolo di legge, sentenza, data, autore o definizione tecnica riportata nei documenti generati deve essere verificata sulle fonti locali del corso (`Materiale/`, `Appunti/`, `Esami/`); se un dettaglio manca nelle fonti, ometterlo o segnalarlo esplicitamente come nota esterna da verificare.
+- Verificare rispetto alle fonti del corso (`Materiale/`, `Appunti/`, `Esami/`):
   - correttezza dei riferimenti normativi, giurisprudenziali, storici o bibliografici;
   - precisione della terminologia tecnica e della cronologia;
   - coerenza tra quesiti/casi proposti, tempo simulato e criteri della griglia di valutazione.

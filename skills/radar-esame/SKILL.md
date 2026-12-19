@@ -32,7 +32,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 4. **Evoluzione temporale (Storico vs Recente)**: confrontare gli appelli meno recenti con gli ultimi 1–2 anni accademici per evidenziare argomenti o formati introdotti, scomparsi, cambiati di peso o legati a cambi docente/programma.
 5. **Anomalie, sbilanciamenti e pattern nascosti**: riportare solo osservazioni non banali e verificabili:
    - coppie di argomenti che compaiono spesso insieme o in mutua esclusione;
-   - argomenti presenti nelle `Slide/`/`Appunti/` ma mai chiesti (o viceversa);
+   - argomenti presenti in `Materiale/`/`Appunti/` ma mai chiesti (o viceversa);
    - appelli fuori norma (es. per sessione);
    - trappole ricorrenti o errori tipici emergenti dalle soluzioni ufficiali o dalle griglie di correzione.
 
