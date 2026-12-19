@@ -65,7 +65,7 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
 
 - **Aggiornare il progetto all'ultima versione**
   - *Cosa chiedi*: *"Aggiorna le skill all'ultima versione"*.
-  - *Come lavora*: controlla se ci sono novità sul repository GitHub, te le mostra in anteprima e aggiorna solo le funzioni dell'IA senza toccare le tue materie, i tuoi appunti o la tua configurazione.
+  - *Come lavora*: confronta le novità su GitHub con i file originali salvati all'installazione e con eventuali tue modifiche locali. Aggiorna automaticamente ciò che non hai personalizzato, lascia intatte le tue modifiche e — se una skill che hai cambiato è cambiata anche su GitHub — unisce le novità senza annullare le tue preferenze (chiedendoti conferma prima di applicare ogni modifica dubbia o strutturale). Non tocca mai le tue materie, i tuoi appunti o la tua configurazione.
 
 ---
 

@@ -308,6 +308,13 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
     elif inv_script.exists() and subjects:
         subprocess.run([sys.executable, str(inv_script), "--all"], cwd=str(root), check=True)
 
+    # 7. Snapshot baseline originale del template per futuri three-way merge
+    upd_script = root / scripts_dir / "update_template.py"
+    if dry_run:
+        print(f"[DRY-RUN] Eseguirebbe {upd_script} --init-base")
+    elif upd_script.exists():
+        subprocess.run([sys.executable, str(upd_script), "--init-base", "--root", str(root)], cwd=str(root), check=True)
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Inizializza il workspace di studio da un file spec JSON.")
