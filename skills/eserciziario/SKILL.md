@@ -58,7 +58,7 @@ Questa skill supporta **due modalità**:
 1. **Struttura per Macro-argomenti / Tipologie**:
    - Suddividere l'eserciziario in macro-argomenti/tipologie (`1`, `2`, ..., `K`) allineati alle tipologie reali d'esame (o ai moduli del programma se mancano gli esami).
    - **Numerazione rigorosa**: dentro il macro-argomento `M`, numerare gli esercizi progressivamente **`M.1`, `M.2`, ..., `M.N`** attraversando in continuità L0 → L1 → L2 senza resettare tra livelli (es. `1.1–1.3` in L0, `1.4–1.7` in L1, `1.8–1.10` in L2).
-   - Sotto ogni titolo rosso di macro-argomento, prevedere una **breve spiegazione operativa** (4–8 righe) di come funziona l'esercizio/domanda, cosa verifica e qual è l'idea o metodo chiave secondo il materiale del corso.
+   - Sotto ogni titolo rosso di macro-argomento, inserire **al massimo 1–2 righe asciutte** solo se davvero utili a chiarire il perimetro del blocco (o omettere del tutto se il titolo è già autoesplicativo). **Evitare** blocchi descrittivi, spiegazioni teoriche o mini-procedure (che appartengono a `riassunto-corso` e `guida-esame-scritto`): l'eserciziario deve andare subito agli esercizi.
 2. **Taratura rigorosa dei 3 livelli di difficoltà**:
    - **Livello 0 — Fondamenta** *(Grigio ardesia `#5A626A`)*: esercizi/quesiti atomici e mirati sulle basi pure dell'argomento (una singola definizione, formula, regola di segno, norma, proprietà o micro-passaggio isolato; dati puliti, nessuna trappola).
    - **Livello 1 — Base** *(Verde bosco `#2E6F40`)*: struttura già vicina a quella d'esame ma **molto accessibile** (caso standard lineare, pochi passaggi, istanze ridotte, assenza di casi degeneri o eccezioni intrecciate).
@@ -87,7 +87,7 @@ Per evitare saturazione di contesto, cali di qualità negli ultimi capitoli e *c
    - Per `latex-pdf`, scrivere una sola volta `preamble.tex` in temp conforme a `<shared_dir>/editorial-style.md` (Sez. 6).
 2. **Step A — Autori (solo tracce)**:
    - Se ci sono $\ge 2$ blocchi e l'harness supporta subagenti, lanciarli in parallelo; per un singolo blocco piccolo ($\le 12$ esercizi) può redigere le tracce direttamente il coordinatore.
-   - Ogni Autore legge **solo** le sezioni assegnate di `ai/Materiale/` (o `Materiale/`/`Appunti/`) + `plan.md`, redige la breve introduzione operativa e tutte le tracce L0/L1/L2 (verificando che L2 resti sotto la difficoltà piena d'esame e che i dati siano sensati), e salva in temp `block_MM_tracce.tex` (o `block_MM_tracce.md` per `.docx`). **Non** produce le soluzioni definitive.
+   - Ogni Autore legge **solo** le sezioni assegnate di `ai/Materiale/` (o `Materiale/`/`Appunti/`) + `plan.md`, redige l'eventuale nota di perimetro (0–2 righe) e tutte le tracce L0/L1/L2 (verificando che L2 resti sotto la difficoltà piena d'esame e che i dati siano sensati), e salva in temp `block_MM_tracce.tex` (o `block_MM_tracce.md` per `.docx`). **Non** produce le soluzioni definitive.
 3. **Step B — Solutori/Verificatori Indipendenti (*blind solver*, sempre separato dall'Autore)**:
    - Per **ogni** blocco (anche quando c'è un solo blocco!), lanciare un Solutore/Verificatore distinto passando **solo** `block_MM_tracce.*`, il glossario del docente e i riferimenti al materiale (**nessuna soluzione preconfezionata**).
    - Il Solutore/Verificatore deve:
@@ -106,16 +106,16 @@ Per evitare saturazione di contesto, cali di qualità negli ultimi capitoli e *c
 ### Fase 4 — Impaginazione, compilazione e verifica visiva
 
 #### Struttura visiva comune (PDF e DOCX)
-1. **Intestazione centrata** secondo `<shared_dir>/editorial-style.md` (materia in MAIUSCOLO rosso, titolo `Eserciziario` rosso, sottotitolo blu, indice/sommario tra due filetti orizzontali).
-2. **Legenda compatta dei livelli** (2–4 righe sobrie prima del primo macro-argomento) con i colori di L0/L1/L2 e l'avviso che le soluzioni sintetiche si trovano in fondo.
-3. **Corpo per Macro-argomenti**:
+1. **Intestazione centrata** secondo `<shared_dir>/editorial-style.md` (materia in MAIUSCOLO rosso, titolo `Eserciziario` rosso, sottotitolo blu, indice/sommario tra due filetti orizzontali). **Nessuna legenda dei livelli** né paragrafo introduttivo prima del primo macro-argomento: dopo l'indice/sommario si inizia direttamente con la prima sezione.
+2. **Corpo per Macro-argomenti**:
    - Titolo di sezione (`\section` / `Heading 1`) in rosso spento (`#9E2A2B`) per ogni tipologia/macro-argomento.
-   - Breve spiegazione operativa (4–8 righe) sotto il titolo.
+   - Testo introduttivo sotto il titolo **assente oppure limitato a 1–2 righe essenziali** (nessuna mini-lezione o spiegazione di metodo).
    - 3 blocchi ordinati (**Livello 0 — Fondamenta** in `#5A626A`, **Livello 1 — Base** in `#2E6F40`, **Livello 2 — Intermedio** in `#967100`) con intestazione colorata sobria e filetto leggero (zero box pieni invasivi).
    - Esercizi numerati **`Esercizio M.k`** in grassetto, senza suggerimenti né svolgimenti inline.
-4. **Sezione finale `Soluzioni`** (dopo `\clearpage` / interruzione di pagina):
+3. **Sezione finale `Soluzioni`** (dopo `\clearpage` / interruzione di pagina):
    - Elenco leggero e compatto raggruppato per macro-argomento (`1.1` risultato; `1.2` risultato; … — eventualmente in 2 colonne con `multicol` se le soluzioni sono brevi).
-   - **Soluzioni strettamente sintetiche**: solo il risultato finale (o risposta secca V/F/lettera, oppure 2–4 parole chiave su 1 riga per domande aperte discorsive). **Mai** inserire svolgimenti estesi.
+   - **Soluzioni strettamente sintetiche e pulite**: solo il risultato finale (o risposta secca V/F/lettera, oppure 2–4 parole chiave su 1 riga per domande aperte discorsive), evitando parentesi ridondanti o mini-spiegazioni. **Mai** inserire svolgimenti estesi.
+   - **Divieto di riferimenti interni all'IA**: nel documento destinato allo studente (`.pdf`/`.docx`) **non menzionare mai** lo specchio Markdown, `ai/Eserciziari/`, l'IA, Python o meccanismi interni degli agenti.
 
 #### Percorso `latex-pdf`
 1. Assemblare in temp un **unico `.tex` autocontenuto** (`preamble.tex` + `block_01_tracce.tex`... + `\clearpage` + sezione Soluzioni con `block_01_soluzioni.tex`... + `\end{document}`), controllando assenza di `\label` duplicate, macro non definite e coerenza della numerazione `M.k`.
@@ -133,7 +133,7 @@ Per evitare saturazione di contesto, cali di qualità negli ultimi capitoli e *c
 Solo **dopo** che il documento finale (`.pdf` o `.docx`) è stato validato:
 1. Assemblare in temp il file `Eserciziario_<slug>.md` dai `block_MM_ai.md` definitivi con:
    - frontmatter YAML (`materia`, `tipologia_esame`, `source_file: Appunti/Eserciziari/<nome-file>`, `totale_esercizi`);
-   - per ogni macro-argomento `## M. <Titolo>`: elenco puntuale delle **sezioni di `ai/Materiale/`** (o `Materiale/`) usate + breve spiegazione operativa;
+   - per ogni macro-argomento `## M. <Titolo>`: elenco puntuale delle **sezioni di `ai/Materiale/`** (o `Materiale/`) usate + eventuale nota di perimetro;
    - per ogni esercizio `### Esercizio M.k — Livello <0|1|2>`: **Traccia** (identica al PDF/DOCX), **Soluzione sintetica** (identica al PDF/DOCX) e **Note di svolgimento / verifica** (passaggi verificati dal Solutore/Python o concetti chiave dalle fonti).
 2. **Verifica automatica di allineamento 1:1 (script Python in temp)**: controllare che l'insieme dei codici `M.k` presenti nel `.tex` (o `.docx`) coincida esattamente con quello nella sezione Soluzioni e con quello nel `.md` (nessun esercizio mancante, duplicato o disallineato).
 
