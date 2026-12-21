@@ -2,7 +2,7 @@
 
 # Policy di Verifica (Calcoli Python e Controllo Contenuti)
 
-Questa policy si applica a `simulazione-esame`, `guida-esame-scritto`, `scheda-formulario` e agli esempi o casi svolti ex novo in `riassunto-corso` (la risoluzione dell'interprete Python vale anche per gli script in `<scripts_dir>/`).
+Questa policy si applica a `simulazione-esame`, `guida-esame-scritto`, `eserciziario`, `scheda-formulario` e agli esempi o casi svolti ex novo in `riassunto-corso` (la risoluzione dell'interprete Python vale anche per gli script in `<scripts_dir>/`).
 
 ## 1. Materie tecnico-scientifiche / quantitative (`stem` o esercizi numerici in `mixed`)
 

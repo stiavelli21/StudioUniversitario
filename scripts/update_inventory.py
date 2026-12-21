@@ -238,6 +238,7 @@ def render_pdf_vs_md_table(subject_dir: Path, subject_folders: list[str], lines:
             if (
                 rel_to_subject.startswith("Esami/Simulazioni/")
                 or rel_to_subject.startswith("Appunti/Guide/")
+                or rel_to_subject.startswith("Appunti/Eserciziari/")
                 or rel_to_subject.startswith("Appunti/Riassunti/")
                 or rel_to_subject.startswith("Appunti/Formulari/")
             ):

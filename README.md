@@ -39,6 +39,10 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
   - *Cosa chiedi*: *"Analizza gli esami scritti di Analisi 2 e fammi una guida pratica"*.
   - *Come lavora*: confronta gli appelli reali passati del docente per individuare tutte le tipologie e varianti possibili, taglia via la teoria chiesta solo all'orale e scrive una guida passo-passo completa e autocontenuta su come affrontare ogni esercizio (nelle materie scientifiche ricontrolla anche tutti i calcoli automaticamente).
 
+- **Generare un eserciziario graduale (con spiegazioni passo-passo su richiesta)**
+  - *Cosa chiedi*: *"Fammi un eserciziario di Fisica 1"* oppure *"Spiegami l'esercizio 2.3"*.
+  - *Come lavora*: organizza esercizi inediti per tipologie d'esame su 3 livelli (L0 Fondamenta grigio, L1 Base verde, L2 Intermedio giallo scuro — leggermente sotto la difficoltà piena d'esame) con sole soluzioni sintetiche in fondo. Separa la stesura delle tracce dalla verifica indipendente (con Python per i calcoli o sulle fonti del corso per le materie discorsive) e salva uno specchio interno che gli permette di spiegarti passo-passo qualsiasi singolo esercizio numerato basandosi sul materiale del tuo docente.
+
 - **Analizzare gli appelli passati e scoprire cosa esce di più**
   - *Cosa chiedi*: *"Analizza gli appelli di Analisi 1"* oppure *"Fammi un report sugli esami di Diritto Commerciale"*.
   - *Come lavora*: esamina tutte le prove disponibili adattandosi al formato (esercizi lunghi, quiz a crocette, tracce/casi o domande orali), calcola frequenze reali, cambiamenti rispetto agli anni precedenti e anomalie, e salva un unico riepilogo `Esami/report_esami.md` suddiviso per tipologia d'esame.
