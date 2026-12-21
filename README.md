@@ -1,21 +1,20 @@
 # Spazio di Studio Assistito dall'IA
 
-Un modello pronto all'uso per trasformare la tua cartella dell'università (o della scuola) in un ambiente organizzato dove l'intelligenza artificiale ti aiuta davvero a studiare: crea riassunti ordinati, guide pratiche per gli scritti, simulazioni d'esame e interrogazioni orali su misura per i tuoi corsi.
+Un modello pronto all'uso per trasformare la tua cartella dell'università (o della scuola) in un ambiente organizzato dove l'intelligenza artificiale ti aiuta davvero a studiare: crea riassunti ordinati, guide pratiche per gli scritti, simulazioni d'esame, interrogazioni orali su misura per i tuoi corsi e tanto altro.
 
-Funziona con qualsiasi corso di studi e con i principali assistenti AI: **Google Antigravity**, **Claude Code**, **Cursor**, **Codex** e altri.
+Funziona con qualsiasi corso di studi e con i principali assistenti AI: **Google Antigravity**, **Claude Code**, **Codex** e altri.
 
 ---
 
-## Come iniziare in 3 passi
+## Come iniziare
 
-1. **Crea la tua copia** cliccando su **Use this template** in alto su GitHub (scegli *Private*: così i tuoi riassunti, formulari, guide e simulazioni si salvano su GitHub, mentre slide e appelli PDF pesanti restano solo sul tuo computer) e scaricala sul tuo computer.
-2. **Apri la cartella** con il tuo assistente AI preferito.
-3. **Scrivigli semplicemente**:
-   > *"Inizializza il mio spazio di studio"*
+Apri il tuo assistente AI nella cartella in cui vuoi creare il tuo spazio di studio e incolla questo messaggio:
 
-L'IA ti farà poche domande chiare e con brevi esempi (che corso frequenti, come organizzi il percorso e quali materie vuoi inserire con il relativo periodo) e creerà da sola tutte le cartelle pronte per i tuoi file.
+```text
+Scarica il repository da https://github.com/stiavelli21/StudioUniversitario in questa cartella e poi inizializza il mio spazio di studio.
+```
 
-*Non devi installare nulla prima: se sul computer manca qualche strumento per creare PDF o file Word, l'IA se ne accorge da sola e ti chiede conferma prima di installarlo.*
+L'IA scaricherà i file, ti farà poche domande chiare (che corso frequenti, come organizzi il percorso e quali materie vuoi inserire) e creerà da sola tutte le cartelle pronte per i tuoi materiali.
 
 ---
 
@@ -27,9 +26,9 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
   - *Cosa chiedi*: *"Prepara la materia Diritto Privato"* oppure *"Ho caricato nuove slide in Analisi 1, aggiornala"*.
   - *Come lavora*: legge programma, modalità d'esame e qualche appello di esempio, poi crea un indice interno della materia (che resta aggiornato automaticamente) così da sapere sempre dove si trovano i tuoi file e come funziona l'esame di quel professore.
 
-- **Creare riassunti su 3 livelli di dettaglio (`L1 Mappa`, `L2 Struttura`, `L3 Completo`)**
+- **Creare riassunti su 3 livelli di dettaglio**
   - *Cosa chiedi*: *"Fammi un riassunto L1 del corso di Fisica"* oppure *"Riassumi in modo completo (L3) il modulo 2"*.
-  - *Come lavora*: adatta liberamente numero di sezioni e lunghezza alla densità reale delle informazioni (mappa intuitiva "primo benvenuto" in `L1` per partire da zero, scheletro operativo in `L2`, trattazione integrale senza tagli in `L3`), salvando ogni livello nella propria sottocartella dedicata (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/`) creata solo quando serve.
+  - *Come lavora*: adatta liberamente numero di sezioni e lunghezza alla densità reale delle informazioni (mappa intuitiva "primo benvenuto" nel livello 1 per partire da zero, scheletro operativo nel livello 2, trattazione integrale senza tagli nel livello 3), salvando ogni livello nella propria sottocartella dedicata.
 
 - **Creare un formulario o una scheda sintetica ultra-compatta**
   - *Cosa chiedi*: *"Fammi un formulario di Elettrotecnica su 2 pagine"* oppure *"Preparami una scheda sintetica di Diritto Pubblico per il ripasso rapido"*.
@@ -41,7 +40,7 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
 
 - **Generare un eserciziario graduale (con spiegazioni passo-passo su richiesta)**
   - *Cosa chiedi*: *"Fammi un eserciziario di Fisica 1"* oppure *"Spiegami l'esercizio 2.3"*.
-  - *Come lavora*: organizza esercizi inediti per tipologie d'esame su 3 livelli (L0 Fondamenta grigio, L1 Base verde, L2 Intermedio giallo scuro — leggermente sotto la difficoltà piena d'esame) con sole soluzioni sintetiche in fondo. Separa la stesura delle tracce dalla verifica indipendente (con Python per i calcoli o sulle fonti del corso per le materie discorsive) e salva uno specchio interno che gli permette di spiegarti passo-passo qualsiasi singolo esercizio numerato basandosi sul materiale del tuo docente.
+  - *Come lavora*: organizza esercizi inediti per tipologie d'esame su 3 livelli (Fondamenta, Base, Intermedio) con sole soluzioni sintetiche in fondo. Separa la stesura delle tracce dalla verifica indipendente e salva uno specchio interno che gli permette di spiegarti passo-passo qualsiasi singolo esercizio numerato basandosi sul materiale del tuo docente.
 
 - **Analizzare gli appelli passati e scoprire cosa esce di più**
   - *Cosa chiedi*: *"Analizza gli appelli di Analisi 1"* oppure *"Fammi un report sugli esami di Diritto Commerciale"*.
@@ -53,7 +52,7 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
 
 - **Allenarti all'esame orale**
   - *Cosa chiedi*: *"Interrogami su Storia Contemporanea"* oppure *"Facciamo una simulazione d'orale su Diritto Penale"*.
-  - *Come lavora*: se hai un archivio di domande orali reali, sfrutta il report degli appelli e lo storico per alternare le domande più frequenti, gli argomenti ancora non testati e le tue lacune pregresse. Prima di formulare ogni domanda e la relativa risposta modello consulta le slide e gli appunti del corso (citandoti poi nel feedback la sezione esatta di riferimento), ti fa una domanda alla volta come un vero docente, ti incalza con approfondimenti se manca un dettaglio e alla fine ti dà una stima del voto indicandoti esattamente quali file ripassare.
+  - *Come lavora*: se hai un archivio di domande orali reali, sfrutta il report degli appelli e lo storico per alternare le domande più frequenti, gli argomenti ancora non testati e le tue lacune pregresse. Prima di formulare ogni domanda e la relativa risposta modello consulta le slide e gli appunti del corso, ti fa una domanda alla volta come un vero docente, ti incalza con approfondimenti se manca un dettaglio e alla fine ti dà una stima del voto indicandoti esattamente quali file ripassare.
 
 - **Verificare quanto hai capito davvero col metodo Feynman ("spiegalo tu a me")**
   - *Cosa chiedi*: *"Voglio spiegarti il principio di induzione col metodo Feynman"* oppure *"Fammi un'interrogazione inversa su un istituto di Diritto Privato"*.
@@ -61,11 +60,11 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
 
 - **Stimare quante ore ti servono per studiare**
   - *Cosa chiedi*: *"Quante ore mi servono per preparare Fisica 1?"*, *"Ho già passato lo scritto, quanto manca per l'orale?"* oppure *"Stima il carico del semestre"*.
-  - *Come lavora*: analizza in locale dimensioni, densità ed esami dei tuoi materiali (leggendo solo poche sezioni chiave per non sprecare tempo) e ti restituisce direttamente in chat una stima realistica per blocchi di argomento, con un intervallo ottimistico/prudenziale e — se lo chiedi — un piano settimanale calibrato sulla data dell'appello.
+  - *Come lavora*: analizza in locale dimensioni, densità ed esami dei tuoi materiali e ti restituisce direttamente in chat una stima realistica per blocchi di argomento, con un intervallo ottimistico/prudenziale e — se lo chiedi — un piano settimanale calibrato sulla data dell'appello.
 
 - **Creare visualizzazioni e animazioni interattive**
   - *Cosa chiedi*: *"Fammi una visualizzazione interattiva del circuito RC"* oppure *"Crea una linea del tempo dinamica della Rivoluzione Francese"*.
-  - *Come lavora*: genera una singola pagina web `.html` pulita, minimale e apribile offline con un doppio clic, con slider, controlli passo-passo e scorciatoie da tastiera per esplorare il concetto in modo visivo.
+  - *Come lavora*: genera una singola pagina web `.html` apribile offline con un doppio clic, con slider, controlli passo-passo e scorciatoie da tastiera per esplorare il concetto in modo visivo.
 
 - **Tenere in ordine le cartelle**
   - *Cosa chiedi*: *"Controlla se i file del workspace sono tutti al posto giusto"*.
@@ -73,7 +72,7 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
 
 - **Rendere leggibili PDF pesanti o pieni di formule**
   - *Cosa chiedi*: *"Trascrivi questo PDF delle slide così lo leggi meglio"*.
-  - *Come lavora*: converte il PDF in una copia di testo fedele pagina per pagina in una cartella nascosta dedicata all'IA (con un indice dei capitoli in cima per leggere solo le sezioni che servono), senza mai toccare o modificare il tuo PDF originale.
+  - *Come lavora*: converte il PDF in una copia di testo fedele pagina per pagina in una cartella nascosta dedicata all'IA, senza mai toccare o modificare il tuo PDF originale.
 
 - **Aggiornare il progetto all'ultima versione**
   - *Cosa chiedi*: *"Aggiorna le skill all'ultima versione"*.
