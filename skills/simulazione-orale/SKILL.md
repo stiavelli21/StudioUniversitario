@@ -17,19 +17,19 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_
      - Se `report_esami.md` manca o non contiene la sezione `## Orale` → **attivare automaticamente la skill `radar-esame`** limitatamente alla tipologia `Orale` prima di iniziare l'interrogazione.
      - Se `## Orale` esiste, verificare dal frontmatter YAML (`dettaglio_tipologie.Orale`) se è aggiornato rispetto agli archivi locali; consultare comunque un campione di domande orali recenti reali per replicare fedelmente formulazione, rigore e stile di follow-up del docente.
    - Se invece non esiste alcun archivio orale, procedere direttamente con `Materiale/` e `Appunti/` senza bloccarsi.
-4. Controllare `<state_dir>/history/orali/<slug-materia>.md` (se esiste) per evitare domande recenti e riprendere lacune passate.
+4. Controllare `<state_dir>/history/orali/<slug-materia>.md` (se esiste) per evitare domande recenti e pianificare il recupero dilazionato delle lacune passate (rispettando la regola di cooldown in Fase 2).
 5. **Fallback**: se mancano sia domande orali sia materiali del corso, fermarsi e chiedere all'utente di caricarli.
 
 ## Fase 2 — Setup rapido e scaletta bilanciata 360°
 
 1. Se non specificato, proporre in 2–3 righe (partendo invece subito con **Orale completo / Esame reale** se l'utente chiede di iniziare subito):
    - **Modalità**:
-     - **Orale completo** *(default)*: rispecchia l'orale reale della materia (per `stem`: definizioni, ipotesi, dimostrazioni, mini-esercizi carta e penna; per `discursive`: inquadramento normativo/concettuale, collegamenti tra istituti/autori/quadri, casi pratici).
+     - **Orale completo** *(default)*: ricavare struttura, numero di domande e tagli specifici da `<Materia>/<AGENT_DOC>` (eventuali sezioni *Modalità d'esame* e *Note operative per le skill* → `simulazione-orale`), `<Materia>/Esami/<AGENT_DOC>`, `INFO.md` e `report_esami.md` (`## Orale`). Se nessuna struttura specifica è documentata, usare come default 4–5 quesiti bilanciati (per `stem`: definizioni, enunciati/dimostrazioni e brevi applicazioni concettuali o grafiche; per `discursive`: inquadramento normativo/concettuale, collegamenti tra istituti/autori/quadri e casi pratici).
      - **Allenamento mirato**: focus su un argomento scelto o sulle lacune precedenti.
    - **Stile**: **Esame reale** (nessun aiuto spontaneo, severo su ipotesi e terminologia) o **Guidato**.
 2. **Bilanciamento interno della scaletta (nell'Orale completo, mai anticipato all'utente)**: combinare il profilo operativo di `report_esami.md` (`## Orale`) con `<state_dir>/history/orali/<slug-materia>.md`:
    - **~60% Core / Tormentoni recenti**: domande, teoremi o temi ad alta frequenza nel trend recente del docente, variando formulazione e angolazione rispetto alle sessioni recenti in storico.
-   - **~30% Rotazione 360° + Lacune pregresse**: argomenti a frequenza media/bassa non ancora testati nelle sessioni precedenti, più eventuali lacune non ancora sanate dallo storico.
+   - **~30% Rotazione 360° + Lacune pregresse (con cooldown)**: argomenti a frequenza media/bassa non ancora testati nelle sessioni precedenti, più eventuali lacune non ancora sanate dallo storico **che rispettano il cooldown** (mai riproporre nell'*Orale completo* una lacuna emersa nella sessione immediatamente precedente o nello stesso giorno; attendere almeno **1–2 sessioni** prima di ritestarla, salvo esplicito *Allenamento mirato*). Quando una lacuna rientra in scaletta, **cambiare obbligatoriamente formulazione, angolazione o esempio applicativo** (mai riciclare la stessa domanda). In caso di conflitto tra *riprendere una lacuna* ed *evitare domande recenti*, vince sempre *evitare domande recenti*.
    - **~10% / follow-up "voto massimo / lode"**: stress-test su ipotesi, controesempio o collegamento trasversale coerente con lo stile reale del docente documentato nel report.
 
 ## Fase 3 — Interrogazione socratica
@@ -42,5 +42,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_
 
 ## Fase 4 — Valutazione e storico
 
-1. Fornire in chat: voto stimato nella scala configurata (`course.grading_scale`, es. `X/30`), punti di forza e **lacune emerse** collegate ai file locali esatti da ripassare.
+1. Fornire in chat, **sempre** in questo ordine:
+   - Una tabella sintetica con tutte le domande poste, raggruppate per argomento, con il nome dell'argomento a sinistra e il voto su **1–10** a destra (`| Argomento | Voto |`, es. `8/10`; per domande saltate o senza risposta usare `0/10` o `N/D`), così da evidenziare subito i punti forti e deboli.
+   - Il voto stimato complessivo nella scala configurata (`course.grading_scale`, es. `X/30`), i punti di forza e le **lacune emerse** collegate ai file locali esatti da ripassare.
 2. Aggiornare `<state_dir>/history/orali/<slug-materia>.md` (creando `<state_dir>/history/orali/` on-demand se non esiste ancora; mai scrivere trascrizioni/report delle sessioni orali nelle cartelle delle materie) con data, modalità, voto, domande poste, distinzione **Core** vs **Rotazione** vs **Follow-up** e argomenti solidi vs da riprendere.
