@@ -26,6 +26,10 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
   - *Cosa chiedi*: *"Prepara la materia Diritto Privato"* oppure *"Ho caricato nuove slide in Analisi 1, aggiornala"*.
   - *Come lavora*: legge programma, modalità d'esame e qualche appello di esempio, poi crea un indice interno della materia (che resta aggiornato automaticamente) così da sapere sempre dove si trovano i tuoi file e come funziona l'esame di quel professore.
 
+- **Raccogliere o aggiornare le informazioni ufficiali dei corsi**
+  - *Cosa chiedi*: *"Trova le informazioni sui corsi del 2° semestre del 2° anno"* oppure *"Aggiorna le date degli appelli e il ricevimento di Analisi 1"*.
+  - *Come lavora*: cerca solo su fonti ufficiali dell'ateneo docenti, programma, testi, modalità d'esame e appelli, ti chiede conferma in chat sui nomi dei docenti prima di scrivere, e crea o aggiorna `INFO.md` in modo sintetico ed esaustivo senza toccare le tue note personali.
+
 - **Creare riassunti su 3 livelli di dettaglio**
   - *Cosa chiedi*: *"Fammi un riassunto L1 del corso di Fisica"* oppure *"Riassumi in modo completo (L3) il modulo 2"*.
   - *Come lavora*: adatta liberamente numero di sezioni e lunghezza alla densità reale delle informazioni (mappa intuitiva "primo benvenuto" nel livello 1 per partire da zero, scheletro operativo nel livello 2, trattazione integrale senza tagli nel livello 3), salvando ogni livello nella propria sottocartella dedicata.
