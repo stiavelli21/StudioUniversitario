@@ -6,7 +6,7 @@ description: >-
 
 # Raccolta e Selezione Materiale Didattico
 
-Seguire in ordine tutte le fasi. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `skills_dir`, `shared_dir`, `scripts_dir`, `hierarchy` e le impostazioni del workspace, rispettando `<shared_dir>/python-verify.md` (Sez. 1–2 per Python e file temporanei).
+Seguire in ordine tutte le fasi. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `skills_dir`, `shared_dir`, `scripts_dir`, `course` (`name`, `level`, `institution`), `hierarchy` e le impostazioni del workspace, rispettando `<shared_dir>/python-verify.md` (Sez. 1–2 per Python e file temporanei).
 
 Questa skill fa da ponte tra `info-corso` (`INFO.md`) e `setup-materia` (`<AGENT_DOC>` locale + `AUTO-INVENTORY`), senza duplicarne le regole ma integrandole nel flusso.
 
@@ -30,7 +30,7 @@ Questa skill fa da ponte tra `info-corso` (`INFO.md`) e `setup-materia` (`<AGENT
 
 ## Fase 1 — Perimetro e Audit Locale
 
-1. **Contesto automatico**: leggere `<AGENT_DOC>` radice per ricavare Ateneo/Istituto, Corso di studi, eventuali link istituzionali e **Mappa delle materie**. Chiedere all'utente solo eventuali informazioni mancanti (es. Ateneo/Istituto, Corso di studi, curriculum, anno/coorte).
+1. **Contesto automatico**: leggere `workspace.config.json` (`course.name`, `course.level`, `course.institution`) e `<AGENT_DOC>` radice per ricavare Ateneo/Istituto, Corso di studi, eventuali link istituzionali e **Mappa delle materie**. Chiedere all'utente solo eventuali informazioni mancanti (es. Ateneo/Istituto se non salvato in configurazione, curriculum, anno/coorte).
 2. **Perimetro**:
    - **Singolo corso / lista di corsi** → procedere su quelli.
    - **Intero periodo** (es. *"tutto il materiale del 2° semestre del 2° anno"* o analogo secondo `hierarchy`) → individuare i corsi dal piano di studi ufficiale incrociato con `<AGENT_DOC>` radice, distinguendo obbligatori da opzionali.

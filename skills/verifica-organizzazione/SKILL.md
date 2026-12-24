@@ -6,7 +6,7 @@ description: >-
 
 # Verifica Organizzazione Workspace
 
-Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`, `hierarchy`, `output.format`) e seguire `<shared_dir>/python-verify.md` per l'esecuzione degli script.
+Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`, `hierarchy`) e seguire `<shared_dir>/python-verify.md` per l'esecuzione degli script.
 
 ## Schema di riferimento atteso
 
@@ -14,8 +14,8 @@ Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `
 2. **Materia (`<Materia>/`)**: cartelle `hierarchy.subject_folders` + `ai/` (salvo eccezioni documentate in `<Materia>/<AGENT_DOC>`). Alla radice ammessi solo `<AGENT_DOC>`, `INFO.md`, eventuali `README.*` legacy e documenti ufficiali di programma/regole.
 3. **Sottocartelle**:
    - `Materiale/`: materiale ufficiale del docente.
-   - `Appunti/`: appunti personali, più `Appunti/Riassunti/<Livello>/` (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/` + eventuali file legacy in radice `Riassunti/`), `Appunti/Formulari/` (on-demand), `Appunti/Guide/` (on-demand) e `Appunti/Eserciziari/` (on-demand) in `.pdf` o `.docx`, oltre a `Appunti/Riassunti/Sorgenti/<Livello>/`, `Appunti/Guide/Sorgenti/` e `Appunti/Eserciziari/Sorgenti/` per i `.tex` (solo `latex-pdf`).
-   - `Esami/`: prove reali (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), `<AGENT_DOC>`, `report_esami.md` (generato da `radar-esame`), `.gdoc`, più `Esami/Simulazioni/` (direttamente o in sottocartelle per tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` con soli `.pdf`/`.docx`).
+   - `Appunti/`: appunti personali, più `Appunti/Riassunti/<Livello>/` (`L1_Mappa/`, `L2_Struttura/`, `L3_Completo/` + eventuali file legacy in radice `Riassunti/`), `Appunti/Formulari/` (on-demand), `Appunti/Guide/` (on-demand) e `Appunti/Eserciziari/` (on-demand) in `.pdf`, oltre a `Appunti/Riassunti/Sorgenti/<Livello>/`, `Appunti/Formulari/Sorgenti/`, `Appunti/Guide/Sorgenti/` e `Appunti/Eserciziari/Sorgenti/` per i relativi sorgenti `.tex`, e `Appunti/Interattivi/` (on-demand) per le visualizzazioni `.html`.
+   - `Esami/`: prove reali (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Testi/`, `Soluzioni/`, `Casi/`), `<AGENT_DOC>`, `report_esami.md` (generato da `radar-esame`), `.gdoc`, più `Esami/Simulazioni/` (direttamente o in sottocartelle per tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` con i `.pdf`, e `Esami/Simulazioni/Sorgenti/` per i relativi sorgenti `.tex`).
    - `ai/`: solo `.md` in `ai/Materiale/`, `ai/Appunti/`, `ai/Eserciziari/` e `ai/Esami/`.
 4. **Pulizia e formati**: nessun residuo LaTeX (`.aux`, `.log`, `.out`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`, `.nav`, `.snm`) o script temporaneo Python nel workspace; nessun `.md` destinato all'utente (ammessi i file informativi condivisi Utente + AI `INFO.md` / `INFO_*.md` / `Esami/report_esami.md` e i `.md` originali protetti).
 
@@ -36,9 +36,10 @@ Verificare inoltre:
   - Prove d'esame confermate in cartella errata → `Esami/` (o sottocartella univoca già usata).
   - Materiale ufficiale del docente confermato in cartella errata → `Materiale/`.
   - Riassunti fuori posto → `Appunti/Riassunti/<Livello>/` (se livello univoco) o `Appunti/Riassunti/`.
-  - Formulari o schede sintetiche fuori posto → `Appunti/Formulari/`.
+  - Formulari o schede sintetiche fuori posto → `Appunti/Formulari/`; `.tex` di formulari fuori da `Sorgenti/` → `Appunti/Formulari/Sorgenti/`.
   - `.tex` di riassunti fuori da `Sorgenti/` → `Appunti/Riassunti/Sorgenti/<Livello>/` (o `Sorgenti/`).
-  - Simulazioni fuori posto → `Esami/Simulazioni/` (o relativa sottocartella di tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` se presente); guide allo scritto fuori posto → `Appunti/Guide/`; `.tex` di guide fuori da `Sorgenti/` → `Appunti/Guide/Sorgenti/`; eserciziari fuori posto → `Appunti/Eserciziari/`; `.tex` di eserciziari fuori da `Sorgenti/` → `Appunti/Eserciziari/Sorgenti/`.
+  - Simulazioni fuori posto → `Esami/Simulazioni/` (o relativa sottocartella di tipologia es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/` se presente); `.tex` di simulazioni fuori da `Sorgenti/` → `Esami/Simulazioni/Sorgenti/` (o sottocartella tipologia); guide allo scritto fuori posto → `Appunti/Guide/`; `.tex` di guide fuori da `Sorgenti/` → `Appunti/Guide/Sorgenti/`; eserciziari fuori posto → `Appunti/Eserciziari/`; `.tex` di eserciziari fuori da `Sorgenti/` → `Appunti/Eserciziari/Sorgenti/`.
+  - Visualizzazioni interattive `.html` generate fuori posto → `Appunti/Interattivi/`.
   - File `.md` in `ai/` privi di blocco `AUTO-TOC` → rigenerare l'indice con `<python> <scripts_dir>/update_toc.py`.
   - Residui LaTeX temporanei (verificato che non siano file voluti) → eliminare.
 - **B. Casi Particolari** (chiedere sempre prima di agire): file sciolti in Radice/Anno/Periodi, file ibridi/ambigui, `.gdoc` illeggibili, sottocartella `Esami/` incerta, cartelle non canoniche o mancanti, collisioni, `.md` anomali, materie senza `<Materia>/<AGENT_DOC>`.

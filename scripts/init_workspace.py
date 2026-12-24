@@ -114,7 +114,7 @@ def build_hierarchy_labels(hierarchy: dict[str, Any]) -> tuple[str, str]:
     }
     p_label = period_names.get(period_type, "Periodo")
     if has_years and p_label:
-        return f"Anno | {p_label}", f"<N>° Anno/<N>° {p_label}/<Materia>/"
+        return f"Anno / {p_label}", f"<N>° Anno/<N>° {p_label}/<Materia>/"
     if has_years:
         return "Anno", "<N>° Anno/<Materia>/"
     if p_label:
@@ -145,7 +145,11 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
     state_dir = spec.get("state_dir") or defaults["state_dir"]
 
     course = spec["course"]
-    output = spec["output"]
+    raw_output = spec.get("output") or {}
+    output = {
+        "format": "latex-pdf",
+        "latex_compiler": raw_output.get("latex_compiler", "auto"),
+    }
     hierarchy = spec["hierarchy"]
     integrations = spec.get("integrations", {"google_drive_cli": False, "notebooklm_mcp": False})
 
@@ -196,18 +200,16 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
     for subj in subjects:
         rel = subject_rel_path(subj, hierarchy)
         subj_dir = root / rel
-        subj_fmt = subj.get("format") or output["format"]
-        fmt_badge = "PDF" if subj_fmt == "latex-pdf" else "DOCX"
         alias = subj.get("alias") or subj["name"]
         period_col = " / ".join(p for p in (subj.get("year", ""), subj.get("period", "")) if p) or "—"
         rel_posix = rel.as_posix() + "/"
 
         table_rows.append(
-            f"| {period_col} | {subj['name']} | `{alias}` | `{rel_posix}` | {fmt_badge} | `{agent_doc_filename}` presente |"
+            f"| {period_col} | {subj['name']} | `{alias}` | `{rel_posix}` | `{agent_doc_filename}` presente |"
         )
 
         if dry_run:
-            print(f"[DRY-RUN] Creerebbe materia {subj_dir} ({fmt_badge})")
+            print(f"[DRY-RUN] Creerebbe materia {subj_dir}")
             continue
 
         for sub in subject_folders:
@@ -222,7 +224,6 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
                     "SUBJECT_ALIAS": alias,
                     "SUBJECT_LOCATION": period_col,
                     "SUBJECT_PATH": rel_posix,
-                    "SUBJECT_OUTPUT_FORMAT": subj_fmt,
                 },
             )
             subj_doc_path.write_text(rendered_subj, encoding="utf-8")
@@ -230,12 +231,15 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
         if create_info_md and info_tmpl:
             info_path = subj_dir / "INFO.md"
             if not info_path.exists():
+                inst = str(course.get("institution", "")).strip()
+                inst_suffix = f" ({inst})" if inst else ""
                 rendered_info = render_template(
                     info_tmpl,
                     {
                         "SUBJECT_NAME": subj["name"],
                         "COURSE_NAME": course["name"],
                         "PERIOD_LABEL": period_col,
+                        "INSTITUTION_SUFFIX": inst_suffix,
                     },
                 )
                 info_path.write_text(rendered_info, encoding="utf-8")
@@ -244,10 +248,13 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
     map_col_header, hierarchy_pattern = build_hierarchy_labels(hierarchy)
     inst_or_level = " — ".join(p for p in (course.get("level", ""), course.get("institution", "")) if p) or "Workspace di Studio"
     opt_rules: list[str] = []
+    next_rule_num = 8
     if integrations.get("google_drive_cli"):
-        opt_rules.append("7. **Google Drive / Docs**: per eventuali `.gdoc`, risolvere l'ID via `gdrive` e leggerli via `gdocs`.")
+        opt_rules.append(f"{next_rule_num}. **Google Drive / Docs**: per eventuali `.gdoc`, risolvere l'ID via `gdrive` e leggerli via `gdocs`.")
+        next_rule_num += 1
     if integrations.get("notebooklm_mcp"):
-        opt_rules.append("8. **NotebookLM**: consultare i notebook configurati nelle singole materie solo quando pertinente.")
+        opt_rules.append(f"{next_rule_num}. **NotebookLM**: consultare i notebook configurati nelle singole materie solo quando pertinente.")
+        next_rule_num += 1
 
     rendered_root = render_template(
         root_tmpl,
@@ -260,10 +267,9 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
             "SCRIPTS_DIR": scripts_dir,
             "STATE_DIR": state_dir,
             "MAP_COLUMNS_HEADER": map_col_header,
-            "SUBJECTS_TABLE_ROWS": "\n".join(table_rows) if table_rows else "| — | *(Nessuna materia iniziale)* | — | — | — | — |",
+            "SUBJECTS_TABLE_ROWS": "\n".join(table_rows) if table_rows else "| — | *(Nessuna materia iniziale)* | — | — | — |",
             "HIERARCHY_PATTERN": hierarchy_pattern,
             "SUBJECT_FOLDERS_LIST": ", ".join(f"`{f}/`" for f in subject_folders),
-            "DEFAULT_OUTPUT_FORMAT": output["format"],
             "OPTIONAL_INTEGRATIONS_RULES": ("\n" + "\n".join(opt_rules)) if opt_rules else "",
             "GRADING_SCALE": str(course.get("grading_scale", "30")),
         },
@@ -324,7 +330,7 @@ def main() -> int:
     args = parser.parse_args()
 
     root = Path(args.root).resolve()
-    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8-sig"))
     run_init(root, spec, dry_run=args.dry_run)
     return 0
 

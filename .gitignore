@@ -57,7 +57,8 @@ token*.json
 # In un repository Privato questi elaborati vengono salvati e versionati su GitHub.
 !**/Appunti/Riassunti/**
 !**/Appunti/Formulari/**
-!**/Esami/Guide/**
+!**/Appunti/Guide/**
+!**/Appunti/Eserciziari/**
 !**/Esami/Simulazioni/**
 
 # === File temporanei e residui di compilazione LaTeX ===

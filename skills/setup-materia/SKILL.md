@@ -14,13 +14,12 @@ Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricav
 2. Ispezionare file e sottocartelle **senza modificare, rinominare o spostare mai file originali** (inclusi file con spazi, senza estensione o `.md` originali).
 3. Se la materia è vuota, creare le cartelle canoniche di `hierarchy.subject_folders` (default `Materiale/`, `Appunti/`, `Esami/`); dentro `Esami/` creare sottocartelle adattive (`Scritti/`, `Orali/`, `Pretest/`, `Compitini/`, `Casi/`, ecc.) solo se previste dal corso.
 
-## Fase 2 — Metadati, `INFO.md`, esami e formato materia
+## Fase 2 — Metadati, `INFO.md` ed esami
 
 1. Leggere `<Materia>/INFO.md` (se presente) per ricavare link, docenti, date appelli e modalità d'esame. Se `<Materia>/INFO.md` manca, crearlo usando `init-workspace/templates/info-materia.md.tmpl` (nella cartella `<skills_dir>/init-workspace/templates/info-materia.md.tmpl`), compilandolo con le informazioni ricavate dai materiali locali e segnalando eventuali campi rimasti da completare. Iniziarlo sempre direttamente con `# <Materia> — Informazioni sul Corso`.
 2. Se `integrations.google_drive_cli == true` e ci sono `.gdoc`, leggerli via `gdrive` + `gdocs` annotando Document ID e link.
 3. Leggere programmi/syllabus/modalità d'esame e 1–3 prove recenti in `Esami/` (per PDF > 20 MB leggere solo le prime pagine/indice).
 4. Se `integrations.notebooklm_mcp == true`, annotare eventuali notebook indicati dall'utente ("consultare solo quando pertinente").
-5. Dedurre automaticamente `Formato output materia` (`latex-pdf` o `docx`) in base alla natura della materia: se `output.allow_subject_override == true` e la materia ha natura diversa dal default del corso, applicare l'override automaticamente e riportarlo nel riepilogo finale (così l'utente può sempre chiedere di cambiarlo).
 
 ## Fase 3 — Creazione/aggiornamento `<Materia>/<AGENT_DOC>`
 
@@ -35,5 +34,5 @@ Seguire tutte le fasi in ordine. Leggere prima `workspace.config.json` per ricav
 
 ## Fase 4 — Allineamento `<AGENT_DOC>` radice e consegna
 
-1. Aggiornare la tabella **Mappa delle materie** nel `<AGENT_DOC>` radice (alias, percorso, formato `PDF`/`DOCX`, indice `<AGENT_DOC> presente`).
-2. Consegnare i link cliccabili a `<Materia>/<AGENT_DOC>` e `<Materia>/INFO.md`, un riepilogo di fonti/modalità/formato ed eventuali materiali o dettagli mancanti.
+1. Aggiornare la tabella **Mappa delle materie** nel `<AGENT_DOC>` radice (alias, percorso, indice `<AGENT_DOC> presente`).
+2. Consegnare i link cliccabili a `<Materia>/<AGENT_DOC>` e `<Materia>/INFO.md`, un riepilogo di fonti e modalità d'esame ed eventuali materiali o dettagli mancanti.

@@ -1,0 +1,102 @@
+% Template generico universitario per prova discorsiva (domande aperte, casi pratici, saggi)
+% Profilo LaTeX discorsivo leggero (compilabile con tectonic / xelatex / lualatex)
+% Sostituire i segnaposto {{...}} con i dati della simulazione.
+\documentclass[10pt,a4paper]{article}
+\usepackage[italian]{babel}
+\usepackage{newpxtext}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+
+\definecolor{TitoloPrincipale}{HTML}{9E2A2B}
+\definecolor{TitoloSecondario}{HTML}{1D4E89}
+\definecolor{GrigioNota}{HTML}{555555}
+\definecolor{FilettoGrigio}{HTML}{AAAAAA}
+
+\newif\ifshowsolutions
+\showsolutionstrue
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\setlist[enumerate]{itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{itemsep=2pt,topsep=2pt,parsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{{{SUBJECT_NAME}}} — Simulazione {{SIM_NUMBER}}}
+\fancyhead[R]{\small {{EXAM_TYPE}}}
+\fancyfoot[R]{\small Pagina \thepage\ di \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\quesito}[2]{%
+  \vspace{8pt}
+  \noindent{\color{TitoloSecondario}\textbf{#1}} \hfill \textit{(#2)}\par\nobreak
+  \vspace{2pt}
+}
+
+\newtcolorbox{errorechiave}[1][Errori comuni e trappole]{%
+  blanker,
+  breakable,
+  left=8pt,
+  top=2pt,
+  bottom=2pt,
+  borderline west={1.4pt}{0pt}{FilettoGrigio},
+  before upper={\textsc{\textbf{#1.}}\ }
+}
+
+\begin{document}
+
+% --- INTESTAZIONE PROVA ---
+\begin{center}
+  {\Large\bfseries\color{TitoloPrincipale}\MakeUppercase{{{SUBJECT_NAME}}}}\\[3pt]
+  {\large\bfseries\color{TitoloSecondario} {{EXAM_TYPE}} — Simulazione n.\ {{SIM_NUMBER}}}\\[4pt]
+  {\small\color{GrigioNota} Tempo a disposizione: {{DURATION}} \quad|\quad Punteggio massimo: {{MAX_SCORE}} \quad|\quad Materiali ammessi: {{ALLOWED_MATERIALS}}}
+\end{center}
+\vspace{4pt}
+\noindent\begin{tabular}{@{}p{0.62\textwidth}p{0.35\textwidth}@{}}
+  \textbf{Cognome e Nome:} \hrulefill & \textbf{Matricola:} \hrulefill
+\end{tabular}
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+% --- PARTE 1: TRACCIA / QUESITI / CASI ---
+{{QUESTIONS_BODY}}
+
+% --- PARTE 2: SOLUZIONI MODELLO E GRIGLIA DI VALUTAZIONE ---
+\ifshowsolutions
+\clearpage
+\begin{center}
+  {\Large\bfseries\color{TitoloPrincipale}\MakeUppercase{{{SUBJECT_NAME}}}}\\[3pt]
+  {\large\bfseries\color{TitoloSecondario} Soluzioni Modello e Griglia di Valutazione}\\[3pt]
+  {\small\color{GrigioNota} {{EXAM_TYPE}} — Simulazione n.\ {{SIM_NUMBER}}}
+\end{center}
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+{{SOLUTIONS_BODY}}
+
+\vspace{10pt}
+\noindent{\large\bfseries\color{TitoloPrincipale} Griglia di Valutazione}
+\vspace{4pt}
+
+\noindent\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}Xp{0.14\textwidth}@{}}
+  \toprule
+  \textbf{Criterio / Quesito} & \textbf{Indicatori di completezza} & \textbf{Punti max} \\
+  \midrule
+  {{RUBRIC_ROWS}}
+  \bottomrule
+\end{tabularx}
+\fi
+
+\end{document}

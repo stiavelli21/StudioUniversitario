@@ -1,12 +1,12 @@
 ---
 name: guida-esame-scritto
 description: >-
-  Analizza gli appelli scritti reali per individuare tutte le tipologie e varianti di prova e genera una guida operativa passo-passo autocontenuta in PDF o Word (.docx) in `<Materia>/Appunti/Guide/` (spiegando ogni passaggio come a chi affronta la materia per la prima volta, senza macro-esempi svolti né riferimenti agli appelli passati). Attivare quando l'utente chiede come risolvere lo scritto.
+  Analizza gli appelli scritti reali per individuare tutte le tipologie e varianti di prova e genera una guida operativa passo-passo autocontenuta in PDF (da LaTeX) in `<Materia>/Appunti/Guide/` con sorgente `.tex` in `Appunti/Guide/Sorgenti/` (spiegando ogni passaggio come a chi affronta la materia per la prima volta, senza macro-esempi svolti né riferimenti agli appelli passati). Attivare quando l'utente chiede come risolvere lo scritto.
 ---
 
-# Guida Pratica all'Esame Scritto (`latex-pdf` o `docx`)
+# Guida Pratica all'Esame Scritto (LaTeX → PDF)
 
-Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `output.format`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md`, `<shared_dir>/editorial-style.md` e `<shared_dir>/python-verify.md`.
+Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `course.area`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md`, `<shared_dir>/editorial-style.md` e `<shared_dir>/python-verify.md`.
 
 ## Principio editoriale
 
@@ -37,8 +37,8 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 
 ## Fase 3 — Generazione, consegna e inventario
 
-- Destinazione: `<Materia>/Appunti/Guide/Guida_Scritto_<slug-materia>.<pdf|docx>` (o `_<slug-parte>.<pdf|docx>`), più (per `latex-pdf`) il relativo sorgente `.tex` unico autocontenuto in `<Materia>/Appunti/Guide/Sorgenti/Guida_Scritto_<slug-materia>.tex` (o `_<slug-parte>.tex`).
-- Struttura visiva: aprire con un breve paragrafo sulle regole pratiche della prova (durata, materiali ammessi, soglia, argomenti esclusi) senza tabelle riassuntive in apertura; una sezione principale per tipologia (o fondamenti comuni), sottosezioni per varianti/passi e gli ambienti di `<shared_dir>/editorial-style.md` (**`PROCEDURA PASSO-PASSO`**, **`REGOLA / FORMULA CHIAVE`**, tabelle riepilogative e **`notaatt`** per max 1–3 richiami critici; `\tableofcontents`/sommario se `> 3` pag.). Non usare l'ambiente `ESEMPIO` per macro-esempi svolti.
-- Generare in directory temporanea, validare e consegnare secondo `<shared_dir>/output-policy.md`.
+- Destinazione: `<Materia>/Appunti/Guide/Guida_Scritto_<slug-materia>.pdf` (o `_<slug-parte>.pdf`), più il relativo sorgente `.tex` unico autocontenuto in `<Materia>/Appunti/Guide/Sorgenti/Guida_Scritto_<slug-materia>.tex` (o `_<slug-parte>.tex`).
+- Struttura visiva: aprire con un breve paragrafo sulle regole pratiche della prova (durata, materiali ammessi, soglia, argomenti esclusi) senza tabelle riassuntive in apertura; una sezione principale per tipologia (o fondamenti comuni), sottosezioni per varianti/passi e gli ambienti di `<shared_dir>/editorial-style.md` (**`PROCEDURA PASSO-PASSO`**, **`REGOLA / FORMULA CHIAVE`** o **`CRITERIO / SCHEMA CHIAVE`**, tabelle riepilogative e **`notaatt`** per max 1–3 richiami critici; `\tableofcontents` se `> 3` pag.). Non usare l'ambiente `ESEMPIO` per macro-esempi svolti.
+- Compilare in directory temporanea, eseguire la verifica visiva del PDF, salvare `.pdf` e `.tex` e pulire temp secondo `<shared_dir>/output-policy.md`.
 - Eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).
-- Rispondere con il link al file creato, gli appelli analizzati, le tipologie individuate e cosa è stato escluso perché non da scritto.
+- Rispondere con i link al `.pdf` e al sorgente `.tex` creati, gli appelli analizzati, le tipologie individuate e cosa è stato escluso perché non da scritto.

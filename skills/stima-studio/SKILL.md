@@ -6,7 +6,7 @@ description: >-
 
 # Stima Studio (Carico Orario, Delta Post-Prova e Percorso Settimanale)
 
-Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir` → `<shared_dir>`, `scripts_dir` → `<scripts_dir>`, `grading_scale`).
+Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir` → `<shared_dir>`, `scripts_dir` → `<scripts_dir>`, `course.grading_scale`).
 Seguire in ordine tutte le fasi rispettando `<AGENT_DOC>` radice e `<shared_dir>/python-verify.md`.
 
 ## Vincoli assoluti
@@ -28,7 +28,7 @@ L'obiettivo è ottenere una **comprensione reale della difficoltà e della strut
    - Eseguire `<scripts_dir>/estimate_material_stats.py`:
      - **1–2 materie**: `<python> <scripts_dir>/estimate_material_stats.py --subject "<Materia>" --detail standard`
      - **3+ materie / intero periodo**: `<python> <scripts_dir>/estimate_material_stats.py --period "<Anno>/<Periodo>" --detail compact` (oppure `--subject` ripetuto con `--detail compact`).
-   - Lo script restituisce conteggi reali di file, pagine PDF, parole DOCX, righe/formule/codice di `ai/`, **densità per fasce (`inizio / metà / fine`)**, eventuale flag **`SCANSIONATO`**, **outline PDF**, titoli/sezioni DOCX/Markdown, supporti già presenti (`Riassunti/L1,L2,L3`, `Formulari/`, `Guide/`, `Simulazioni/`) e struttura di `Esami/`.
+   - Lo script restituisce conteggi reali di file, pagine PDF, parole DOCX, righe/formule/codice di `ai/`, **densità per fasce (`inizio / metà / fine`)**, eventuale flag **`SCANSIONATO`**, **outline PDF**, titoli/sezioni DOCX/Markdown, supporti già presenti (`Riassunti/L1,L2,L3`, `Formulari/`, `Guide/`, `Eserciziari/`, `Simulazioni/`) e struttura di `Esami/`.
 3. **Metadati e regole d'esame**:
    - Per ogni materia leggere (se presenti): `<Materia>/INFO.md`, `<Materia>/<AGENT_DOC>`, `<Materia>/Esami/<AGENT_DOC>`, eventuali `INFO_*.md` e `<Materia>/Esami/report_esami.md`.
    - Individuare con precisione: **composizione dell'esame** (solo orale, solo scritto, pretest + scritto + orale, compitini/esoneri, elaborato/caso, laboratorio/progetto), testi ufficiali consigliati (notare se mancano localmente!) e crediti / ore frontali.
@@ -89,7 +89,7 @@ Costruire la stima in modo **analitico e verificabile** (niente numeri "a sensaz
      - *Da zero*: `100%` su tutte le componenti.
      - *Lezioni seguite*: riduzione sensata solo sulla **comprensione** (es. `60–85%` in base a quanto seguito/capito), mantenendo quasi intatte **pratica** e **consolidamento**.
      - *Già studiato/ripassato*: ridurre comprensione e parte della pratica, mantenendo consolidamento e simulazioni.
-   - **Supporti già pronti nel workspace**: se esistono già `Riassunti/L1,L2,L3`, `Formulari/` o `Guide/`, ridurre l'attrito iniziale di organizzazione/comprensione (senza azzerare la pratica!).
+   - **Supporti già pronti nel workspace**: se esistono già `Riassunti/L1,L2,L3`, `Formulari/`, `Guide/` o `Eserciziari/`, ridurre l'attrito iniziale di organizzazione/comprensione (senza azzerare la pratica!).
    - **Fascia voto obiettivo** (non lineare!):
      - *Sufficienza sicura*: focus ad alta resa (Pareto 80/20 sui temi ricorrenti), meno casi limite e rifinitura teorica;
      - *Buon voto*: copertura completa dei blocchi core e buona affidabilità pratica/teorica;

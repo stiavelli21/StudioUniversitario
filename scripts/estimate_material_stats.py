@@ -521,9 +521,12 @@ def analyze_subject(subject_dir: Path, root: Path, agent_doc_filename: str, deta
             "riassunti": list_riassunti_levels(subject_dir),
             "formulari": list_generated_docs(subject_dir / "Appunti" / "Formulari"),
             "guide": list_generated_docs(subject_dir / "Appunti" / "Guide"),
+            "eserciziari": list_generated_docs(subject_dir / "Appunti" / "Eserciziari"),
             "simulazioni_count": sum(
                 1 for f in (subject_dir / "Esami" / "Simulazioni").rglob("*")
-                if is_visible_file(f) and f.suffix.lower() in {".pdf", ".docx"}
+                if is_visible_file(f)
+                and f.suffix.lower() in {".pdf", ".docx"}
+                and "Sorgenti" not in f.relative_to(subject_dir / "Esami" / "Simulazioni").parts
             ) if (subject_dir / "Esami" / "Simulazioni").is_dir() else 0,
         },
     }
@@ -568,7 +571,7 @@ def analyze_subject(subject_dir: Path, root: Path, agent_doc_filename: str, deta
     if appunti_dir.is_dir():
         for f in sorted(x for x in appunti_dir.rglob("*") if is_visible_file(x)):
             rel_app = f.relative_to(appunti_dir)
-            if rel_app.parts and rel_app.parts[0] in {"Riassunti", "Formulari", "Guide", "Interattivi"}:
+            if rel_app.parts and rel_app.parts[0] in {"Riassunti", "Formulari", "Guide", "Eserciziari", "Interattivi"}:
                 continue
             ext = f.suffix.lower()
             if ext == ".pdf":
@@ -596,12 +599,15 @@ def analyze_subject(subject_dir: Path, root: Path, agent_doc_filename: str, deta
     ai_md_items: list[dict[str, Any]] = []
     if ai_dir.is_dir():
         for f in sorted(x for x in ai_dir.rglob("*.md") if is_visible_file(x)):
+            rel_ai = f.relative_to(ai_dir)
+            if rel_ai.parts and rel_ai.parts[0] == "Eserciziari":
+                continue
             item = profile_markdown(
                 f,
                 include_headings=(detail != "compact"),
                 max_headings=24 if detail == "deep" else 16,
             )
-            item["rel_path"] = f.relative_to(ai_dir).as_posix()
+            item["rel_path"] = rel_ai.as_posix()
             ai_md_items.append(item)
 
     exam_groups: list[dict[str, Any]] = []
@@ -766,6 +772,8 @@ def render_markdown(reports: list[dict[str, Any]], detail: str) -> str:
             aid_parts.append(f"Formulari: {len(aids['formulari'])}")
         if aids["guide"]:
             aid_parts.append(f"Guide: {len(aids['guide'])}")
+        if aids.get("eserciziari"):
+            aid_parts.append(f"Eserciziari: {len(aids['eserciziari'])}")
         if aids["simulazioni_count"]:
             aid_parts.append(f"Simulazioni: {aids['simulazioni_count']}")
         if aid_parts:

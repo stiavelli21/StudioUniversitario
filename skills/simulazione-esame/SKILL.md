@@ -1,12 +1,12 @@
 ---
 name: simulazione-esame
 description: >-
-  Genera una simulazione d'esame inedita nello stile del docente in PDF o Word (.docx) con traccia e soluzioni su pagine separate, basata su `report_esami.md`, verifica rigorosa e storico anti-duplicazione. Attivare quando l'utente chiede una simulazione o fac-simile.
+  Genera una simulazione d'esame inedita nello stile del docente in PDF (da LaTeX) con traccia e soluzioni su pagine separate e sorgente `.tex` in `Esami/Simulazioni/Sorgenti/`, basata su `report_esami.md`, verifica rigorosa e storico anti-duplicazione. Attivare quando l'utente chiede una simulazione o fac-simile.
 ---
 
-# Simulazione d'Esame (`latex-pdf` o `docx`)
+# Simulazione d'Esame (LaTeX → PDF)
 
-Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `state_dir`, `course.area`, `output.format`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md` e `<shared_dir>/python-verify.md`.
+Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `state_dir`, `course.area`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md` e `<shared_dir>/python-verify.md`.
 
 ## Fase 1 — Materia, tipologia e check `report_esami.md`
 
@@ -30,12 +30,15 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
    - **~20–30% Rotazione (copertura 360°)**: argomenti a frequenza media/bassa o varianti meno viste dal report che **non sono ancora usciti** nelle simulazioni precedenti, così nell'arco di 4–6 prove si copre tutto il programma d'esame.
    - **~10% / 1 sottopunto "variante docente"**: piccola variante o caso limite coerente con anomalie/trappole reali segnalate nel report (mai fuori programma).
 
-## Fase 3 — Template di stile (`latex-pdf` e `docx`)
+## Fase 3 — Template di stile LaTeX
 
-- **Percorso `latex-pdf`**: verificare `<state_dir>/templates/<slug-materia>.tex` (oppure `<slug-materia>_<tipologia>.tex` quando la materia ha tipologie con impaginazioni diverse). Se esiste, usarlo come base estetica allineata agli appelli recenti. Se non esiste ancora:
+- Verificare `<state_dir>/templates/<slug-materia>.tex` (oppure `<slug-materia>_<tipologia>.tex` quando la materia ha tipologie con impaginazioni diverse). Se esiste, usarlo come base estetica allineata agli appelli recenti.
+- Se non esiste ancora:
   - se ci sono appelli reali in `Esami/`, estrarne la struttura e salvarla in `<state_dir>/templates/<slug-materia>.tex` (creando `<state_dir>/templates/` on-demand, senza testi d'esame);
-  - se non esistono appelli reali di riferimento (fallback da Fase 1), partire dai template generici in `<skills_dir>/simulazione-esame/templates/` (`default-stem-scritto.tex` per scritti/compitini, `default-stem-pretest.tex` per pretest/quiz).
-- **Percorso `docx`**: seguire il blueprint strutturale `<skills_dir>/simulazione-esame/templates/default-discursive-prova.md` adattandolo all'eventuale struttura reale degli appelli della materia.
+  - se non esistono appelli reali di riferimento (fallback da Fase 1), partire dai template generici in `<skills_dir>/simulazione-esame/templates/`:
+    - `default-stem-scritto.tex` per scritti/compitini quantitativi;
+    - `default-stem-pretest.tex` per pretest/quiz a risposta multipla;
+    - `default-discursive-prova.tex` per prove discorsive (domande aperte, casi pratici/giuridici/clinici, saggi o temi argomentativi).
 - Non mettere mai template personalizzati per docente o storici in `<skills_dir>/` né in `Esami/Simulazioni/`.
 
 ## Fase 4 — Grounding sul docente, progettazione e verifica obbligatoria
@@ -49,13 +52,13 @@ Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **pro
 ## Fase 5 — Generazione in directory temp, nomenclatura senza data, consegna e storico
 
 1. **Cartella di destinazione e nome file** (sempre **senza data**, solo ordinamento progressivo):
-   - **Materia con più tipologie di prova**: creare/usare una sottocartella dedicata dentro `<Materia>/Esami/Simulazioni/` (es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/`) e nominare il file `Simulazione_<Tipologia>_<NN>.<pdf|docx>` (es. `Simulazione_Scritto_01.pdf`, `Simulazione_Pretest_01.docx`).
-   - **Materia con un solo tipo di prova**: salvare direttamente in `<Materia>/Esami/Simulazioni/` con nome `Simulazione_<NN>.<pdf|docx>` (es. `Simulazione_01.pdf`, `Simulazione_02.docx`).
-   - Calcolare `<NN>` (`01`, `02`, `03`, ...) incrementando il massimo numero progressivo tra i file già presenti nella cartella di destinazione (riconoscendo anche eventuali file legacy `Simulazione_<NN>_<YYYY-MM-DD>.<pdf|docx>`, senza mai rinominare file esistenti).
+   - **Materia con più tipologie di prova**: creare/usare una sottocartella dedicata dentro `<Materia>/Esami/Simulazioni/` (es. `Scritti/`, `Pretest/`, `Compitini/`, `Casi/`) e nominare il file `Simulazione_<Tipologia>_<NN>.pdf` (es. `Simulazione_Scritto_01.pdf`, `Simulazione_Casi_01.pdf`), salvando il sorgente `.tex` unico in `<Materia>/Esami/Simulazioni/Sorgenti/<Tipologia>/Simulazione_<Tipologia>_<NN>.tex`.
+   - **Materia con un solo tipo di prova**: salvare direttamente in `<Materia>/Esami/Simulazioni/` con nome `Simulazione_<NN>.pdf` (es. `Simulazione_01.pdf`, `Simulazione_02.pdf`) e il sorgente `.tex` unico in `<Materia>/Esami/Simulazioni/Sorgenti/Simulazione_<NN>.tex`.
+   - Calcolare `<NN>` (`01`, `02`, `03`, ...) incrementando il massimo numero progressivo tra i file già presenti nella cartella di destinazione (riconoscendo anche eventuali file legacy `Simulazione_<NN>_<YYYY-MM-DD>.*`, senza mai rinominare file esistenti).
 2. **Struttura obbligatoria su pagine separate**:
    - **Parte 1 — Traccia**: fedele allo stile del docente, senza anticipazioni sulle soluzioni.
-   - **Separazione netta**: `\clearpage` (in `latex-pdf`, con `\newif\ifshowsolutions \showsolutionstrue` nel preambolo) oppure `doc.add_page_break()` (in `docx`).
-   - **Parte 2 — Soluzioni / Griglia di valutazione**: svolgimento completo e motivato di ogni quesito (in `latex-pdf` racchiuso in `\ifshowsolutions ... \fi`).
-3. Generare, validare visivamente/strutturalmente, copiare nella cartella di destinazione in `<Materia>/Esami/Simulazioni/` e pulire temp secondo `<shared_dir>/output-policy.md`.
+   - **Separazione netta**: `\clearpage` con `\newif\ifshowsolutions \showsolutionstrue` nel preambolo.
+   - **Parte 2 — Soluzioni / Griglia di valutazione**: svolgimento completo e motivato di ogni quesito (o soluzioni modello + griglia di valutazione per prove discorsive) racchiuso in `\ifshowsolutions ... \fi`.
+3. Compilare in temp, eseguire la verifica visiva obbligatoria del PDF, copiare `.pdf` e `.tex` nelle destinazioni sopra e pulire temp secondo `<shared_dir>/output-policy.md`.
 4. Aggiornare `<state_dir>/history/simulazioni/<slug-materia>.md` (creando `<state_dir>/history/simulazioni/` on-demand se non esiste ancora; registrare tipologia, nome file, data di generazione, appelli di riferimento, punteggi e argomenti coperti distinguendo **Core** vs **Rotazione** vs **Variante docente**) ed eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).
-5. Consegnare il link cliccabile al file e un breve riepilogo della struttura (tipologia, quesiti, argomenti, punteggio, durata) **senza spoilerare risultati o soluzioni** in chat.
+5. Consegnare i link cliccabili al `.pdf` e al sorgente `.tex` e un breve riepilogo della struttura (tipologia, quesiti, argomenti, punteggio, durata) **senza spoilerare risultati o soluzioni** in chat.

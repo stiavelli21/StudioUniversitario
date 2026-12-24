@@ -1,12 +1,12 @@
 ---
 name: riassunto-corso
 description: >-
-  Genera riassunti su 3 livelli (L1 Mappa, L2 Struttura, L3 Completo) in PDF (LaTeX) o Word (.docx) dentro `<Materia>/Appunti/Riassunti/<Livello>/`. Attivare quando l'utente chiede riassunti, sintesi o dispense.
+  Genera riassunti LaTeX → PDF su 3 livelli (L1 Mappa, L2 Struttura, L3 Completo) in `<Materia>/Appunti/Riassunti/<Livello>/` con sorgente `.tex` unico in `Sorgenti/<Livello>/`. Attivare quando l'utente chiede riassunti, sintesi o dispense.
 ---
 
-# Riassunti del Corso a 3 Livelli (`latex-pdf` o `docx`)
+# Riassunti del Corso a 3 Livelli (LaTeX → PDF)
 
-Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `output.format`, `integrations`), `<Materia>/<AGENT_DOC>` (eventuale override formato) e seguire `<shared_dir>/output-policy.md`, `<shared_dir>/editorial-style.md` e (per esempi numerici o riferimenti svolti ex novo) `<shared_dir>/python-verify.md`.
+Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `course.area`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md`, `<shared_dir>/editorial-style.md` e (per esempi numerici o riferimenti svolti ex novo) `<shared_dir>/python-verify.md`.
 
 ## 3 Livelli di dettaglio (calibrazione sulla densità informativa)
 
@@ -38,15 +38,15 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
 
 - **Materiale contenuto o `L1`**: lavorare in un solo contesto senza subagenti.
 - **Materiale esteso/denso (`L2`/`L3`)**: usare Map-Reduce nella directory temporanea di sistema (`study-agent-kit/riassunto-corso/<slug>/`):
-  1. Il coordinatore prepara una sola volta `preamble.tex` (con gli ambienti editoriali puliti: `definizione`, `teorema` con filetto laterale grigio, `proposizione`/`corollario`, `dimostrazione`, `algoritmo`, `esempio`, `notaatt` solo per casi eccezionali — adattati alla materia) oppure il template/helper `.docx`, più un breve **glossario di notazione condiviso** (simboli e convenzioni esatte del docente) da passare identico a tutti i subagenti.
-  2. Dividere per moduli/chunk proporzionati alla densità (per `L3`: ~30–60 slide standard o 10–20 pagine fitte per chunk), tagliando preferibilmente su confini di capitolo/sezione (con 1–2 pagine di contesto ai confini se un teorema/argoritmo è a cavallo e assegnazione univoca); delegare ai subagenti in parallelo se supportati, altrimenti elaborare un chunk alla volta in temp.
-  3. Ogni subagente legge solo le proprie fonti, rispetta il glossario condiviso e scrive `chunk_NN` (solo corpo); il coordinatore concatena i frammenti via script nella directory temp senza rileggere tutte le slide ed esegue un controllo sistematico sul file assemblato (assenza di `\label` duplicate o macro mancanti, uniformità della notazione e assenza di salti/ripetizioni ai confini tra chunk).
+  1. Il coordinatore prepara una sola volta `preamble.tex` (scegliendo il profilo completo o discorsivo leggero secondo `<shared_dir>/output-policy.md`, con gli ambienti editoriali puliti adattati alla materia: es. `definizione`, `teorema` / `principio` con filetto laterale grigio, `proposizione`/`corollario`, `dimostrazione`, `algoritmo` / `schema`, `esempio` / `caso`, `notaatt` solo per casi eccezionali), più un breve **glossario di notazione e terminologia condiviso** (simboli, termini e convenzioni esatte del docente) da passare identico a tutti i subagenti.
+  2. Dividere per moduli/chunk proporzionati alla densità (per `L3`: ~30–60 slide standard o 10–20 pagine fitte per chunk), tagliando preferibilmente su confini di capitolo/sezione (con 1–2 pagine di contesto ai confini se un teorema/argomento/algoritmo è a cavallo e assegnazione univoca); delegare ai subagenti in parallelo se supportati, altrimenti elaborare un chunk alla volta in temp.
+  3. Ogni subagente legge solo le proprie fonti, rispetta il glossario condiviso e scrive `chunk_NN.tex` (solo corpo); il coordinatore concatena i frammenti via script nella directory temp senza rileggere tutte le fonti ed esegue un controllo sistematico sul `.tex` assemblato (assenza di `\label` duplicate o macro mancanti, uniformità della notazione/terminologia e assenza di salti/ripetizioni ai confini tra chunk).
 
 ## Fase 3 — Destinazione e stile
 
-- **Sottocartelle di livello on-demand**: creare **solo** quella del livello generato: `Appunti/Riassunti/L1_Mappa/`, `L2_Struttura/` o `L3_Completo/` (e `Sorgenti/<Livello>/` solo per `latex-pdf`, con un unico `.tex` autocontenuto).
-- **Standard editoriale comune**: seguire integralmente `<shared_dir>/editorial-style.md` (separazione navigazione/contenuto, zero box colorati invasivi, Palatino / Palatino Linotype, etichette in maiuscoletto grassetto, indice cliccabile in nero).
-- **Regole specifiche per `riassunto-corso` su intestazione e testatina** (valide per `latex-pdf` e `docx`):
+- **Sottocartelle di livello on-demand**: creare **solo** quelle del livello generato: `Appunti/Riassunti/L1_Mappa/`, `L2_Struttura/` o `L3_Completo/` per il `.pdf` finale, e `Appunti/Riassunti/Sorgenti/<Livello>/` per l'unico sorgente `.tex` autocontenuto.
+- **Standard editoriale comune**: seguire integralmente `<shared_dir>/editorial-style.md` (separazione navigazione/contenuto, zero box colorati invasivi, Palatino, etichette in maiuscoletto grassetto, indice cliccabile in nero).
+- **Regole specifiche per `riassunto-corso` su intestazione e testatina**:
   - **Nessuna riga grigia di metadati**: non inserire mai righe con `Materia`, `Livello` o `Fonte` sotto il titolo né `Fonte:` nel piè di pagina; il documento deve presentarsi come un semplice riassunto pulito.
   - **Nessuna sigla di livello esplicita nel documento**: non scrivere mai `L1`, `L2`, `L3` o `Livello ...` né nell'intestazione né in testatina/metadati del file; esprimere il livello di dettaglio **a parole** nel sottotitolo blu, seguito da `:` e dagli argomenti principali in poche parole:
     - `L1` → `Mappa Concettuale: <argomenti principali>`
@@ -55,11 +55,11 @@ Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** ri
   - **Gerarchia e centratura del titolo** (centrato rispetto alla pagina):
     - **Modulo/argomento**: in cima il nome della materia in **MAIUSCOLO**, rosso (`#9E2A2B`) e grassetto; sotto il titolo del riassunto/modulo in rosso (`#9E2A2B`) e grassetto; sotto il sottotitolo in blu (`#1D4E89`) e grassetto, leggermente più piccolo del titolo (`<Livello a parole>: <argomenti principali>`).
     - **Intera materia**: un'unica riga di titolo in **MAIUSCOLO**, rosso (`#9E2A2B`) e grassetto con il solo nome della materia, seguita dal sottotitolo blu e grassetto.
-  - **Separazione e Indice**: chiudere l'intestazione con una linea orizzontale, inserire subito l'**indice** (`\tableofcontents` in LaTeX o sommario/indice in `.docx`), chiudere con una seconda linea orizzontale e far iniziare subito dopo il riassunto vero e proprio.
+  - **Separazione e Indice**: chiudere l'intestazione con una linea orizzontale, inserire subito l'**indice** (`\tableofcontents` sempre in nero cliccabile), chiudere con una seconda linea orizzontale e far iniziare subito dopo il riassunto vero e proprio.
   - **Testatina e piè di pagina**: testatina pulita (nome materia a sinistra, titolo modulo o livello a parole a destra) e piè di pagina con sola numerazione `Pagina N di Tot`.
 
 ## Fase 4 — Build, verifica, inventario e consegna
 
-1. Generare, validare (verifica visiva PDF o controllo integrità `.docx`), copiare a destinazione e pulire la directory temporanea secondo `<shared_dir>/output-policy.md`.
+1. Compilare in temp, eseguire la verifica visiva obbligatoria del PDF, copiare `.pdf` e `.tex` a destinazione e pulire la directory temporanea secondo `<shared_dir>/output-policy.md`.
 2. Eseguire `<python> <scripts_dir>/update_inventory.py --subject "<Materia>"` (risolvendo Python secondo `<shared_dir>/python-verify.md`).
-3. Consegnare i link cliccabili ai file creati, livello generato, fonti coperte, mappa sezioni e numero di pagine.
+3. Consegnare i link cliccabili al `.pdf` e al sorgente `.tex`, livello generato, fonti coperte, mappa sezioni e numero di pagine.

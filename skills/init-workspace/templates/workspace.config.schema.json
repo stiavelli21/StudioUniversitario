@@ -87,24 +87,16 @@
     },
     "output": {
       "type": "object",
-      "required": ["format", "allow_subject_override"],
+      "required": ["format"],
       "properties": {
         "format": {
           "type": "string",
-          "enum": ["latex-pdf", "docx"]
-        },
-        "allow_subject_override": {
-          "type": "boolean",
-          "default": true
+          "enum": ["latex-pdf"],
+          "default": "latex-pdf"
         },
         "latex_compiler": {
           "type": "string",
           "enum": ["tectonic", "xelatex", "lualatex", "pdflatex", "auto", "none"],
-          "default": "auto"
-        },
-        "docx_engine": {
-          "type": "string",
-          "enum": ["python-docx", "pandoc", "auto", "none"],
           "default": "auto"
         }
       }
@@ -123,7 +115,7 @@
         "subject_folders": {
           "type": "array",
           "items": { "type": "string" },
-          "default": ["Slide", "Appunti", "Esami"]
+          "default": ["Materiale", "Appunti", "Esami"]
         }
       }
     },

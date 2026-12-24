@@ -14,7 +14,7 @@ Questa policy si applica a `simulazione-esame`, `guida-esame-scritto`, `esercizi
 - **Controlli minimi**:
   - **Convenzioni del docente**: esplicitare nello script (commenti/asserzioni) le convenzioni adottate dal corso (es. segni, unità di misura, valore efficace vs ampiezza, regole di tie-breaking) verificate dalle fonti locali.
   - **Controllo incrociato indipendente**: sostituire le soluzioni calcolate direttamente nei vincoli/equazioni originali per verificare ammissibilità, condizioni di arresto e coerenza dei segni.
-  - **Anti-refuso Python → documento**: per `latex-pdf`, lo script Python in temp deve **stampare direttamente frammenti LaTeX pronti da incollare** (`sympy.latex(...)`, generatori di righe/tabelle LaTeX, matrici e frazioni formattate), copiandoli fedelmente nel `.tex` invece di trascrivere numeri "a occhio". Per `docx`, confrontare puntualmente ogni valore o tabella con l'output formattato dello script.
+  - **Anti-refuso Python → documento**: lo script Python in temp deve **stampare direttamente frammenti LaTeX pronti da incollare** (`sympy.latex(...)`, generatori di righe/tabelle LaTeX, matrici e frazioni formattate), copiandoli fedelmente nel `.tex` invece di trascrivere numeri "a occhio".
 - **Codice non numerico** (es. JavaScript, HTML, CSS, PHP, SQL, Verilog, Assembler): quando le soluzioni contengono codice, validare sintassi ed espressioni regolari con strumenti locali in temp (`node --check`, `php -l`, test Python/Node su casi limite) e verificare coerenza di tag/selettori/registri prima della consegna.
 
 ## 2. Materie umanistiche / discorsive (`discursive` o parti teoriche in `mixed`)

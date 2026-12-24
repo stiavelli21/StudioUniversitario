@@ -88,13 +88,12 @@ Una volta caricati i materiali nelle cartelle delle materie (`Materiale/`, `Appu
 
 ---
 
-## Formato automatico in base al tuo corso
+## Documenti curati in PDF per ogni corso
 
-Durante l'impostazione iniziale, l'IA deduce da sola il formato migliore sia in base al tuo corso sia per ogni singola materia, mostrandoti comunque il riepilogo prima di creare le cartelle così puoi cambiarlo in qualsiasi momento:
+Per tutte le materie — sia tecnico-scientifiche sia umanistiche, giuridiche o mediche — i riassunti, i formulari/schede sintetiche, le guide allo scritto, gli eserciziari e le simulazioni d'esame vengono impaginati con lo stesso standard editoriale in **LaTeX → PDF** (compilati automaticamente con `tectonic` o altro compilatore LaTeX disponibile, con il relativo sorgente `.tex` salvato ordinatamente in `Sorgenti/`):
 
-- **Materie tecnico-scientifiche** *(con formule, matrici, grafici o codice)* → genera **PDF impaginati in LaTeX**.
-- **Materie discorsive** *(giuridiche, storiche, letterarie, argomentative)* → genera file **Word (`.docx`)**, curati nell'impaginazione e subito modificabili.
-- **Corsi misti** → sceglie automaticamente PDF o Word materia per materia (es. Word per Diritto, PDF per Matematica).
+- **Materie tecnico-scientifiche** *(con formule, matrici, grafici o codice)* → impaginazione scientifica completa e verifica automatica dei calcoli.
+- **Materie discorsive** *(giuridiche, storiche, letterarie, mediche, argomentative)* → stessa qualità tipografica da manuale universitario, adattata a definizioni, norme, principi, casi e tabelle comparative.
 
 ---
 

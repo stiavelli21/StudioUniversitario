@@ -6,7 +6,7 @@ description: >-
 
 # Ricerca Informazioni Corso e Gestione `INFO.md`
 
-Seguire in ordine tutte le fasi. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `hierarchy` (anni/periodi e nomenclatura) e le impostazioni del workspace.
+Seguire in ordine tutte le fasi. Leggere prima `workspace.config.json` per ricavare `agent_doc_filename` (`<AGENT_DOC>`), `course` (`name`, `level`, `institution`), `hierarchy` (anni/periodi e nomenclatura) e le impostazioni del workspace.
 
 ## Vincoli assoluti
 
@@ -24,8 +24,8 @@ Seguire in ordine tutte le fasi. Leggere prima `workspace.config.json` per ricav
 ## Fase 1 — Contesto e Perimetro
 
 1. **Contesto automatico dal workspace**:
-   - Leggere `<AGENT_DOC>` radice (ed eventuali `<Materia>/INFO.md` esistenti) per ricavare **Ateneo / Istituto**, **Corso di studi**, eventuali link istituzionali già noti e la **Mappa delle materie**.
-   - Chiedere all'utente **solo ciò che manca** (es. Ateneo, Corso di studi, eventuale curriculum o anno di immatricolazione/coorte).
+   - Leggere `workspace.config.json` (`course.name`, `course.level`, `course.institution`) e `<AGENT_DOC>` radice (ed eventuali `<Materia>/INFO.md` esistenti) per ricavare **Ateneo / Istituto**, **Corso di studi**, eventuali link istituzionali già noti e la **Mappa delle materie**.
+   - Chiedere all'utente **solo ciò che manca** (es. Ateneo se non indicato in fase di inizializzazione, eventuale curriculum o anno di immatricolazione/coorte).
 2. **Perimetro della ricerca**:
    - **Uno o più corsi specifici** → procedere su quelli.
    - **Un periodo specifico** (es. *"tutti i corsi del 2° semestre del 2° anno"* o analogo secondo `hierarchy`) → individuare i corsi del periodo incrociando il piano di studi ufficiale con la Mappa delle materie in `<AGENT_DOC>` radice; distinguere sempre **insegnamenti obbligatori** da **opzionali / a scelta**.

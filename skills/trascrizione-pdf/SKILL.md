@@ -22,7 +22,7 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
 2. Identificare gli specifici `.pdf` richiesti (se *"converti tutto"* su decine di PDF, proporre di procedere per blocchi).
 3. Mappare la destinazione preservando la sottostruttura relativa:
    - `Materiale/.../<nome>.pdf` → `<Materia>/ai/Materiale/.../<nome>.md`
-   - `Appunti/.../<nome>.pdf` (escluso `Appunti/Riassunti/`) → `<Materia>/ai/Appunti/.../<nome>.md`
+   - `Appunti/.../<nome>.pdf` (escluse le cartelle di elaborati generati `Riassunti/`, `Formulari/`, `Guide/`, `Eserciziari/`) → `<Materia>/ai/Appunti/.../<nome>.md`
    - `Esami/.../<nome>.pdf` → `<Materia>/ai/Esami/.../<nome>.md`
    - Legacy `Orali/.../<nome>.pdf` → `<Materia>/ai/Esami/Orali/.../<nome>.md`
    - Legacy `Compitini/.../<nome>.pdf` → `<Materia>/ai/Esami/Compitini/.../<nome>.md`
