@@ -99,6 +99,6 @@ Per tutte le materie — sia tecnico-scientifiche sia umanistiche, giuridiche o 
 
 ## Compatibilità
 
-Funziona con **Google Antigravity**, **Claude Code**, **Cursor**, **OpenAI Codex** e altri assistenti AI: durante la configurazione iniziale il progetto si adatta automaticamente al programma che stai usando.
+Funziona con **Google Antigravity**, **Claude Code**, **OpenAI Codex** e altri assistenti AI: durante la configurazione iniziale il progetto si adatta automaticamente al programma che stai usando.
 
 Distribuito sotto licenza [MIT](LICENSE).

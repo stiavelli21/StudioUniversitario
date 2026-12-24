@@ -10,6 +10,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
 from _common import atomic_write_text
 
 BEGIN_MARKER = "<!-- BEGIN AUTO-TOC -->"

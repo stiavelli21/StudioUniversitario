@@ -26,6 +26,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+sys.dont_write_bytecode = True
+
 try:
     from pypdf import PdfReader  # type: ignore
 

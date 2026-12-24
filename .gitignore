@@ -14,7 +14,6 @@
 # 3° Anno/
 
 **/ai/
-**/Sorgenti/**/*.tex
 
 # === Credenziali, segreti e variabili d'ambiente locali ===
 .env
@@ -53,8 +52,8 @@ token*.json
 *.mp3
 *.wav
 
-# === Eccezioni: materiali generati con l'IA (riassunti, formulari, guide, simulazioni) ===
-# In un repository Privato questi elaborati vengono salvati e versionati su GitHub.
+# === Eccezioni: materiali generati con l'IA (riassunti, formulari, guide, eserciziari, simulazioni e relativi sorgenti .tex) ===
+# In un repository Privato questi elaborati (.pdf e sorgenti .tex in Sorgenti/) vengono salvati e versionati su GitHub.
 !**/Appunti/Riassunti/**
 !**/Appunti/Formulari/**
 !**/Appunti/Guide/**

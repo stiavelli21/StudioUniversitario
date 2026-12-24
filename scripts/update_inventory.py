@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
 from _common import atomic_write_text
 
 BEGIN_MARKER = "<!-- BEGIN AUTO-INVENTORY -->"
@@ -18,6 +20,7 @@ CANONICAL_TOP_DIRS = ["Materiale", "Appunti", "Esami", "Orali", "Compitini", "ai
 IGNORED_FILES = {"desktop.ini", ".ds_store", "thumbs.db"}
 DEFAULT_ROOT_IGNORED = {".git", ".agents", ".claude", ".cursor", ".study-state", "skills", "shared", "scripts"}
 HEAVY_THRESHOLD_BYTES = 20 * 1024 * 1024  # 20 MB
+NON_CANONICAL_COMPACT_FILES = 30
 
 
 def safe_read_text(path: Path) -> str | None:
@@ -132,7 +135,26 @@ def format_file_label(f: Path) -> str:
     return f"{md_code(f.name)}{suffix}"
 
 
-def render_dir_tree(dir_path: Path, rel_display: str, indent: int, lines: list[str]) -> None:
+def count_visible_files_recursive(dir_path: Path) -> int:
+    total = 0
+    try:
+        for p in dir_path.rglob("*"):
+            if p.is_file() and p.name.lower() not in IGNORED_FILES and not any(
+                part.startswith(".") for part in p.relative_to(dir_path).parts
+            ):
+                total += 1
+    except OSError:
+        return 0
+    return total
+
+
+def render_dir_tree(
+    dir_path: Path,
+    rel_display: str,
+    indent: int,
+    lines: list[str],
+    is_canonical_branch: bool = True,
+) -> None:
     try:
         entries = [
             e for e in dir_path.iterdir()
@@ -148,6 +170,28 @@ def render_dir_tree(dir_path: Path, rel_display: str, indent: int, lines: list[s
 
     if not files and not subdirs:
         lines.append(f"{pad}- {md_code(f'{rel_display}/')}: *(vuota)*")
+        return
+
+    if not is_canonical_branch and indent >= 1 and subdirs:
+        total_nested = count_visible_files_recursive(dir_path)
+        if total_nested > NON_CANONICAL_COMPACT_FILES:
+            top_files_note = (
+                f"; file radice: {', '.join(format_file_label(f) for f in files)}"
+                if files
+                else ""
+            )
+            sub_preview = ", ".join(md_code(f"{sd.name}/") for sd in subdirs[:6])
+            if len(subdirs) > 6:
+                sub_preview += f", … (+{len(subdirs) - 6})"
+            lines.append(
+                f"{pad}- {md_code(f'{rel_display}/')} ({total_nested} file in {len(subdirs)} sottocartelle: {sub_preview}{top_files_note})"
+            )
+            return
+
+    if not files and len(subdirs) > 15:
+        lines.append(
+            f"{pad}- {md_code(f'{rel_display}/')} ({len(subdirs)} cartelle: {md_code(subdirs[0].name + '/')} … {md_code(subdirs[-1].name + '/')})"
+        )
         return
 
     if len(files) > 15:
@@ -169,7 +213,7 @@ def render_dir_tree(dir_path: Path, rel_display: str, indent: int, lines: list[s
         lines.append(f"{pad}- {md_code(f'{rel_display}/')}:")
 
     for sd in subdirs:
-        render_dir_tree(sd, f"{rel_display}/{sd.name}", indent + 1, lines)
+        render_dir_tree(sd, f"{rel_display}/{sd.name}", indent + 1, lines, is_canonical_branch=is_canonical_branch)
 
 
 def iter_pdfs_case_insensitive(src_root: Path) -> list[Path]:
@@ -245,7 +289,29 @@ def render_pdf_vs_md_table(subject_dir: Path, subject_folders: list[str], lines:
                 continue
             pdfs_by_dir.setdefault(pdf.parent, []).append(pdf)
 
+        by_grandparent: dict[Path, list[tuple[Path, list[Path], bool]]] = {}
         for parent_dir, pdfs in sorted(pdfs_by_dir.items(), key=lambda kv: kv[0].as_posix().lower()):
+            any_md = any(resolve_transcript_md(src_root, pdf, ai_roots) is not None for pdf in pdfs)
+            gp = parent_dir.parent
+            by_grandparent.setdefault(gp, []).append((parent_dir, pdfs, any_md))
+
+        grouped_gps = {
+            gp for gp, items in by_grandparent.items()
+            if len(items) > 15 and not any(item[2] for item in items)
+        }
+        emitted_gps: set[Path] = set()
+
+        for parent_dir, pdfs in sorted(pdfs_by_dir.items(), key=lambda kv: kv[0].as_posix().lower()):
+            gp = parent_dir.parent
+            if gp in grouped_gps:
+                if gp not in emitted_gps:
+                    total_pdfs = sum(len(item[1]) for item in by_grandparent[gp])
+                    rel_gp = gp.relative_to(subject_dir).as_posix()
+                    lines.append(f"| {md_code(f'{rel_gp}/**/*.pdf', in_table=True)} ({total_pdfs} file) | {category} | — | Solo PDF |")
+                    rows_added += 1
+                    emitted_gps.add(gp)
+                continue
+
             mapped: list[tuple[Path, Path | None]] = []
             any_md = False
             for pdf in pdfs:
@@ -310,8 +376,9 @@ def build_inventory_block(subject_dir: Path, agent_doc_filename: str, subject_fo
     order_map = {name.lower(): i for i, name in enumerate(CANONICAL_TOP_DIRS)}
     dirs.sort(key=lambda d: (order_map.get(d.name.lower(), 100), d.name.lower()))
 
+    canonical_names = {name.lower() for name in CANONICAL_TOP_DIRS} | {name.strip().lower() for name in subject_folders}
     for d in dirs:
-        render_dir_tree(d, d.name, 0, lines)
+        render_dir_tree(d, d.name, 0, lines, is_canonical_branch=(d.name.lower() in canonical_names))
 
     render_pdf_vs_md_table(subject_dir, subject_folders, lines)
     lines.append("")

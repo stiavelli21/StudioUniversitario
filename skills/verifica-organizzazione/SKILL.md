@@ -10,7 +10,7 @@ Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `
 
 ## Schema di riferimento atteso
 
-1. **Radice / Anno / Periodo**: solo cartelle previste da `hierarchy` (con nomenclatura rigorosa `<N>° Anno`, es. `1° Anno`, `2° Anno`, e `<N>° <Periodo>`, es. `1° Semestre`, `2° Semestre`, o periodo analogo), file di config (`workspace.config.json`, `<AGENT_DOC>`, `<skills_dir>/`, `<shared_dir>/`, `<scripts_dir>/`, `<state_dir>/` se già creata on-demand, `README.md`, `LICENSE`). Vietati file di studio sciolti.
+1. **Radice / Anno / Periodo**: solo cartelle previste da `hierarchy` (con nomenclatura rigorosa `<N>° Anno`, es. `1° Anno`, `2° Anno`, e `<N>° <Periodo>`, es. `1° Semestre`, `2° Semestre`, o periodo analogo), file di config (`workspace.config.json`, `<AGENT_DOC>`, `<skills_dir>/`, `<shared_dir>/`, `<scripts_dir>/`, `<state_dir>/`, `README.md`, `LICENSE`). Vietati file di studio sciolti.
 2. **Materia (`<Materia>/`)**: cartelle `hierarchy.subject_folders` + `ai/` (salvo eccezioni documentate in `<Materia>/<AGENT_DOC>`). Alla radice ammessi solo `<AGENT_DOC>`, `INFO.md`, eventuali `README.*` legacy e documenti ufficiali di programma/regole.
 3. **Sottocartelle**:
    - `Materiale/`: materiale ufficiale del docente.
@@ -42,7 +42,7 @@ Verificare inoltre:
   - Visualizzazioni interattive `.html` generate fuori posto → `Appunti/Interattivi/`.
   - File `.md` in `ai/` privi di blocco `AUTO-TOC` → rigenerare l'indice con `<python> <scripts_dir>/update_toc.py`.
   - Residui LaTeX temporanei (verificato che non siano file voluti) → eliminare.
-- **B. Casi Particolari** (chiedere sempre prima di agire): file sciolti in Radice/Anno/Periodi, file ibridi/ambigui, `.gdoc` illeggibili, sottocartella `Esami/` incerta, cartelle non canoniche o mancanti, collisioni, `.md` anomali, materie senza `<Materia>/<AGENT_DOC>`.
+- **B. Casi Particolari** (chiedere sempre prima di agire): file sciolti in Radice/Anno/Periodi, file ibridi/ambigui, `.gdoc` illeggibili, sottocartella `Esami/` incerta, cartelle non canoniche o mancanti, collisioni, `.md` anomali, trascrizioni in `ai/` orfane (il file sorgente dichiarato in `source_pdf`/`source_pdfs`/`source_file` non esiste più o è stato rinominato — non eliminare automaticamente), materie senza `<Materia>/<AGENT_DOC>` o assenti dalla tabella radice.
 
 ## Fase 4 — Esecuzione e aggiornamento inventari
 
@@ -51,4 +51,9 @@ Verificare inoltre:
 
 ## Fase 5 — Report
 
-Riportare: materie conformi, interventi eseguiti (`File | Da → A | Motivazione`), casi particolari con 2–3 opzioni, ed eventuali materie da configurare con `setup-materia`.
+Riportare:
+1. Materie/cartelle conformi (con eccezioni rispettate);
+2. Interventi automatici eseguiti (`File | Da → A | Motivazione`);
+3. Casi particolari in attesa di decisione (con percorso, motivo e 2–3 opzioni);
+4. Eventuali materie non configurate da indicizzare con `setup-materia`;
+5. Disallineamenti `AUTO-INVENTORY` rilevati in Fase 2 (pre-modifica) ed esito dei controlli di coerenza `ai/` (eventuali file privi di `AUTO-TOC` sistemati o trascrizioni orfane segnalate).

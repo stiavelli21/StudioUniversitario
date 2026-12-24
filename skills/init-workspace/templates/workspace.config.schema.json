@@ -49,7 +49,7 @@
     "state_dir": {
       "type": "string",
       "default": ".agents/state",
-      "description": "Cartella privata per stato interno delle skill (template docenti, storici simulazioni), creata on-demand (es. .agents/state, .claude/state, .cursor/state, .study-state)."
+      "description": "Cartella privata per stato interno delle skill (inizializzata con template-base/; templates/ e history/ nascono on-demand; es. .agents/state, .claude/state, .cursor/state, .study-state)."
     },
     "os": {
       "type": "string",

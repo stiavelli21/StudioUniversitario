@@ -31,11 +31,14 @@ import difflib
 import hashlib
 import json
 import shutil
+import sys
 import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
 from typing import Any
+
+sys.dont_write_bytecode = True
 
 DEFAULT_ZIP_URL = "https://github.com/stiavelli21/StudioUniversitario/archive/refs/heads/main.zip"
 IGNORED_NAMES = {"__pycache__", ".DS_Store", "Thumbs.db"}
@@ -158,9 +161,12 @@ def unified_diff_text(a_path: Path, b_path: Path, a_label: str, b_label: str, ma
     return "\n".join(diff)
 
 
-def cmd_init_base(root: Path, cfg: dict[str, Any]) -> int:
+def cmd_init_base(root: Path, cfg: dict[str, Any], if_missing: bool = False) -> int:
     state_dir = root / cfg.get("state_dir", ".agents/state")
     base_dir = state_dir / "template-base"
+    if if_missing and (base_dir / "manifest.json").is_file():
+        print(f"Baseline già presente in {base_dir}: preservata intatta.")
+        return 0
     local_map = dict(section_mapping(cfg))
     local_files = collect_keys(root, local_map)
 
@@ -307,6 +313,7 @@ def main() -> int:
     mode.add_argument("--apply", action="store_true", help="Applica solo gli aggiornamenti sicuri senza sovrascrivere personalizzazioni.")
     mode.add_argument("--mark-merged", nargs="+", metavar="KEY", help="Aggiorna solo template-base/ da upstream per i file già uniti dall'IA.")
     mode.add_argument("--init-base", action="store_true", help="Salva lo snapshot iniziale in <state_dir>/template-base/ dai file locali.")
+    parser.add_argument("--if-missing", action="store_true", help="Con --init-base, non sovrascrive una baseline già esistente.")
     parser.add_argument("--show-diffs", action="store_true", help="Stampa i diff unificati per conflitti/merge e modifiche strutturali.")
     parser.add_argument("--root", default=".", help="Radice del workspace (default: .).")
     parser.add_argument("--source-dir", default=None, help="Cartella locale del template (opzionale, per test/offline).")
@@ -321,7 +328,7 @@ def main() -> int:
         return 1
 
     if args.init_base:
-        return cmd_init_base(root, cfg)
+        return cmd_init_base(root, cfg, if_missing=args.if_missing)
 
     state_dir = root / cfg.get("state_dir", ".agents/state")
     base_dir = state_dir / "template-base"

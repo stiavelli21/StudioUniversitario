@@ -76,7 +76,7 @@ Senza porre ulteriori domande tecniche all'utente, determinare automaticamente:
 
 Presentare in modo chiaro, leggibile e senza gergo inutile:
 - **Riepilogo della configurazione dedotta**: corso, livello/istituto, scala voti, posizione e assistente rilevati, elenco materie con **sigla generata**, più quali strumenti risultano già pronti sul PC (generazione PDF via `tectonic`/LaTeX, Python, eventuali collegamenti).
-- **Struttura cartelle e file da creare** (senza cartelle di stato vuote: `<state_dir>/` nascerà on-demand solo al primo utilizzo di simulazioni o Feynman Coach), eventuale pulizia dei file di avvio degli altri assistenti e opzione per rimuovere `README.md`/`LICENSE` se la cartella è privata.
+- **Struttura cartelle e file da creare** (`<state_dir>/` viene inizializzata con la baseline `template-base/` per gli aggiornamenti futuri, mentre `templates/` e `history/` nascono on-demand al primo uso di simulazioni o Feynman Coach), eventuale pulizia dei file di avvio degli altri assistenti e opzione per rimuovere `README.md`/`LICENSE` se la cartella è privata.
 - Una riga chiara finale in cui si invita l'utente a confermare oppure a segnalare qualsiasi modifica (es. cambiare una sigla o aggiungere una cartella). Chiedere conferma esplicita prima di scrivere su disco.
 
 ## Fase 4 — Scaffolding deterministico e Consegna
@@ -89,6 +89,6 @@ Eseguire lo scaffolding in modo affidabile tramite lo script `scripts/init_works
    - `subjects`: lista di oggetti `{ "name", "alias", "year", "period" }` rispettando rigorosamente `<N>° Anno` e `<N>° <Periodo>`.
 2. Eseguire (risolvendo Python secondo `shared/python-verify.md`, inclusa l'installazione assistita con conferma se Python manca; se l'utente rifiuta o non ha permessi di installazione, eseguire comunque lo scaffolding creando cartelle e file direttamente senza script):
    `<python> scripts/init_workspace.py --spec <temp>/init_spec.json`
-   Lo script scrive `workspace.config.json`, sposta `skills/`, `shared/`, `scripts/` nelle cartelle target (`skills_dir`, `shared_dir`, `scripts_dir`), compila `<AGENT_DOC>` radice (e `.cursor/rules/workspace.mdc` per Cursor), rimuove gli stub inutilizzati, crea le materie con `<AGENT_DOC>` + `INFO.md` (senza creare `<state_dir>/` che nasce on-demand) ed esegue `update_inventory.py --all`.
+   Lo script scrive `workspace.config.json`, sposta `skills/`, `shared/`, `scripts/` nelle cartelle target (`skills_dir`, `shared_dir`, `scripts_dir`), compila `<AGENT_DOC>` radice (o ne aggiorna in modo conservativo la sola tabella materie in caso di riesecuzione su un workspace già attivo) più il puntatore `.cursor/rules/workspace.mdc` per Cursor, rimuove gli stub inutilizzati, crea le materie con `<AGENT_DOC>` + `INFO.md`, salva lo snapshot iniziale `<state_dir>/template-base/` (solo se non esiste già) ed esegue `update_inventory.py --all`.
 3. Eliminare il file temporaneo `init_spec.json`.
 4. Aggiornare `.gitignore` se l'utente vuole escludere anche le cartelle anno/configurazione, poi consegnare i link a `workspace.config.json` e `<AGENT_DOC>` con 3 passi rapidi per iniziare.

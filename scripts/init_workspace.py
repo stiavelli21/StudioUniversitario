@@ -16,11 +16,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+sys.dont_write_bytecode = True
 
 
 HARNESS_DEFAULTS: dict[str, dict[str, str]] = {
@@ -132,7 +135,64 @@ def subject_rel_path(subj: dict[str, Any], hierarchy: dict[str, Any]) -> Path:
     return Path(*parts)
 
 
+def is_bootstrap_stub(path: Path) -> bool:
+    if not path.is_file():
+        return True
+    head = "\n".join(path.read_text(encoding="utf-8", errors="replace").splitlines()[:10])
+    return "Bootstrap" in head or "Leggi prima [AGENTS.md]" in head
+
+
+def merge_subjects_into_root_doc(existing_text: str, new_rows: list[str]) -> str:
+    if not new_rows:
+        return existing_text
+    lines = existing_text.splitlines()
+    existing_paths = set(re.findall(r"\|\s*`([^`|]+/)`\s*\|", existing_text))
+    filtered_rows = []
+    for row in new_rows:
+        m = re.search(r"\|\s*`([^`|]+/)`\s*\|", row)
+        if m and m.group(1) in existing_paths:
+            continue
+        filtered_rows.append(row)
+    if not filtered_rows:
+        return existing_text
+
+    # Individua la fine della tabella dentro "## Mappa delle materie"
+    in_map = False
+    last_table_idx: int | None = None
+    placeholder_idx: int | None = None
+    for i, line in enumerate(lines):
+        if line.startswith("## Mappa delle materie"):
+            in_map = True
+            continue
+        if in_map and line.startswith("## "):
+            break
+        if in_map and line.lstrip().startswith("|"):
+            if "*(Nessuna materia iniziale)*" in line:
+                placeholder_idx = i
+            last_table_idx = i
+
+    if placeholder_idx is not None:
+        lines[placeholder_idx : placeholder_idx + 1] = filtered_rows
+    elif last_table_idx is not None:
+        lines[last_table_idx + 1 : last_table_idx + 1] = filtered_rows
+    else:
+        return existing_text
+
+    return "\n".join(lines) + "\n"
+
+
+def resolve_subjects_root(root: Path, workspace_root_rel: str) -> Path:
+    if not workspace_root_rel or workspace_root_rel == ".":
+        return root
+    cand = (root / workspace_root_rel).resolve()
+    if not cand.is_relative_to(root):
+        raise ValueError(f"workspace_root non sicuro (fuori dalla radice): {workspace_root_rel}")
+    return cand
+
+
 def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
+    cfg_path = root / "workspace.config.json"
+    is_reinit = cfg_path.is_file()
     harness = spec.get("harness", "antigravity")
     if harness not in HARNESS_DEFAULTS:
         raise ValueError(f"Harness non supportato: {harness}")
@@ -153,9 +213,12 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
     hierarchy = spec["hierarchy"]
     integrations = spec.get("integrations", {"google_drive_cli": False, "notebooklm_mcp": False})
 
+    workspace_root_rel = str(spec.get("workspace_root", ".") or ".").strip()
+    subjects_root = resolve_subjects_root(root, workspace_root_rel)
+
     config = {
         "version": spec.get("version", "1.0.0"),
-        "workspace_root": spec.get("workspace_root", "."),
+        "workspace_root": workspace_root_rel,
         "harness": harness,
         "agent_doc_filename": agent_doc_filename,
         "skills_dir": skills_dir,
@@ -181,7 +244,6 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
     info_tmpl = info_tmpl_path.read_text(encoding="utf-8") if info_tmpl_path.exists() else ""
 
     # 1. Scrittura workspace.config.json
-    cfg_path = root / "workspace.config.json"
     if dry_run:
         print(f"[DRY-RUN] Scriverebbe {cfg_path}")
     else:
@@ -199,7 +261,7 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
 
     for subj in subjects:
         rel = subject_rel_path(subj, hierarchy)
-        subj_dir = root / rel
+        subj_dir = subjects_root / rel
         alias = subj.get("alias") or subj["name"]
         period_col = " / ".join(p for p in (subj.get("year", ""), subj.get("period", "")) if p) or "—"
         rel_posix = rel.as_posix() + "/"
@@ -244,7 +306,7 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
                 )
                 info_path.write_text(rendered_info, encoding="utf-8")
 
-    # 4. Compilazione <AGENT_DOC> radice
+    # 4. Compilazione o merge conservativo di <AGENT_DOC> radice
     map_col_header, hierarchy_pattern = build_hierarchy_labels(hierarchy)
     inst_or_level = " — ".join(p for p in (course.get("level", ""), course.get("institution", "")) if p) or "Workspace di Studio"
     opt_rules: list[str] = []
@@ -275,16 +337,32 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
         },
     )
 
+    root_doc_path = root / agent_doc_filename
+    preserve_existing_root = is_reinit and root_doc_path.is_file() and not is_bootstrap_stub(root_doc_path)
+
     if dry_run:
-        print(f"[DRY-RUN] Compilerebbe {root / agent_doc_filename}")
+        if preserve_existing_root:
+            print(f"[DRY-RUN] Aggiornerebbe in modo conservativo la tabella materie in {root_doc_path}")
+        else:
+            print(f"[DRY-RUN] Compilerebbe {root_doc_path}")
         if harness == "cursor":
-            print("[DRY-RUN] Scriverebbe .cursor/rules/workspace.mdc")
+            print("[DRY-RUN] Scriverebbe puntatore .cursor/rules/workspace.mdc -> AGENTS.md")
     else:
-        (root / agent_doc_filename).write_text(rendered_root, encoding="utf-8")
+        if preserve_existing_root:
+            existing_text = root_doc_path.read_text(encoding="utf-8")
+            root_doc_path.write_text(merge_subjects_into_root_doc(existing_text, table_rows), encoding="utf-8")
+        else:
+            root_doc_path.write_text(rendered_root, encoding="utf-8")
         if harness == "cursor":
             mdc_dir = root / ".cursor" / "rules"
             mdc_dir.mkdir(parents=True, exist_ok=True)
-            mdc_content = "---\nalwaysApply: true\n---\n\n" + rendered_root
+            mdc_content = (
+                "---\n"
+                "alwaysApply: true\n"
+                "---\n\n"
+                f"# Regole Workspace di Studio\n\n"
+                f"Leggi e segui integralmente [{agent_doc_filename}](../../{agent_doc_filename}) alla radice del workspace e `workspace.config.json`.\n"
+            )
             (mdc_dir / "workspace.mdc").write_text(mdc_content, encoding="utf-8")
 
     # 5. Pulizia stub bootstrap inutilizzati e opzionale README/LICENSE
@@ -312,14 +390,18 @@ def run_init(root: Path, spec: dict[str, Any], dry_run: bool) -> None:
     if dry_run:
         print(f"[DRY-RUN] Eseguirebbe {inv_script} --all")
     elif inv_script.exists() and subjects:
-        subprocess.run([sys.executable, str(inv_script), "--all"], cwd=str(root), check=True)
+        subprocess.run([sys.executable, "-B", str(inv_script), "--all"], cwd=str(root), check=True)
 
-    # 7. Snapshot baseline originale del template per futuri three-way merge
+    # 7. Snapshot baseline originale del template per futuri three-way merge (solo se non esiste già)
     upd_script = root / scripts_dir / "update_template.py"
+    base_manifest = root / state_dir / "template-base" / "manifest.json"
     if dry_run:
-        print(f"[DRY-RUN] Eseguirebbe {upd_script} --init-base")
-    elif upd_script.exists():
-        subprocess.run([sys.executable, str(upd_script), "--init-base", "--root", str(root)], cwd=str(root), check=True)
+        if base_manifest.exists():
+            print(f"[DRY-RUN] Preserverebbe baseline esistente in {base_manifest.parent}")
+        else:
+            print(f"[DRY-RUN] Eseguirebbe {upd_script} --init-base --if-missing")
+    elif upd_script.exists() and not base_manifest.exists():
+        subprocess.run([sys.executable, "-B", str(upd_script), "--init-base", "--if-missing", "--root", str(root)], cwd=str(root), check=True)
 
 
 def main() -> int:
