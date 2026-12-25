@@ -8,6 +8,10 @@ description: >-
 
 Leggere prima `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `skills_dir`, `shared_dir`, `scripts_dir`, `state_dir`, `course.area`, `integrations`). Seguire scrupolosamente `<AGENT_DOC>`, `<shared_dir>/editorial-style.md`, `<shared_dir>/output-policy.md` e `<shared_dir>/python-verify.md`.
 
+## Obiettivo
+
+Costruire un percorso di allenamento graduale e originale, tarato sulle tipologie reali d'esame ma mantenuto intenzionalmente un passo sotto la difficoltà piena dell'appello, così che lo studente consolidi basi e metodo (`L0 → L1 → L2`) prima di passare alle simulazioni complete — affiancando al PDF uno specchio strutturato per fornire spiegazioni passo-passo fedeli al docente su ogni singolo esercizio.
+
 Questa skill supporta **due modalità**:
 - **Modalità A — Generazione eserciziario** (quando l'utente chiede di creare/aggiornare un eserciziario su una materia o su specifici argomenti).
 - **Modalità B — Spiegazione passo-passo di un esercizio** (quando l'utente chiede es. *"Spiegami l'esercizio 2.3"*, *"Non mi torna l'1.7"*, *"Come si risolve il 3.4?"*).

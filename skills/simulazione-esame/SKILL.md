@@ -8,6 +8,10 @@ description: >-
 
 Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `state_dir`, `course.area`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md` e `<shared_dir>/python-verify.md`.
 
+## Obiettivo
+
+Generare prove d'esame originali indistinguibili dal prossimo appello reale del docente (per struttura, tono, notazione/terminologia, difficoltà e impaginazione) e portare lo studente, nell'arco di più simulazioni, a coprire l'intero programma d'esame — sfruttando `report_esami.md`, i template in `<state_dir>/templates/` e lo storico in `<state_dir>/history/simulazioni/` per evitare duplicazioni e bilanciare argomenti cardine e rotazione.
+
 ## Fase 1 — Materia, tipologia e check `report_esami.md`
 
 1. Risolvere `<Materia>/` dalla mappa radice; leggere `<Materia>/<AGENT_DOC>` ed eventuale `<Materia>/Esami/<AGENT_DOC>` (più eventuali `INFO.md`/`INFO_*.md`).
@@ -19,8 +23,6 @@ Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared
    - Se il report esiste, verificare dal frontmatter YAML (`dettaglio_tipologie.<Tipologia>.ultimo_appello_incluso` e `n_appelli`) se in `Esami/` sono presenti nuovi appelli della tipologia richiesta non ancora inclusi; in caso affermativo, aggiornare prima la sezione relativa con `radar-esame`.
 
 ## Fase 2 — Verifica diretta sugli appelli recenti, anti-duplicazione e campionamento 360°
-
-Obiettivo: ogni prova in `Simulazioni/` deve poter essere scambiata per il **prossimo appello reale del docente**, garantendo nel corso di più simulazioni una preparazione completa su tutto il programma.
 
 1. **Verifica diretta sugli esami reali**: oltre a leggere `report_esami.md`, consultare sempre **2–3 appelli reali più recenti** preferendo `ai/Esami/*.md` (via `AUTO-TOC`) e aprendo 1–2 file originali per replicare fedelmente intestazione, font, margini, punteggi, durata, tabelle, schemi, tono delle consegne e difficoltà.
 2. **Programma e mappatura fonti**: verificare in `ai/Materiale/*.md` (via `AUTO-TOC` + `grep`) o `Materiale/`/`Appunti/` che ogni quesito/esercizio rientri nel programma, individuando le sezioni pertinenti e gli eventuali svolgimenti ufficiali in `Esami/.../Soluzioni/` da consultare in Fase 4.

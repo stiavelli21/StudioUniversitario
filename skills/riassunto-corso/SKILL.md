@@ -8,6 +8,10 @@ description: >-
 
 Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `shared_dir`, `scripts_dir`, `course.area`, `integrations`), `<Materia>/<AGENT_DOC>` e seguire `<shared_dir>/output-policy.md`, `<shared_dir>/editorial-style.md` e (per esempi numerici o riferimenti svolti ex novo) `<shared_dir>/python-verify.md`.
 
+## Obiettivo
+
+Trasformare i materiali del corso in dispense pulite, fedeli alla notazione/terminologia del docente e prive di verbosità, calibrate sulla fase di studio dello studente (`L1` primo orientamento da zero, `L2` ossatura operativa, `L3` padronanza completa) senza mai gonfiare contenuti scarichi né tagliare nozioni portanti.
+
 ## 3 Livelli di dettaglio (calibrazione sulla densità informativa)
 
 Se il livello (`L1`, `L2`, `L3`) non è esplicito, **chiedere prima in chat** riassumendo le 3 opzioni in 1 riga ciascuna. Lunghezza e numero di sezioni seguono la **densità informativa reale** (zero verbosità, mai gonfiare slide scarne né tagliare nozioni portanti in `L3`).

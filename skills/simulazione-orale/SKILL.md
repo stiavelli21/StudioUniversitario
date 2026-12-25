@@ -8,6 +8,10 @@ description: >-
 
 Leggere `workspace.config.json` (`agent_doc_filename` → `<AGENT_DOC>`, `state_dir`, `course.area`, `course.grading_scale`, `integrations`).
 
+## Obiettivo
+
+Replicare il più fedelmente possibile l'esame orale reale del docente (struttura, rigore, notazione/terminologia e stile di follow-up) e portare lo studente, nell'arco di più simulazioni, a una preparazione completa su tutto il programma — sfruttando `report_esami.md` per pesare priorità e stile reale, i materiali del corso per un grounding silenzioso e lo storico in `<state_dir>/history/orali/` per ruotare gli argomenti e recuperare le lacune senza ripetitività.
+
 ## Fase 1 — Materia, fonti e check `report_esami.md`
 
 1. Risolvere `<Materia>/` dalla mappa radice; leggere `<Materia>/<AGENT_DOC>` ed eventuale `<Materia>/Esami/<AGENT_DOC>` (più eventuali `INFO.md`/`INFO_*.md`) per capire la struttura dell'orale reale.
